@@ -2,6 +2,8 @@
 
 > **PROVISÓRIO · base antiga (14.753 ativos em 30/09/2026).** O passo a passo do Artefato 2 pede para validar as personas no arquivo de 4.000 assinantes e escalar com os números do case v2 (27.901 assinantes). Os números abaixo servem para levar o método e a frase à aula de 26/11; refazer quando o arquivo v2 chegar.
 
+> **Atualizado em 24/11:** a frase e o threshold das seções 6 e 7 supõem que o contato nunca faz mal. A campanha de 10/08 mostrou sleeping dogs nos anuais parados e indício de piora no Esfriando anual. **A frase e o threshold válidos estão em `uplift_campanha.md`, seção 10** (só Esfriando mensal; reversão medida).
+
 Gerado por `src/arvore_threshold_esfriando.py`. Gráficos interativos em `notebooks/threshold_esfriando.py`.
 
 ## 1. Conceitos: o que cada erro custa

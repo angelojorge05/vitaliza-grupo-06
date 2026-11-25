@@ -126,6 +126,40 @@ def escolher_profundidade(X: pd.DataFrame, y: pd.Series, grupos: pd.Series, folh
     return prof, cv
 
 
+def montar_painel(extra: list[pd.DataFrame]) -> tuple[pd.DataFrame, float, dict]:
+    """Painel rotulado + bases extras (sem rótulo), sem contas de teste, com segmento e variáveis da árvore."""
+    teste = contas_de_teste()
+    p = mostrar("painel rotulado (3 cortes)", pd.read_parquet(PAINEL))
+    antes = len(p)
+    p = mostrar("painel sem contas de teste", p[~p["user_id"].isin(teste)], antes)
+    extra = [e[~e["user_id"].isin(teste)].assign(saiu_60d=False) for e in extra]  # sem rótulo: só recebem score
+    b_extra = pd.concat(extra) if extra else p.iloc[:0]
+    seg, iguais, tam = segmentar(p, b_extra)
+    todos = pd.concat([p, b_extra], ignore_index=True)
+    antes = len(todos)
+    todos = todos.merge(seg, on=["user_id", "corte"], how="left", validate="1:1")
+    mostrar("painel + bases extras com segmento (junção 1:1)", todos, antes)
+    assert todos["segmento"].notna().all()
+    d, _ = cef.preparar(todos)
+    d.loc[~d["corte"].isin(p["corte"].unique()), "y"] = np.nan
+    faltas = d[NUM_A + EXTRA_B].isna().sum()
+    assert not faltas.any(), faltas[faltas > 0]
+    return d, iguais, tam
+
+
+def ajustar_arvores(tr: pd.DataFrame) -> tuple[dict, int]:
+    """Árvores A e B no treino; profundidade por validação cruzada por assinante."""
+    folha = int(round(0.01 * len(tr)))
+    out = {}
+    for spec in ["A", "B"]:
+        Xtr = matriz(tr, spec)
+        cols = list(Xtr.columns)
+        prof, cv = escolher_profundidade(Xtr, tr["y"].astype(int), tr["user_id"], folha)
+        arv = DecisionTreeClassifier(max_depth=prof, min_samples_leaf=folha, random_state=SEMENTE).fit(Xtr, tr["y"].astype(int))
+        out[spec] = dict(arv=arv, cols=cols, prof=prof, cv=cv)
+    return out, folha
+
+
 def regras(arv: DecisionTreeClassifier, nomes: list[str]) -> dict[int, str]:
     """Caminho de cada folha em texto ("a ≤ x e b > y")."""
     t = arv.tree_
@@ -169,27 +203,8 @@ def saldo(c: pd.DataFrame, custo: tuple[float, float], rev: float) -> pd.Series:
 def main() -> None:
     entradas = [PAINEL, BASE_30SET, SEG_REF, sk.MASTER, sk.TREINOS_V2, sa.USUARIOS]
     h0 = {e: sha(e) for e in entradas}
-    teste = contas_de_teste()
-
-    p = mostrar("painel rotulado (3 cortes)", pd.read_parquet(PAINEL))
-    antes = len(p)
-    p = mostrar("painel sem contas de teste", p[~p["user_id"].isin(teste)], antes)
-    b9 = pd.read_parquet(BASE_30SET)
-    antes = len(b9)
-    b9 = mostrar("ativos em 30/09 sem contas de teste (só para o score)", b9[~b9["user_id"].isin(teste)], antes)
-    b9 = b9.assign(corte="2026-09-30", saiu_60d=False)  # 30/09 não tem rótulo: só recebe score
-
-    seg, iguais, tam = segmentar(p, b9)
-    todos = pd.concat([p, b9], ignore_index=True)
-    antes = len(todos)
-    todos = todos.merge(seg, on=["user_id", "corte"], how="left", validate="1:1")
-    mostrar("painel + 30/09 com segmento (junção 1:1)", todos, antes)
-    assert todos["segmento"].notna().all()
-
-    d, _ = cef.preparar(todos)
-    d.loc[d["corte"] == "2026-09-30", "y"] = np.nan
-    faltas = d[NUM_A + EXTRA_B].isna().sum()
-    assert not faltas.any(), faltas[faltas > 0]
+    b9 = mostrar("ativos em 30/09 (só para o score)", pd.read_parquet(BASE_30SET).assign(corte="2026-09-30"))
+    d, iguais, tam = montar_painel([b9])
 
     tr = d[d["corte"] < CORTE_TESTE].reset_index(drop=True)
     te = d[d["corte"] == CORTE_TESTE].reset_index(drop=True)
@@ -197,14 +212,11 @@ def main() -> None:
     mostrar("treino (30/04 + 31/05)", tr)
     mostrar("teste fora do tempo (30/06)", te)
     mostrar("teste · só Esfriando", te[te["segmento"] == ESFRIANDO])
-    folha = int(round(0.01 * len(tr)))
+    arvs, folha = ajustar_arvores(tr)
 
     res = {}
     for spec in ["A", "B"]:
-        Xtr = matriz(tr, spec)
-        cols = list(Xtr.columns)
-        prof, cv = escolher_profundidade(Xtr, tr["y"].astype(int), tr["user_id"], folha)
-        arv = DecisionTreeClassifier(max_depth=prof, min_samples_leaf=folha, random_state=SEMENTE).fit(Xtr, tr["y"].astype(int))
+        arv, cols, prof, cv = (arvs[spec][k] for k in ["arv", "cols", "prof", "cv"])
         s_te = pd.Series(arv.predict_proba(matriz(te, spec, cols))[:, 1])
         s_9 = pd.Series(arv.predict_proba(matriz(s9, spec, cols))[:, 1])
         esf = te["segmento"] == ESFRIANDO
@@ -304,6 +316,9 @@ def main() -> None:
          "> **PROVISÓRIO · base antiga (14.753 ativos em 30/09/2026).** O passo a passo do Artefato 2 pede para validar as personas "
          "no arquivo de 4.000 assinantes e escalar com os números do case v2 (27.901 assinantes). Os números abaixo servem para "
          "levar o método e a frase à aula de 26/11; refazer quando o arquivo v2 chegar.\n",
+         "> **Atualizado em 24/11:** a frase e o threshold das seções 6 e 7 supõem que o contato nunca faz mal. A campanha de 10/08 "
+         "mostrou sleeping dogs nos anuais parados e indício de piora no Esfriando anual. **A frase e o threshold válidos estão em "
+         "`uplift_campanha.md`, seção 10** (só Esfriando mensal; reversão medida).\n",
          "Gerado por `src/arvore_threshold_esfriando.py`. Gráficos interativos em `notebooks/threshold_esfriando.py`.\n",
          "## 1. Conceitos: o que cada erro custa\n",
          "| | o modelo diz **sai** | o modelo diz **fica** |\n|---|---|---|\n"
