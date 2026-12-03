@@ -12,3 +12,9 @@ scipy==1.18.1
 statsmodels==0.15.0
 matplotlib==3.11.2
 linearmodels==7.1
+# embeddings (passo 2 do objetivo do onboarding); torch só CPU:
+# pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.25.1
+huggingface-hub==2.5.0
