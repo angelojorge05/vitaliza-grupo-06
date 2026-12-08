@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitaliza · Plano de Inteligência de Retenção · Board Deck · Grupo 06</title>
+<style>
+  :root{
+    --ink:#14213d; --ink2:#3d4a63; --muted:#7a8499; --line:#dfe3ea; --bg:#f4f5f8; --paper:#ffffff;
+    --risk:#c8553d; --risk-soft:#f6e1dc; --ok:#2f7d5b; --ok-soft:#dcefe6; --accent:#2b5a9b; --accent-soft:#e2eaf6;
+    --warn:#b7791f; --warn-soft:#f8ecd6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1b2233;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink)}
+  .deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+  .slide{position:absolute;top:50%;left:50%;width:1280px;height:720px;background:var(--paper);
+    transform-origin:center center;display:none;padding:56px 72px 48px;overflow:hidden}
+  .slide.on{display:block}
+  .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-size:38px;line-height:1.15;font-weight:700;margin:10px 0 6px;max-width:1080px}
+  h2{font-size:30px;line-height:1.2;font-weight:700;margin:8px 0 4px;max-width:1120px}
+  .sub{font-size:18px;color:var(--ink2);max-width:1050px;line-height:1.4}
+  .foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;
+    font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;gap:24px}
+  .foot .src{max-width:980px;line-height:1.35}
+  .grid{display:grid;gap:22px}
+  .card{background:var(--bg);border-radius:10px;padding:18px 20px}
+  .big{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.01em}
+  .lbl{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.35}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em}
+  .t-risk{background:var(--risk-soft);color:var(--risk)} .t-ok{background:var(--ok-soft);color:var(--ok)}
+  .t-acc{background:var(--accent-soft);color:var(--accent)} .t-warn{background:var(--warn-soft);color:var(--warn)}
+  .risk{color:var(--risk)} .ok{color:var(--ok)} .acc{color:var(--accent)} .warn{color:var(--warn)} .mut{color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pending{border:1.5px dashed var(--warn);background:var(--warn-soft);color:#7a5212;border-radius:6px;padding:1px 7px;font-weight:600;font-size:.92em;white-space:nowrap}
+  ul.clean{list-style:none} ul.clean li{padding:6px 0 6px 18px;position:relative;line-height:1.4;font-size:15.5px}
+  ul.clean li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .nav{position:fixed;bottom:14px;right:18px;display:flex;gap:8px;align-items:center;color:#c9cfdb;font-size:13px;z-index:5}
+  .nav button{background:#2c3550;color:#fff;border:0;border-radius:6px;width:34px;height:30px;cursor:pointer;font-size:15px}
+  .nav button:hover{background:#3b4669}
+  svg text{font-family:inherit}
+  .cover{background:var(--ink);color:#fff}
+  .cover .kicker{color:#9fb0cf}
+  .cover .foot{color:#9fb0cf;border-top-color:#2c3a5c}
+  .weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+  .wk{background:var(--bg);border-radius:8px;padding:12px 13px;border-top:4px solid var(--accent);min-height:172px}
+  .wk h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
+  .wk p{font-size:13.6px;line-height:1.38;color:var(--ink2)}
+  .wk .gate{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{background:#fff}
+    .deck{width:auto;height:auto;overflow:visible}
+    .slide{position:relative;display:block!important;transform:none!important;top:auto;left:auto;page-break-after:always;break-after:page}
+    .nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ============================== CAPA ============================== -->
+<section class="slide cover">
+  <div class="kicker">Conselho de Administração · Vitaliza</div>
+  <h1 style="font-size:50px;margin-top:150px;max-width:1000px">Plano de Inteligência de Retenção</h1>
+  <p class="sub" style="color:#c9d3e6;font-size:22px;margin-top:14px;max-width:900px">
+    Recomendamos agir <b style="color:#fff">antes</b> da decisão de sair, com score de risco, e
+    <b style="color:#fff">não contatar</b> quem está adormecido.</p>
+  <p style="margin-top:60px;color:#9fb0cf;font-size:16px">Apresentação: Camila Ferraz · Preparado pelo grupo 06 · Artefato 2 · dezembro de 2026</p>
+  <div class="foot"><span class="src">Números de negócio: case Vitaliza v2. Segmentos, modelo e efeito das mensagens: data room (corte em 30/09/2026), aplicados à base do case v2 em proporção.</span><span>1 / 7</span></div>
+</section>
+
+<!-- ============================== 1. DIAGNÓSTICO ============================== -->
+<section class="slide">
+  <div class="kicker">1 · Diagnóstico</div>
+  <h2>Cada cliente vale só 2,0 vezes o que custa trazê-lo; a Série B pede 3,0</h2>
+  <p class="sub">Com churn de 10,2% ao mês, saem cerca de 2.850 assinantes por mês. O CAC continua o mesmo; o que encurta é a vida do cliente.</p>
+
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;margin-top:26px;align-items:start">
+    <div class="card" style="padding:22px 26px">
+      <div style="font-size:14px;color:var(--ink2);font-weight:600;margin-bottom:12px">LTV/CAC: atual × exigência da Série B</div>
+      <svg viewBox="0 0 560 190" width="100%">
+        <line x1="0" y1="150" x2="560" y2="150" stroke="#cfd5df"/>
+        <!-- escala 0..3.5 -> 0..520 -->
+        <rect x="0" y="30" width="300" height="44" rx="4" fill="#c8553d"/>
+        <text x="310" y="60" font-size="26" font-weight="700" fill="#c8553d">2,02</text>
+        <text x="0" y="22" font-size="13" fill="#3d4a63">Hoje (LTV R$ 287 ÷ CAC R$ 142)</text>
+        <rect x="0" y="100" width="446" height="44" rx="4" fill="#cfd8e6"/>
+        <text x="456" y="130" font-size="26" font-weight="700" fill="#2b5a9b">3,0</text>
+        <text x="0" y="94" font-size="13" fill="#3d4a63">Piso da Série B</text>
+        <line x1="446" y1="20" x2="446" y2="160" stroke="#2b5a9b" stroke-dasharray="4 4"/>
+        <text x="0" y="178" font-size="12" fill="#7a8499">Para chegar a 3,0 com o CAC atual, o LTV teria de subir de R$ 287 para cerca de R$ 426 (+48%).</text>
+      </svg>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card"><div class="big risk" style="font-size:42px">10,2%</div><div class="lbl">churn ao mês<br><span class="mut">meta: 6,0%</span></div></div>
+      <div class="card"><div class="big" style="font-size:42px">~2.850</div><div class="lbl">assinantes perdidos por mês<br><span class="mut">base de 27.901</span></div></div>
+      <div class="card"><div class="big risk" style="font-size:42px">R$ 817 mil</div><div class="lbl">de LTV saindo pela porta todo mês<br><span class="mut">2.846 × R$ 287</span></div></div>
+      <div class="card"><div class="big acc" style="font-size:42px">R$ 336 mil</div><div class="lbl">por mês é a distância até a meta<br><span class="mut">~1.170 saídas a mais que em 6,0%</span></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px;background:var(--accent-soft);font-size:16px;line-height:1.45">
+    <b>Por que olhar agora:</b> o LTV caiu de R$ 412 no Q1 para R$ 287, e LTV/CAC é a métrica que a Série B vai cobrar.
+    Num app de assinatura que já não cresce tanto por aquisição, segurar quem paga é a alavanca mais barata.
+  </div>
+  <div class="foot"><span class="src">Fonte: case Vitaliza v2 (27.901 assinantes, churn 10,2%/mês, LTV R$ 287, CAC R$ 142, LTV no Q1 R$ 412). LTV necessário = 3,0 × R$ 142 = R$ 426.</span><span>2 / 7</span></div>
+</section>
+
+<!-- ============================== 2. QUEM CANCELA ============================== -->
+<section class="slide">
+  <div class="kicker">2 · O que os dados dizem sobre quem cancela</div>
+  <h2>Dois grupos somam 36% da base e 47% das saídas: o anual adormecido e o novato</h2>
+  <p class="sub">Quatro personas, formadas pelo comportamento sem usar quem saiu. Cada uma pede uma decisão diferente.</p>
+
+  <div class="grid" style="grid-template-columns:520px 1fr;margin-top:18px;gap:28px">
+    <svg viewBox="0 0 640 380" width="100%">
+      <rect x="70" y="40" width="196" height="160" fill="#e2eaf6" opacity=".55"/>
+      <rect x="266" y="40" width="354" height="160" fill="#f6e1dc" opacity=".35"/>
+      <rect x="266" y="200" width="354" height="120" fill="#f6e1dc" opacity=".6"/>
+      <line x1="70" y1="320" x2="620" y2="320" stroke="#9aa3b5"/>
+      <line x1="70" y1="40" x2="70" y2="320" stroke="#9aa3b5"/>
+      <line x1="266" y1="40" x2="266" y2="320" stroke="#9aa3b5" stroke-dasharray="4 4"/>
+      <text x="270" y="56" font-size="11" fill="#7a8499">média da base</text>
+      <text x="345" y="350" font-size="13" fill="#3d4a63" text-anchor="middle">Risco de saída (× a média da base)</text>
+      <text x="70" y="338" font-size="11" fill="#7a8499" text-anchor="middle">0,6×</text>
+      <text x="266" y="338" font-size="11" fill="#7a8499" text-anchor="middle">1,0×</text>
+      <text x="561" y="338" font-size="11" fill="#7a8499" text-anchor="middle">1,6×</text>
+      <text transform="translate(26,180) rotate(-90)" font-size="13" fill="#3d4a63" text-anchor="middle">% da receita</text>
+      <text x="62" y="77" font-size="11" fill="#7a8499" text-anchor="end">40%</text>
+      <text x="62" y="237" font-size="11" fill="#7a8499" text-anchor="end">20%</text>
+      <text x="60" y="318" font-size="11" fill="#7a8499" text-anchor="end">10%</text>
+      <text x="80" y="192" font-size="12" font-weight="700" fill="#2b5a9b">PROTEGER</text>
+      <text x="610" y="216" font-size="12" font-weight="700" fill="#c8553d" text-anchor="end">RISCO ALTO</text>
+      <circle cx="158" cy="73" r="32" fill="#2b5a9b" opacity=".85"/>
+      <text x="198" y="70" font-size="13" font-weight="700" fill="#14213d">Treina pelo app</text>
+      <text x="198" y="86" font-size="12" fill="#3d4a63">40% da base · 0,78×</text>
+      <circle cx="168" cy="197" r="25" fill="#2b5a9b" opacity=".6"/>
+      <text x="200" y="194" font-size="13" font-weight="700" fill="#14213d">Treina com relógio</text>
+      <text x="200" y="210" font-size="12" fill="#3d4a63">25% · 0,80×</text>
+      <circle cx="369" cy="253" r="20" fill="#c8553d" opacity=".7"/>
+      <text x="369" y="222" font-size="13" font-weight="700" fill="#14213d" text-anchor="middle">Novato em aquecimento</text>
+      <text x="369" y="290" font-size="12" fill="#3d4a63" text-anchor="middle">16% · 1,21×</text>
+      <circle cx="531" cy="278" r="22" fill="#c8553d"/>
+      <text x="531" y="243" font-size="13" font-weight="700" fill="#14213d" text-anchor="middle">Anual adormecido</text>
+      <text x="531" y="314" font-size="12" fill="#3d4a63" text-anchor="middle">19% · 1,54×</text>
+    </svg>
+
+    <table>
+      <thead><tr><th>Persona</th><th class="num">Na base v2</th><th class="num">% das saídas</th><th>Decisão</th></tr></thead>
+      <tbody>
+        <tr><td><b>Anual adormecido</b><br><span class="mut" style="font-size:13px">Paga o anual e quase não treina (&lt;1 dia/mês); 62% já desligaram a renovação</span></td>
+            <td class="num">~5.300</td><td class="num"><b>28%</b></td><td><span class="tag t-risk">NÃO PERTURBAR</span></td></tr>
+        <tr><td><b>Novato em aquecimento</b><br><span class="mut" style="font-size:13px">1º mês de casa, treino subindo; 2 em cada 3 no mensal</span></td>
+            <td class="num">~4.600</td><td class="num"><b>18%</b></td><td><span class="tag t-acc">INTERVIR CEDO</span></td></tr>
+        <tr><td><b>Treina com relógio</b><br><span class="mut" style="font-size:13px">9 dias ativos/mês, mas o treino chega pelo relógio: abre o app pouco</span></td>
+            <td class="num">~6.900</td><td class="num">21%</td><td><span class="tag t-ok">PROTEGER</span></td></tr>
+        <tr><td><b>Treina pelo app</b><br><span class="mut" style="font-size:13px">9 dias ativos e 15 sessões no app/mês; 41% da receita</span></td>
+            <td class="num">~11.100</td><td class="num">32%</td><td><span class="tag t-ok">PROTEGER</span> <span class="mut" style="font-size:12px">(mensal em risco: cupom)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span class="src">K-means sobre tempo de casa, plano, canal, relógio, uso e tendência (data room, 30/09/2026; sem a informação de saída). Risco = saída em 60 dias nas fotos de 31/05 e 31/07, dividida pela média. Tamanhos: % do data room × 27.901. Treinos vêm do log de atividades: o painel mensal omite treinos sincronizados de relógio.</span><span>3 / 7</span></div>
+</section>
+
+<!-- ============================== 3. AS DUAS APOSTAS ============================== -->
+<section class="slide">
+  <div class="kicker">3 · As duas apostas</div>
+  <h2>O Caminho A é mais rápido, mas não vê 2 em cada 3 cancelamentos</h2>
+  <p class="sub">A: oferta na hora de cancelar (win-back reativo). B: score de risco diário e ação antes da decisão (engagement forecasting).</p>
+
+  <table style="margin-top:20px;font-size:15px">
+    <thead><tr><th style="width:170px">Dimensão</th><th>Caminho A · Win-back reativo</th><th>Caminho B · Score antes da decisão</th></tr></thead>
+    <tbody>
+      <tr><td><b>Alcance</b></td>
+          <td><span class="risk"><b>Só ~1/3 das saídas.</b></span> 67% cancelam pela App Store ou pelo Google Play, fora da tela da Vitaliza (2.271 de 3.389 saídas, jun–set).</td>
+          <td><span class="ok"><b>A base toda.</b></span> O score cobre loja e site; os 10% de maior risco concentram <b>64% das saídas</b>.</td></tr>
+      <tr><td><b>Impacto financeiro</b></td>
+          <td>Limitado a quem chega à tela de cancelamento, na hora em que a decisão já foi tomada.</td>
+          <td>Só o desafio, enviado às personas ativas, preserva <b>~R$ 120 mil de LTV por disparo</b> (faixa de R$ 33 mil a R$ 210 mil), a custo de envio de ~R$ 230. <span class="pending">ROI final: Aula 10</span></td></tr>
+      <tr><td><b>Prazo</b></td>
+          <td><span class="ok"><b>MVP em 4 semanas.</b></span></td>
+          <td><span class="warn"><b>6 semanas</b></span> de dados até o score rodar com confiança; ação a partir da semana 5–6.</td></tr>
+      <tr><td><b>Risco</b></td>
+          <td>Desconto vira hábito (quem ia ficar aprende a ameaçar sair); a oferta só alcança o pagante do site.</td>
+          <td><span class="risk"><b>Acordar quem está quieto.</b></span> Já aconteceu: na campanha de agosto, o anual adormecido contatado desligou mais a renovação (3,9% → 11,6%).</td></tr>
+      <tr><td><b>Frente ao Strava</b></td>
+          <td>Laço financeiro (desconto): fácil de copiar, e o Strava ganha no social.</td>
+          <td>Constrói hábito e progresso (desafio, plano de treino): laços estrutural e social, o fosso de dados que o Strava usa.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="src">Saídas por canal: enunciado do case (jun–set/2026). Captura do score: regressão logística testada em 31/07, sem ter visto o período. LTV preservado: uplift do desafio nas personas ativas (+1,9 pp; IC 95% de 0,5 a 3,2 pp) × ~22.600 assinantes × R$ 287. Prazos: glossário da Aula 8.</span><span>4 / 7</span></div>
+</section>
+
+<!-- ============================== 4. RECOMENDAÇÃO ============================== -->
+<section class="slide">
+  <div class="kicker">4 · A recomendação</div>
+  <h2>Caminho B, com uma regra: o score escolhe quem contatar, e o anual adormecido fica de fora</h2>
+
+  <div class="grid" style="grid-template-columns:1fr 1.25fr;margin-top:16px;gap:30px">
+    <div>
+      <div class="card" style="padding:18px 22px">
+        <div style="font-size:14px;color:var(--ink2);font-weight:600">Quanto das saídas o score encontra</div>
+        <svg viewBox="0 0 460 220" width="100%" style="margin-top:6px">
+          <line x1="40" y1="180" x2="450" y2="180" stroke="#cfd5df"/>
+          <!-- 0..100% -> 0..160 -->
+          <rect x="60" y="106" width="70" height="74" fill="#2b5a9b"/><rect x="60" y="172" width="70" height="8" fill="#9aa3b5"/>
+          <text x="95" y="98" font-size="18" font-weight="700" text-anchor="middle" fill="#2b5a9b">46%</text>
+          <text x="95" y="200" font-size="13" text-anchor="middle" fill="#3d4a63">5% de maior risco</text>
+          <rect x="190" y="78" width="70" height="102" fill="#2b5a9b"/><rect x="190" y="164" width="70" height="16" fill="#9aa3b5"/>
+          <text x="225" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="#2b5a9b">64%</text>
+          <text x="225" y="200" font-size="13" text-anchor="middle" fill="#3d4a63">10% de maior risco</text>
+          <rect x="320" y="57" width="70" height="123" fill="#2b5a9b"/><rect x="320" y="148" width="70" height="32" fill="#9aa3b5"/>
+          <text x="355" y="49" font-size="18" font-weight="700" text-anchor="middle" fill="#2b5a9b">77%</text>
+          <text x="355" y="200" font-size="13" text-anchor="middle" fill="#3d4a63">20% de maior risco</text>
+          <rect x="44" y="12" width="10" height="10" fill="#2b5a9b"/><text x="60" y="21" font-size="12" fill="#3d4a63">score (regressão logística)</text>
+          <rect x="250" y="12" width="10" height="10" fill="#9aa3b5"/><text x="266" y="21" font-size="12" fill="#3d4a63">contato ao acaso</text>
+        </svg>
+      </div>
+      <div class="card" style="margin-top:14px;font-size:15px;line-height:1.45">
+        <b>Corte proposto:</b> agir sobre os <b>10% de maior risco</b> (~2.800 assinantes), em que <b>2 de cada 3</b> sairiam de fato.
+        <span class="pending">Threshold provisório: calibrar com o César</span>
+      </div>
+    </div>
+    <div>
+      <ul class="clean">
+        <li><b>Por que B:</b> é o único caminho que alcança os 67% que cancelam na loja, e o score acerta (AUC 0,93 em dados que o modelo não viu).</li>
+        <li><b>A regra que protege a receita:</b> <span class="risk"><b>nunca contatar o anual adormecido</b></span> com campanha de massa. As três mensagens de agosto aumentaram o desligamento da renovação nesse grupo. Nos ~5.300 do case v2, seriam <b>~410 desligamentos a mais</b>, ou <b>~R$ 118 mil de LTV</b>.</li>
+        <li><b>A ação certa por persona</b>, medida num sorteio com grupo de controle (campanha de 10/08):
+          <span style="display:block;margin-top:6px">
+          <span class="tag t-acc">Novato e ativos</span> desafio de 6 semanas: −4,5 pp no desligamento da renovação, custo quase zero.<br>
+          <span class="tag t-ok" style="margin-top:6px">Mensal ativo em risco</span> cupom de 30% por 3 meses: −6,9 pp na saída.</span></li>
+        <li><b>O Caminho A entra depois</b>, no site (33% das saídas), como complemento, e não como aposta principal.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Captura e precisão: regressão logística treinada na foto de 31/05 e testada na de 31/07 (14.032 assinantes, 10,5% saíram em 60 dias). Efeitos: campanha de 10/08 (14.120 sorteados em 4 grupos), saída até 30/09. Escala v2: % do data room × 27.901 × LTV de R$ 287.</span><span>5 / 7</span></div>
+</section>
+
+<!-- ============================== 5. PLANO E MÉTRICAS ============================== -->
+<section class="slide">
+  <div class="kicker">5 · Plano de ação e métricas</div>
+  <h2>Dez semanas até o Conselho decidir se escala; o ponto de reavaliação já está marcado</h2>
+
+  <div class="weeks">
+    <div class="wk"><h4>Semanas 1–2</h4><p>Pipeline do score diário para a base toda. Lista de exclusão do anual adormecido. Grupo de controle permanente de 10%, sorteado.</p><div class="gate">Pronto: score rodando todo dia</div></div>
+    <div class="wk"><h4>Semanas 3–4</h4><p>Modo sombra: o score roda sem acionar ninguém. Recalibrar na base do case v2 e conferir se os 10% do topo concentram ≥ 50% das saídas.</p><div class="gate">Gate: precisão do topo confirmada</div></div>
+    <div class="wk" style="border-top-color:var(--ok)"><h4 style="color:var(--ok)">Semanas 5–6</h4><p>Liga a ação: desafio por push e e-mail para novatos e ativos em risco. Cupom por WhatsApp só para mensais ativos do topo (até 1.500/mês).</p><div class="gate">Primeiro disparo medido contra o controle</div></div>
+    <div class="wk"><h4>Semanas 7–8</h4><p>Leitura intermediária: desligamento da renovação e resgate do cupom, contatados × controle. Em paralelo, MVP do Caminho A no site.</p><div class="gate">Gatilho de pausa ativo</div></div>
+    <div class="wk" style="border-top-color:var(--risk)"><h4 style="color:var(--risk)">Semanas 9–10</h4><p>Reavaliação no Conselho: churn, receita preservada e LTV/CAC. Decidir se escala o CS (300 atendimentos/mês) e testa novo formato para o adormecido.</p><div class="gate">Decisão: escalar, ajustar ou parar</div></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:12px;gap:22px">
+    <table style="font-size:14px">
+      <thead><tr><th>Custo e receita (por mês)</th><th class="num">Estimativa</th></tr></thead>
+      <tbody>
+        <tr><td>Desafio, push e e-mail para ~22.600 ativos</td><td class="num">~R$ 230</td></tr>
+        <tr><td>Cupom para 1.500 mensais (teto, se todos que ficam resgatarem)</td><td class="num">até ~R$ 50 mil</td></tr>
+        <tr><td>LTV preservado pelo desafio, por disparo</td><td class="num ok"><b>~R$ 120 mil</b><br><span class="mut" style="font-size:12px">faixa de R$ 33 mil a R$ 210 mil</span></td></tr>
+        <tr><td>ROI consolidado e cupom dentro do orçamento de R$ 40 mil</td><td class="num"><span class="pending">Aula 10</span></td></tr>
+      </tbody>
+    </table>
+    <table style="font-size:14px">
+      <thead><tr><th>Métrica de acompanhamento</th><th>Meta na semana 10</th></tr></thead>
+      <tbody>
+        <tr><td><b>Churn mensal</b> (North Star do Conselho)</td><td>trajetória de 10,2% em direção a 6,0% <span class="pending">meta intermediária a definir</span></td></tr>
+        <tr><td><b>Uplift</b>: saída dos contatados × controle</td><td>≥ 1,5 pp nas personas ativas</td></tr>
+        <tr><td><b>Desligamento da renovação</b>, contatados × controle</td><td>menor no contatado; nunca maior</td></tr>
+        <tr><td><b>Resgate do cupom</b></td><td>abaixo do ponto de empate (~59% com LTV de R$ 287)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span class="src">Cupom: 30% por 3 meses no mensal = R$ 35,91 por resgate; 1.500 × 94% que ficam × R$ 35,91 ≈ R$ 50 mil. Empate do cupom: 6,9 pp × R$ 287 ÷ (94% × R$ 35,91). Capacidade de CRM (1.500 WhatsApps e 300 CS por mês) e orçamento de R$ 40 mil: premissas do case.</span><span>6 / 7</span></div>
+</section>
+
+<!-- ============================== 6. RISCOS ============================== -->
+<section class="slide">
+  <div class="kicker">6 · Riscos e contingências</div>
+  <h2>O maior risco é o contato causar a saída; por isso cada ação nasce com grupo de controle e gatilho de pausa</h2>
+
+  <table style="margin-top:16px;font-size:14.2px">
+    <thead><tr><th style="width:250px">O que pode dar errado</th><th>Como vamos saber antes</th><th style="width:330px">Contingência</th></tr></thead>
+    <tbody>
+      <tr><td><b class="risk">Acordar quem está quieto</b><br><span class="mut">já visto no anual adormecido</span></td>
+          <td>Desligamento da renovação semanal, contatados × controle de 10%, por persona.</td>
+          <td><b>Pausar o disparo</b> se o contatado desligar ≥ 2 pp acima do controle.</td></tr>
+      <tr><td><b>O efeito no anual ainda não apareceu</b></td>
+          <td>A janela de agosto teve 51 dias: só ~25% dos adormecidos chegaram à renovação. Acompanhar as renovações de out–dez.</td>
+          <td>Manter a exclusão até a leitura de dezembro; testar outro formato só em grupo pequeno, com controle.</td></tr>
+      <tr><td><b>O score aponta quem já decidiu</b></td>
+          <td>49% do topo já desligaram a renovação: o modelo lê muito o calendário de cobrança e pouco o uso.</td>
+          <td>Agir na janela entre os dois avisos da loja; dar prioridade a quem está em risco e ainda com a renovação ligada.</td></tr>
+      <tr><td><b>Os números do data room não valem no case v2</b></td>
+          <td>O data room tem 14.753 assinantes e churn de 6,6%; o case v2, 27.901 e 10,2%. Medir no modo sombra (semanas 3–4).</td>
+          <td>Recalibrar o corte e o tamanho das personas antes de ligar a ação.</td></tr>
+      <tr><td><b>O cupom vira custo sem retorno</b></td>
+          <td>Resgate acompanhado por semana; o arquivo de agosto não diz quem resgatou.</td>
+          <td>Cortar o cupom se o resgate passar do empate; ficar só com o desafio.</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="margin-top:14px;background:var(--warn-soft);font-size:15px;line-height:1.45">
+    <b>Plano B explícito:</b> se na semana 8 o uplift nas personas ativas não for maior que zero contra o controle, voltamos ao <b>Caminho A no site</b>
+    (MVP em 4 semanas) mais o <b>desafio automático para todo novato no 1º mês</b>, que não depende do score.
+    <br><span class="mut" style="font-size:13.5px">O que o dado não permite afirmar: o motivo da saída (só ~10% responderam à pesquisa, e só no site) e o efeito causal fora de um sorteio.</span>
+  </div>
+  <div class="foot"><span class="src">Evidências: campanha de 10/08 (sorteio com controle), modelo testado fora da amostra e reconciliação de assinantes com eventos_assinatura.csv. Limitações detalhadas em saidas/personas_rede_neural.md e saidas/uplift_campanha.md.</span><span>7 / 7</span></div>
+</section>
+
+</div>
+
+<div class="nav"><button id="prev" aria-label="Slide anterior">‹</button><span id="pos"></span><button id="next" aria-label="Próximo slide">›</button></div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  const pos=document.getElementById('pos');
+  function fit(){
+    const s=Math.min(window.innerWidth/1280,window.innerHeight/720)*0.96;
+    slides.forEach(el=>el.style.transform=`translate(-50%,-50%) scale(${s})`);
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((el,k)=>el.classList.toggle('on',k===i));
+    pos.textContent=`${i+1} / ${slides.length}`;
+    history.replaceState(null,'',`#${i+1}`);
+  }
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+  });
+  window.addEventListener('resize',fit);
+  fit(); show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+{
+ "v2": {
+  "base": 27901,
+  "churn_mes": 0.102,
+  "meta_churn": 0.06,
+  "ltv": 287,
+  "cac": 142,
+  "ticket": 39.9,
+  "ltv_cac_serie_b": 3.0,
+  "ltv_cac": 2.0211267605633805,
+  "saidas_mes": 2845.902,
+  "ltv_em_risco_mes": 816773.8740000001,
+  "saidas_mes_na_meta": 1674.06,
+  "gap_saidas_mes": 1171.842,
+  "gap_ltv_mes": 336318.65400000004
+ },
+ "personas": [
+  {
+   "persona": "Anual adormecido",
+   "pct_base": 0.19033416932149394,
+   "n_v2": 5311.0,
+   "churn60_hist": 0.17570202808112326,
+   "indice_risco": 1.5377603204678403,
+   "cobertura_saidas": 0.28404791929382095,
+   "pct_anual": 0.9896723646723646,
+   "dias_ativos_mes": 0.9491927825261159,
+   "sessoes_app_mes": 1.8676400759734095,
+   "pct_renov_desligada": 0.6178774928774928,
+   "tempo_casa_mediana_meses": 11.366622864651774,
+   "receita_liq_mes_total": 62671.329965
+  },
+  {
+   "persona": "Novato em aquecimento",
+   "pct_base": 0.16491561038432861,
+   "n_v2": 4601.0,
+   "churn60_hist": 0.13838748495788206,
+   "indice_risco": 1.2111800048165424,
+   "cobertura_saidas": 0.1812736443883985,
+   "pct_anual": 0.33949856144677354,
+   "dias_ativos_mes": 3.8682011234415676,
+   "sessoes_app_mes": 4.672968899849294,
+   "pct_renov_desligada": 0.027127003699136867,
+   "tempo_casa_mediana_meses": 1.0512483574244416,
+   "receita_liq_mes_total": 75225.84655666666
+  },
+  {
+   "persona": "Treina com relógio",
+   "pct_base": 0.24632278180709008,
+   "n_v2": 6873.0,
+   "churn60_hist": 0.09172686384080687,
+   "indice_risco": 0.8028019543987462,
+   "cobertura_saidas": 0.21216897856242117,
+   "pct_anual": 0.5044028618602091,
+   "dias_ativos_mes": 9.334800953953405,
+   "sessoes_app_mes": 4.318290221977619,
+   "pct_renov_desligada": 0.05228398458998349,
+   "tempo_casa_mediana_meses": 10.775295663600525,
+   "receita_liq_mes_total": 104219.31425666666
+  },
+  {
+   "persona": "Treina pelo app",
+   "pct_base": 0.3984274384870874,
+   "n_v2": 11117.0,
+   "churn60_hist": 0.08884835852006254,
+   "indice_risco": 0.7776090109089165,
+   "cobertura_saidas": 0.3225094577553594,
+   "pct_anual": 0.5171827152092549,
+   "dias_ativos_mes": 9.38896450039696,
+   "sessoes_app_mes": 15.228025405466711,
+   "pct_renov_desligada": 0.04491323579448792,
+   "tempo_casa_mediana_meses": 10.64388961892247,
+   "receita_liq_mes_total": 167808.30809666665
+  }
+ ],
+ "churn60_medio_data_room": 0.11425839628094225,
+ "modelo": {
+  "top5": {
+   "captura": 0.46017699115044247,
+   "precisao": 0.9643366619115549
+  },
+  "top10": {
+   "captura": 0.6446562287270252,
+   "precisao": 0.6749821810406272
+  },
+  "top20": {
+   "captura": 0.773995915588836,
+   "precisao": 0.4052031361368496
+  },
+  "modelo_escolhido": "Regressão logística",
+  "auc_escolhido": 0.9282948453070858,
+  "auc_mlp": 0.9217093838883206,
+  "auc_boosting": 0.9259274712223707,
+  "comparacao": [
+   {
+    "variante": "completo",
+    "modelo": "Regressão logística",
+    "AUC": 0.9282948453070858,
+    "PR-AUC": 0.7463785971224361,
+    "precisão top 1500": 0.644,
+    "saídas captadas top 1500": 0.6575901974132062
+   },
+   {
+    "variante": "completo",
+    "modelo": "Rede neural (MLP)",
+    "AUC": 0.9217093838883206,
+    "PR-AUC": 0.7415498857030293,
+    "precisão top 1500": 0.638,
+    "saídas captadas top 1500": 0.6514635806671205
+   },
+   {
+    "variante": "completo",
+    "modelo": "Boosting (referência)",
+    "AUC": 0.9259274712223707,
+    "PR-AUC": 0.744536375826613,
+    "precisão top 1500": 0.6426666666666667,
+    "saídas captadas top 1500": 0.6562287270251872
+   }
+  ],
+  "taxa_base_teste": 0.10468928164196123
+ },
+ "uplift": {
+  "desafio_ativos_saida": {
+   "controle": 0.08270944741532976,
+   "tratado": 0.0639367816091954,
+   "uplift_pp": 1.877266580613436,
+   "ic_inf_pp": 0.5116505069723611,
+   "ic_sup_pp": 3.2428826542545113,
+   "n_trat": 2784,
+   "n_ctl": 2805
+  },
+  "desafio_ativos_desligou": {
+   "controle": 0.10267379679144385,
+   "tratado": 0.05747126436781609,
+   "uplift_pp": 4.520253242362776,
+   "ic_inf_pp": 3.1027706756539533,
+   "ic_sup_pp": 5.937735809071599,
+   "n_trat": 2784,
+   "n_ctl": 2805
+  },
+  "cupom_app_mensal_saida": {
+   "controle": 0.1323529411764706,
+   "tratado": 0.06356589147286822,
+   "uplift_pp": 6.878704970360237,
+   "ic_inf_pp": 3.7112383607284527,
+   "ic_sup_pp": 10.046171579992022,
+   "n_trat": 645,
+   "n_ctl": 680
+  },
+  "adormecido_desligou": {
+   "controle": 0.03901734104046243,
+   "tratado": 0.11626746506986028,
+   "uplift_pp": -7.725012402939785,
+   "ic_inf_pp": -9.737767651572483,
+   "ic_sup_pp": -5.712257154307086,
+   "n_trat": 2004,
+   "n_ctl": 692
+  },
+  "cupom_mensal_saida": {
+   "controle": 0.1451388888888889,
+   "tratado": 0.0880281690140845,
+   "uplift_pp": 5.71107198748044,
+   "ic_inf_pp": 3.3697383873089333,
+   "ic_sup_pp": 8.052405587651947,
+   "n_trat": 1420,
+   "n_ctl": 1440
+  },
+  "desafio_mensal_saida": {
+   "controle": 0.1451388888888889,
+   "tratado": 0.11126373626373626,
+   "uplift_pp": 3.3875152625152642,
+   "ic_inf_pp": 0.9546101858327507,
+   "ic_sup_pp": 5.820420339197778,
+   "n_trat": 1456,
+   "n_ctl": 1440
+  },
+  "geral": {
+   "desafio": {
+    "controle": 0.09751327186364907,
+    "tratado": 0.08677098150782361,
+    "uplift_pp": 1.0742290355825455,
+    "ic_inf_pp": -0.2713791831311209,
+    "ic_sup_pp": 2.4198372542962114,
+    "n_trat": 3515,
+    "n_ctl": 3579
+   },
+   "cupom": {
+    "controle": 0.09751327186364907,
+    "tratado": 0.07834101382488479,
+    "uplift_pp": 1.917225803876428,
+    "ic_inf_pp": 0.5968037718980236,
+    "ic_sup_pp": 3.237647835854833,
+    "n_trat": 3472,
+    "n_ctl": 3579
+   },
+   "conteudo": {
+    "controle": 0.09751327186364907,
+    "tratado": 0.09144625773776027,
+    "uplift_pp": 0.6067014125888794,
+    "ic_inf_pp": -0.7507548845580464,
+    "ic_sup_pp": 1.9641577097358052,
+    "n_trat": 3554,
+    "n_ctl": 3579
+   }
+  },
+  "cupom_resgate_empate_app": 0.17643032994016175
+ },
+ "escala_v2": {
+  "n_ativos_v2": 22591.0,
+  "n_adormecido_v2": 5311.0,
+  "desafio_retidos": 424.0932932263814,
+  "desafio_retidos_inf": 115.58696603012612,
+  "desafio_retidos_sup": 732.5996204226367,
+  "desafio_custo": 225.91,
+  "adormecido_desligamentos_extra": 410.27540872013196,
+  "desafio_ltv_preservado": 121714.77515597145,
+  "desafio_ltv_inf": 33173.4592506462,
+  "desafio_ltv_sup": 210256.09106129673,
+  "adormecido_ltv_em_risco": 117749.04230267787
+ },
+ "canal": {
+  "saidas_jun_set": 3389,
+  "pela_loja": 2271,
+  "pelo_site": 1118,
+  "responderam_pesquisa": 353
+ }
+}
