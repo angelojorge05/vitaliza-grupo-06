@@ -42,3 +42,25 @@ ORCAMENTO_CRM_MES = 40_000.00  # inclui descontos concedidos e custo de IA gener
 CHAVE_DEDUP_PAGAMENTOS = [
     "user_id", "dt_brt", "valor_num", "metodo", "status", "tentativa",
 ]
+
+# ---------------------------------------------------------------- modelo final e API (decisão 139)
+SEMENTE = 2026  # random_state de todos os modelos do modelo final
+
+# Threshold (D2): contatar os TOP_N_CONTATO assinantes de maior score em 30/09 = teto de WhatsApp do case.
+# É o plano B do plano de finalização e ainda precisa da confirmação do grupo. Único lugar a mudar;
+# depois, rodar src/13_modelo_final.py para regravar o threshold no .joblib.
+TOP_N_CONTATO = 1500
+
+# Ação por persona (segmentação de referência, decisão 47) e plano, para quem fica dentro do corte.
+# Fora do corte: sem contato ativo. Premissas do grupo, a confirmar (Anexo A).
+ACAO_POR_PERSONA = {
+    ("Engajado no app", "mensal"): "cupom de 30% por 3 meses via WhatsApp",
+    ("Engajado no app", "anual"): "desafio de 6 semanas por push e e-mail",
+    ("Engajado com relógio", "mensal"): "cupom de 30% por 3 meses via WhatsApp",
+    ("Engajado com relógio", "anual"): "desafio de 6 semanas por push e e-mail",
+    ("Esfriando", "mensal"): "WhatsApp com plano personalizado e cupom de 30% por 3 meses (decisão 53)",
+    ("Esfriando", "anual"): "não contatar: indício de piora com o contato (decisão 52)",
+    ("Parado (anual dormente)", "mensal"): "não contatar: grupo 'não acordar' (decisão 52)",
+    ("Parado (anual dormente)", "anual"): "não contatar: grupo 'não acordar' (decisão 52)",
+}
+ACAO_FORA_DO_CORTE = "sem contato ativo; monitorar"

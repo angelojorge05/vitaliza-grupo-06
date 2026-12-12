@@ -281,5 +281,212 @@
    "resgate_empate": 0.3827189207566964,
    "resgate_max_no_orcamento": 0.7811102443378498
   }
+ },
+ "referencia": {
+  "fonte": "src/15_numeros_referencia.py (decisões 47, 139 e 140)",
+  "personas": {
+   "Engajado no app": {
+    "contas": 6779,
+    "pct_base": 0.45899999999999996,
+    "saida_60d": 0.106,
+    "indice_risco": 0.8688524590163934,
+    "pct_saidas": 0.4140670412710715,
+    "pct_receita": 0.47669543773119605,
+    "ticket_liq": 28.52,
+    "mensais": 3372,
+    "anuais": 3407,
+    "valor_retido_6m": 145.92000000000002
+   },
+   "Engajado com relógio": {
+    "contas": 4390,
+    "pct_base": 0.298,
+    "saida_60d": 0.109,
+    "indice_risco": 0.8934426229508197,
+    "pct_saidas": 0.2702964541755474,
+    "pct_receita": 0.3085080147965475,
+    "ticket_liq": 28.5,
+    "mensais": 2196,
+    "anuais": 2194,
+    "valor_retido_6m": 145.8
+   },
+   "Esfriando": {
+    "contas": 2824,
+    "pct_base": 0.191,
+    "saida_60d": 0.18600000000000003,
+    "indice_risco": 1.5245901639344266,
+    "pct_saidas": 0.2594458438287154,
+    "pct_receita": 0.17410604192355117,
+    "ticket_liq": 25.01,
+    "mensais": 704,
+    "anuais": 2120,
+    "valor_retido_6m": 124.86000000000001
+   },
+   "Parado (anual dormente)": {
+    "contas": 760,
+    "pct_base": 0.052000000000000005,
+    "saida_60d": 0.135,
+    "indice_risco": 1.1065573770491803,
+    "pct_saidas": 0.05619066072466576,
+    "pct_receita": 0.040690505548705305,
+    "ticket_liq": 21.67,
+    "mensais": 3,
+    "anuais": 757,
+    "valor_retido_6m": 104.82000000000002
+   }
+  },
+  "efeitos": {
+   "desafio_engajados_saida": {
+    "controle": 0.14775910364145659,
+    "tratado": 0.10925539318023661,
+    "uplift_pp": 3.8503710461219978,
+    "ic_inf_pp": 1.4030600178477362,
+    "ic_sup_pp": 6.297682074396259,
+    "n_trat": 1437,
+    "n_ctl": 1428
+   },
+   "desafio_engajados_desligou": {
+    "controle": 0.10395434162250305,
+    "tratado": 0.05952380952380952,
+    "uplift_pp": 4.443053209869354,
+    "ic_inf_pp": 2.912826330466277,
+    "ic_sup_pp": 5.97328008927243,
+    "n_trat": 2436,
+    "n_ctl": 2453
+   },
+   "cupom_mensais_contataveis_saida": {
+    "controle": 0.14481268011527376,
+    "tratado": 0.09117647058823529,
+    "uplift_pp": 5.363620952703847,
+    "ic_inf_pp": 2.9619031973996433,
+    "ic_sup_pp": 7.765338708008052,
+    "n_trat": 1360,
+    "n_ctl": 1388
+   },
+   "cupom_app_mensal_saida": {
+    "controle": 0.1421188630490956,
+    "tratado": 0.07476635514018691,
+    "uplift_pp": 6.735250790890869,
+    "ic_inf_pp": 3.636968340409502,
+    "ic_sup_pp": 9.833533241372235,
+    "n_trat": 749,
+    "n_ctl": 774
+   },
+   "contato_esfriando_mensal_saida": {
+    "controle": 0.19230769230769232,
+    "tratado": 0.16631130063965885,
+    "uplift_pp": 2.599639166803347,
+    "ic_inf_pp": -4.443578952926217,
+    "ic_sup_pp": 9.64285728653291,
+    "n_trat": 469,
+    "n_ctl": 156
+   },
+   "contato_esfriando_anual_saida": {
+    "controle": 0.73,
+    "tratado": 0.8156028368794326,
+    "uplift_pp": -8.56028368794326,
+    "ic_inf_pp": -18.368737576119994,
+    "ic_sup_pp": 1.248170200233474,
+    "n_trat": 282,
+    "n_ctl": 100
+   },
+   "contato_parado_desligou": {
+    "controle": 0.06666666666666667,
+    "tratado": 0.3533834586466165,
+    "uplift_pp": -28.671679197994987,
+    "ic_inf_pp": -34.97299857548944,
+    "ic_sup_pp": -22.37035982050053,
+    "n_trat": 399,
+    "n_ctl": 135
+   }
+  },
+  "modelo_final": {
+   "modelo": "XGBoost (decisão 139)",
+   "auc": 0.9148944473369586,
+   "auc_so_mensais": 0.7333582146433519,
+   "taxa_base_teste": 0.1191407639234654,
+   "n_teste": 14059,
+   "top5": {
+    "captura": 0.4077611940298507,
+    "precisao": 0.9729344729344729
+   },
+   "top10": {
+    "captura": 0.5540298507462686,
+    "precisao": 0.6604982206405694
+   },
+   "top20": {
+    "captura": 0.7176119402985075,
+    "precisao": 0.42760583422269655
+   }
+  },
+  "plano_30set": {
+   "top_n": 1500,
+   "dentro": 1500,
+   "nao_contatar_no_corte": 502,
+   "whatsapp_mensais": 897,
+   "desafio_anuais_engajados_no_corte": 101,
+   "por_persona_plano": [
+    {
+     "persona": "Engajado com relógio",
+     "plano_atual": "anual",
+     "n": 53
+    },
+    {
+     "persona": "Engajado com relógio",
+     "plano_atual": "mensal",
+     "n": 246
+    },
+    {
+     "persona": "Engajado no app",
+     "plano_atual": "anual",
+     "n": 48
+    },
+    {
+     "persona": "Engajado no app",
+     "plano_atual": "mensal",
+     "n": 410
+    },
+    {
+     "persona": "Esfriando",
+     "plano_atual": "anual",
+     "n": 360
+    },
+    {
+     "persona": "Esfriando",
+     "plano_atual": "mensal",
+     "n": 241
+    },
+    {
+     "persona": "Parado (anual dormente)",
+     "plano_atual": "anual",
+     "n": 139
+    },
+    {
+     "persona": "Parado (anual dormente)",
+     "plano_atual": "mensal",
+     "n": 3
+    }
+   ]
+  },
+  "desafio_engajados": {
+   "n": 11169,
+   "frac_pode_sair": 0.546738920069673,
+   "valor_retido_6m": 145.87283373623424,
+   "custo_envio": 111.69,
+   "retidos": 235.1239474645556,
+   "margem": 34298.196495904194,
+   "retidos_inf": 85.67823879163801,
+   "margem_inf": 12498.127482065986,
+   "retidos_sup": 384.5696561374732,
+   "margem_sup": 56098.2655097424
+  },
+  "nao_acordar_parado": {
+   "n": 760,
+   "n_renovacao_ligada": 495,
+   "valor_retido_6m": 104.82000000000002,
+   "desligamentos_extra": 141.9248120300752,
+   "desligamentos_extra_inf": 110.73328111147761,
+   "desligamentos_extra_sup": 173.11634294867272,
+   "margem_em_risco": 14876.558796992485
+  }
  }
 }

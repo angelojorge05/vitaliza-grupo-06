@@ -1,7 +1,9 @@
 """Planilha do ROI do plano de retenção (Board Deck, Slide 5), com fórmulas abertas.
 
-Lê:  saidas/risco_60d_30set.csv (score e persona de cada pagante em 30/09, gerado por src/03)
-     saidas/board_deck_numeros.json (efeitos da campanha de 10/08 e números do case v1, gerado por src/05)
+Lê:  saidas/score_30set_referencia.csv (score do modelo final e persona de referência de cada pagante em 30/09,
+     gerado por src/15 a partir de src/13; decisões 47, 139 e 140)
+     saidas/board_deck_numeros.json (bloco "referencia": personas, efeitos da campanha de 10/08 por persona de
+     referência, gerado por src/15; bloco "v1": números do case v1, gerado por src/05)
 Grava: saidas/roi_plano_retencao.xlsx
 
 Os números vindos dos dados entram como valores (azul, com a fonte ao lado). Tudo o que é conta
@@ -19,17 +21,18 @@ RAIZ = Path(__file__).resolve().parents[1]
 SAIDAS = RAIZ / "saidas"
 ARQ = SAIDAS / "roi_plano_retencao.xlsx"
 
-risco = pd.read_csv(SAIDAS / "risco_60d_30set.csv")
+risco = pd.read_csv(SAIDAS / "score_30set_referencia.csv")
 num = json.loads((SAIDAS / "board_deck_numeros.json").read_text(encoding="utf-8"))
-if "v1" not in num or "cupom_mensal_saida" not in num["uplift"]:
+if "v1" not in num or "referencia" not in num:
     # cópia local anterior à decisão 138 (case v1): usa a versão da main do grupo
     import subprocess
     num = json.loads(subprocess.run(["git", "show", "origin/main:saidas/board_deck_numeros.json"], cwd=RAIZ,
                                     capture_output=True, check=True).stdout.decode("utf-8"))
-    print("board_deck_numeros.json lido de origin/main (versão case v1)")
-up = num["uplift"]
+    print("board_deck_numeros.json lido de origin/main")
+ref = num["referencia"]
+up = ref["efeitos"]
 v1 = num.get("v1", {})
-print(f"risco_60d_30set: {len(risco):,} pagantes; top 1.500: {int(risco.no_top_1500.sum()):,}")
+print(f"score_30set_referencia: {len(risco):,} pagantes; dentro do corte: {int(risco.dentro_do_corte.sum()):,}")
 
 # ---------- estilos ----------
 F = "Arial"
@@ -126,7 +129,7 @@ prem = [
     (27, "Resgate do cupom entre quem fica", 0.50, PCT, "%",
      "Premissa do grupo, SEM DADO: o arquivo da campanha de agosto não diz quem resgatou. O ponto de empate está na aba ROI"),
     (28, "Linha da aba Efeitos usada para o cupom (6 ou 7)", 6, INT, "linha",
-     "6 = cupom em todos os mensais (5,7 pp, mais amplo). 7 = cupom só no mensal 'Treina pelo app' (6,9 pp, o número do deck). Decisão do grupo"),
+     f"6 = cupom nos mensais contatáveis: Engajados e Esfriando ({up['cupom_mensais_contataveis_saida']['uplift_pp']:.1f} pp, mais amplo). 7 = só no mensal Engajado no app ({up['cupom_app_mensal_saida']['uplift_pp']:.1f} pp, amostra menor). Decisão do grupo".replace(".", ",")),
     (29, "Tokens de entrada por mensagem gerada (prompt + dados do cliente)", 1500, INT, "tokens",
      "Premissa do grupo: briefing + segmento + score + 5 a 10 variáveis. Conferir com o app da Tecnologia"),
     (30, "Tokens de saída por mensagem gerada", 250, INT, "tokens", "Premissa do grupo: mensagem curta de WhatsApp ou e-mail"),
@@ -147,46 +150,58 @@ cel(P, "D35", "Conta: (tokens de entrada × preço + tokens de saída × preço)
 # Segmentos
 # =====================================================================
 S = wb.create_sheet("Segmentos")
-for col, w in zip("ABCDEFGHI", [26, 13, 11, 15, 15, 15, 15, 13, 70]):
+for col, w in zip("ABCDEFGHIJ", [26, 13, 11, 15, 15, 15, 15, 12, 14, 70]):
     S.column_dimensions[col].width = w
 cel(S, "A1", "Personas em 30/09/2026 e topo do score", TIT)
-cel(S, "A2", "Fonte: saidas/risco_60d_30set.csv (src/03, regressão logística; personas de src/02). "
-             "A segmentação ainda está em decisão (D1): se o grupo trocar de segmentação, refazer esta aba.", CINZA)
+cel(S, "A2", "Fonte: segmentação de referência decidida pelo grupo (decisão 47). Assinantes, % mensal e receita: "
+             "saidas/matriz_persona_plano.md. Corte: saidas/score_30set_referencia.csv (modelo final XGBoost, src/13; "
+             "top 1.500 = plano B da D2, a confirmar). As colunas E a G vêm da segmentação refeita neste ambiente, "
+             "que difere da oficial em até 45 contas por persona (decisão 139).", CINZA)
 cab = ["Persona", "Assinantes", "% mensal", "Receita líq. média (R$/mês)", "Top 1.500 · mensal",
-       "Top 1.500 · anual", "Score médio do top mensal", "Entra na ação?", "Por quê"]
+       "Top 1.500 · anual", "Score médio do top mensal", "Desafio?", "WhatsApp aos mensais do corte?", "Por quê"]
 for i, t in enumerate(cab):
     c = S.cell(row=4, column=i + 1, value=t); c.font = NEG; c.alignment = Alignment(wrap_text=True); c.border = CAIXA
-ordem = ["Treina pelo app", "Treina com relógio", "Novato em aquecimento", "Anual adormecido"]
+ordem = ["Engajado no app", "Engajado com relógio", "Esfriando", "Parado (anual dormente)"]
 porque = {
-    "Treina pelo app": "Ativo. Desafio para todos; cupom por WhatsApp para os mensais do topo do score",
-    "Treina com relógio": "Ativo. Idem",
-    "Novato em aquecimento": "Ativo. Idem (2 em cada 3 no mensal)",
-    "Anual adormecido": "NÃO PERTURBAR: na campanha de agosto, as três mensagens aumentaram o desligamento da renovação",
+    "Engajado no app": "Desafio para todos (reduziu a saída na campanha); cupom por WhatsApp para os mensais do corte",
+    "Engajado com relógio": "Idem",
+    "Esfriando": "Só os mensais do corte, por WhatsApp (decisão 53). O anual fica fora: na campanha, o contato piorou a saída (indício, decisão 52)",
+    "Parado (anual dormente)": "NÃO ACORDAR: na campanha, as três mensagens levaram o desligamento da renovação de 6,7% a 35,3% (decisão 52)",
 }
+seg_desafio = {"Engajado no app": "Sim", "Engajado com relógio": "Sim", "Esfriando": "Não", "Parado (anual dormente)": "Não"}
+seg_whats = {"Engajado no app": "Sim", "Engajado com relógio": "Sim", "Esfriando": "Sim", "Parado (anual dormente)": "Não"}
 for i, p in enumerate(ordem):
     ln = 5 + i
     d = risco[risco.persona == p]
-    top = d[d.no_top_1500]
+    top = d[d.dentro_do_corte == 1]
     tm = top[top.plano_atual == "mensal"]
+    rp = ref["personas"][p]
     cel(S, f"A{ln}", p)
-    cel(S, f"B{ln}", len(d), AZUL, INT)
-    cel(S, f"C{ln}", round(float((d.plano_atual == "mensal").mean()), 4), AZUL, PCT)
-    cel(S, f"D{ln}", round(float(d.receita_liq_mes.mean()), 2), AZUL, BRL2)
+    cel(S, f"B{ln}", rp["contas"], AZUL, INT)
+    cel(S, f"C{ln}", round(rp["mensais"] / rp["contas"], 4), AZUL, PCT)
+    cel(S, f"D{ln}", round(rp["ticket_liq"], 2), AZUL, BRL2)
     cel(S, f"E{ln}", len(tm), AZUL, INT)
     cel(S, f"F{ln}", int((top.plano_atual == "anual").sum()), AZUL, INT)
-    cel(S, f"G{ln}", round(float(tm.risco_60d.mean()), 4) if len(tm) else 0, AZUL, PCT)
-    cel(S, f"H{ln}", "Não" if p == "Anual adormecido" else "Sim", AZUL, fill=AMARELO)
-    cel(S, f"I{ln}", porque[p], CINZA)
+    cel(S, f"G{ln}", round(float(tm.score.mean()), 4) if len(tm) else 0, AZUL, PCT)
+    cel(S, f"H{ln}", seg_desafio[p], AZUL, fill=AMARELO)
+    cel(S, f"I{ln}", seg_whats[p], AZUL, fill=AMARELO)
+    cel(S, f"J{ln}", porque[p], CINZA)
 cel(S, "A9", "Total", NEG)
 for col in "BEF":
     cel(S, f"{col}9", f"=SUM({col}5:{col}8)", NEG, INT)
-for col in "ABCDEFGHI":
+for col in "ABCDEFGHIJ":
     S[f"{col}9"].fill = FUNDO_TOT
-cel(S, "A11", "Ativas (entram na ação)", NEG)
+cel(S, "A11", "Entram na ação", NEG)
 cel(S, "B11", '=SUMIFS(B5:B8,H5:H8,"Sim")', PRETO, INT)
 cel(S, "D11", '=SUMPRODUCT((H5:H8="Sim")*B5:B8*D5:D8)/B11', PRETO, BRL2)
-cel(S, "E11", '=SUMIFS(E5:E8,H5:H8,"Sim")', PRETO, INT)
-cel(S, "I11", "Receita média das ativas: média ponderada pelo tamanho. Top mensal das ativas = elegíveis ao cupom por WhatsApp", CINZA)
+cel(S, "E11", '=SUMIFS(E5:E8,I5:I8,"Sim")', PRETO, INT)
+cel(S, "J11", "B e D: personas do desafio (receita média ponderada pelo tamanho). E: mensais do corte elegíveis ao WhatsApp com cupom", CINZA)
+cel(S, "A13", "Parado com a renovação ligada em 30/09")
+cel(S, "B13", ref["nao_acordar_parado"]["n_renovacao_ligada"], AZUL, INT)
+cel(S, "J13", "Só nesses o contato pode fazer desligar a renovação (o efeito foi medido em quem estava com ela ligada)", CINZA)
+cel(S, "A14", "Fração do desafio que pode sair em 60 dias")
+cel(S, "B14", round(ref["desafio_engajados"]["frac_pode_sair"], 4), AZUL, PCT)
+cel(S, "J14", "Sorteados Engajados que podiam sair na janela da campanha (mensal ou anual no aniversário): o efeito na saída foi medido nesses", CINZA)
 
 # =====================================================================
 # Efeitos (campanha de 10/08)
@@ -195,18 +210,18 @@ E = wb.create_sheet("Efeitos")
 for col, w in zip("ABCDEFGHIJK", [22, 30, 20, 9, 9, 12, 12, 11, 11, 11, 60]):
     E.column_dimensions[col].width = w
 cel(E, "A1", "Efeito medido na campanha de 10/08/2026 (sorteio com grupo de controle)", TIT)
-cel(E, "A2", "Fonte: saidas/board_deck_numeros.json → uplift (src/04_uplift_campanha.py). Saída até 30/09. "
-             "Uplift = churn do controle − churn de quem recebeu; IC de 95% por bootstrap. "
+cel(E, "A2", "Fonte: saidas/board_deck_numeros.json → referencia.efeitos (src/15, sobre a base de src/uplift_campanha.py). "
+             "Saída até 30/09, entre quem podia sair. Uplift = churn do controle − churn de quem recebeu; IC de 95% (aproximação normal). "
              "Pessimista = limite inferior do IC, realista = estimativa, otimista = limite superior.", CINZA)
 cab = ["Ação", "Segmento", "Desfecho", "n recebeu", "n controle", "Churn controle", "Churn recebeu",
        "Uplift", "IC 95% inf.", "IC 95% sup.", "Observação"]
 for i, t in enumerate(cab):
     c = E.cell(row=4, column=i + 1, value=t); c.font = NEG; c.alignment = Alignment(wrap_text=True); c.border = CAIXA
 ef = [
-    (5, "Desafio de 6 semanas", "3 personas ativas", "saiu em 60 dias", up["desafio_ativos_saida"], "Base do bloco do desafio"),
-    (6, "Cupom 30% por 3 meses", "Todos os mensais", "saiu em 60 dias", up["cupom_mensal_saida"], "Opção ampla para o cupom"),
-    (7, "Cupom 30% por 3 meses", "Mensal 'Treina pelo app'", "saiu em 60 dias", up["cupom_app_mensal_saida"], "Número usado no deck (6,9 pp); amostra menor"),
-    (8, "Desafio, cupom e conteúdo", "Anual adormecido", "desligou a renovação", up["adormecido_desligou"], "Efeito NEGATIVO: o contato fez desligar mais"),
+    (5, "Desafio de 6 semanas", "Engajados (app e relógio)", "saiu em 60 dias", up["desafio_engajados_saida"], "Base do bloco do desafio"),
+    (6, "Cupom 30% por 3 meses", "Mensais de Engajados e Esfriando", "saiu em 60 dias", up["cupom_mensais_contataveis_saida"], "Opção ampla para o cupom (padrão)"),
+    (7, "Cupom 30% por 3 meses", "Mensal Engajado no app", "saiu em 60 dias", up["cupom_app_mensal_saida"], "Amostra menor"),
+    (8, "Desafio, cupom e conteúdo", "Parado (anual dormente)", "desligou a renovação", up["contato_parado_desligou"], "Efeito NEGATIVO: o contato fez desligar mais"),
 ]
 for ln, acao, seg, desf, u, obs in ef:
     cel(E, f"A{ln}", acao); cel(E, f"B{ln}", seg); cel(E, f"C{ln}", desf)
@@ -244,15 +259,16 @@ def linha(ln, rot, un, formulas, fmt, conta, fonte=PRETO, negrito=False, total=F
 
 
 # ---- Bloco 1: desafio ----
-faixa(R, 5, "1 · Desafio de 6 semanas por push e e-mail · personas ativas")
-linha(6, "Elegíveis (personas ativas)", "contas", "=Segmentos!$B$11", INT, "Aba Segmentos, coluna Entra na ação = Sim", VERDE)
+faixa(R, 5, "1 · Desafio de 6 semanas por push e e-mail · Engajados (app e relógio)")
+linha(6, "Elegíveis (Engajados)", "contas", "=Segmentos!$B$11", INT, "Aba Segmentos, coluna Desafio? = Sim", VERDE)
 linha(7, "Alcançados (fora do grupo de controle)", "contas", lambda c: f"=ROUND({c}6*(1-Premissas!$B$26),0)", INT, "Elegíveis × (1 − controle)")
 linha(8, "Churn do segmento em 60 dias (controle da campanha)", "%", "=Efeitos!$F$5", PCT, "Efeitos, linha 5", VERDE)
 linha(9, "Efeito da ação (redução relativa do churn)", "%", lambda c: f"=Efeitos!${ICOL[c]}$5/{c}8", PCT,
       "Uplift do cenário ÷ churn do controle: o efeito vem do sorteio de agosto, não de benchmark")
-linha(10, "Cancelamentos evitados", "contas", lambda c: f"={c}7*{c}8*{c}9", DEC1, "Alcançados × churn do segmento × efeito da ação")
-linha(11, "Margem mensal por retido (receita média das ativas − custo de servir)", "R$/mês",
-      "=Segmentos!$D$11-Premissas!$B$14", BRL2, "Mistura mensal e anual das ativas, como no arquivo", VERDE)
+linha(10, "Cancelamentos evitados", "contas", lambda c: f"={c}7*Segmentos!$B$14*{c}8*{c}9", DEC1,
+      "Alcançados × fração que pode sair em 60 dias × churn do segmento × efeito da ação")
+linha(11, "Margem mensal por retido (receita média dos Engajados − custo de servir)", "R$/mês",
+      "=Segmentos!$D$11-Premissas!$B$14", BRL2, "Mistura mensal e anual dos Engajados", VERDE)
 linha(12, "Receita preservada no horizonte", "R$", lambda c: f"={c}10*{c}11*Premissas!$B$25", BRL,
       "Evitados × margem × meses do horizonte. Quem ficaria de qualquer jeito não entra: só conta o evitado")
 linha(13, "Custo de canal (push + e-mail)", "R$", lambda c: f"={c}7*(Premissas!$B$17+Premissas!$B$18)", BRL, "Alcançados × (push + e-mail)")
@@ -261,9 +277,9 @@ linha(15, "Custo de oferta", "R$", 0, BRL, "Desafio não tem desconto")
 linha(16, "Custo total do bloco", "R$", lambda c: f"=SUM({c}13:{c}15)", BRL, "Canal + IA + oferta", negrito=True, total=True)
 
 # ---- Bloco 2: cupom ----
-faixa(R, 18, "2 · Cupom de 30% por 3 meses no WhatsApp · mensais ativos do topo do score")
-linha(19, "Elegíveis (mensais das ativas entre os 1.500 de maior risco)", "contas", "=Segmentos!$E$11", INT,
-      "Aba Segmentos. O anual adormecido do topo fica de fora", VERDE)
+faixa(R, 18, "2 · Cupom de 30% por 3 meses no WhatsApp · mensais contatáveis do topo do score")
+linha(19, "Elegíveis (mensais contatáveis entre os 1.500 de maior risco)", "contas", "=Segmentos!$E$11", INT,
+      "Aba Segmentos. O Parado e o Esfriando anual do topo ficam de fora", VERDE)
 linha(20, "Alcançados (fora do controle, dentro do teto)", "contas",
       lambda c: f"=MIN(ROUND({c}19*(1-Premissas!$B$26),0),Premissas!$B$20)", INT, "MIN(elegíveis × (1 − controle); teto do WhatsApp)")
 linha(21, "Churn do segmento em 60 dias (controle da campanha)", "%",
@@ -304,15 +320,15 @@ linha(44, "Resgate do cupom no ponto de empate", "%",
 linha(45, "Receita preservada se o retido ficar só 3 meses", "R$", lambda c: f"=({c}10*{c}11+{c}23*{c}24)*3", BRL,
       "Testa a premissa mais frágil (horizonte)")
 linha(46, "ROI se o retido ficar só 3 meses", "x", lambda c: f"=IF({c}36=0,0,({c}45-{c}36)/{c}36)", X, "")
-linha(47, "Anual adormecido: desligamentos evitados por NÃO contatar", "contas",
-      lambda c: f"=-SUMIFS(Segmentos!$B$5:$B$8,Segmentos!$A$5:$A$8,\"Anual adormecido\")*Efeitos!${ICOL[c]}$8", DEC1,
-      "Tamanho da persona × efeito negativo medido em agosto (pessimista aqui = menor dano evitado)")
+linha(47, "Parado: desligamentos evitados por NÃO contatar", "contas",
+      lambda c: f"=-Segmentos!$B$13*Efeitos!${ICOL[c]}$8", DEC1,
+      "Parados com a renovação ligada × efeito negativo medido em agosto (pessimista aqui = menor dano evitado)")
 linha(48, "Margem protegida pela exclusão no horizonte", "R$",
-      lambda c: f"={c}47*(SUMIFS(Segmentos!$D$5:$D$8,Segmentos!$A$5:$A$8,\"Anual adormecido\")-Premissas!$B$14)*Premissas!$B$25", BRL,
-      "Desligamentos evitados × (receita média do adormecido − custo de servir) × meses")
-# o IC do adormecido é negativo: o limite "inferior" é o dano maior. Inverter para que pessimista = menor dano.
-R["C47"].value = '=-SUMIFS(Segmentos!$B$5:$B$8,Segmentos!$A$5:$A$8,"Anual adormecido")*Efeitos!$J$8'
-R["E47"].value = '=-SUMIFS(Segmentos!$B$5:$B$8,Segmentos!$A$5:$A$8,"Anual adormecido")*Efeitos!$I$8'
+      lambda c: f"={c}47*(SUMIFS(Segmentos!$D$5:$D$8,Segmentos!$A$5:$A$8,\"Parado (anual dormente)\")-Premissas!$B$14)*Premissas!$B$25", BRL,
+      "Desligamentos evitados × (receita média do Parado − custo de servir) × meses")
+# o IC do Parado é negativo: o limite "inferior" é o dano maior. Inverter para que pessimista = menor dano.
+R["C47"].value = '=-Segmentos!$B$13*Efeitos!$J$8'
+R["E47"].value = '=-Segmentos!$B$13*Efeitos!$I$8'
 
 for ws in (P, S, E, R):
     ws.freeze_panes = "A5"
@@ -334,16 +350,16 @@ texto = [
     ("", PRETO),
     ("De onde vem cada número", NEG),
     ("• Case v1: preço, receitas líquidas, mix de pagamento, custo de servir, canais, tetos, ofertas, CAC e orçamento.", PRETO),
-    ("• Modelo do grupo (src/03, regressão logística): quem está entre os 1.500 de maior risco em 30/09 (aba Segmentos).", PRETO),
-    ("• Campanha de 10/08 (src/04): churn do controle e uplift de cada ação, com IC de 95% (aba Efeitos). "
+    ("• Modelo final do grupo (src/13, XGBoost, decisão 139): quem está entre os 1.500 de maior risco em 30/09 (aba Segmentos).", PRETO),
+    ("• Personas: segmentação de referência decidida pelo grupo (decisão 47), números de saidas/matriz_persona_plano.md.", PRETO),
+    ("• Campanha de 10/08 (src/uplift_campanha.py e src/15): churn do controle e uplift de cada ação, com IC de 95% (aba Efeitos). "
      "É a premissa justificada com dado do próprio grupo.", PRETO),
     ("• Premissas do grupo: horizonte, controle, resgate do cupom, tokens, câmbio e infraestrutura (aba Premissas).", PRETO),
     ("", PRETO),
     ("Decisões em aberto, que mudam esta planilha", NEG),
-    ("• D1, segmentação: a aba Segmentos usa as personas de src/02. Se o grupo ficar com a segmentação de referência "
-     "(decisão 47), refazer a aba e conferir a aba Efeitos.", PRETO),
-    ("• D2, threshold: o cupom usa os 1.500 de maior risco (teto do WhatsApp). Outro corte muda a aba Segmentos.", PRETO),
-    ("• Efeito do cupom: linha 6 (todos os mensais, 5,7 pp) ou linha 7 (só 'Treina pelo app', 6,9 pp, o número do deck).", PRETO),
+    ("• D2, threshold: o cupom usa os 1.500 de maior risco (teto do WhatsApp; TOP_N_CONTATO em config/parametros.py). "
+     "Outro corte: mudar o parâmetro e rodar src/13, src/15 e src/12.", PRETO),
+    ("• Efeito do cupom: linha 6 da aba Efeitos (mensais de Engajados e Esfriando) ou linha 7 (só o mensal Engajado no app).", PRETO),
     ("• Resgate do cupom: sem dado; o ponto de empate está na aba ROI, linha 44.", PRETO),
     ("• Infraestrutura: em zero até a Tecnologia informar o custo.", PRETO),
     ("", PRETO),

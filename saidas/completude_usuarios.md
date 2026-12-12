@@ -34,7 +34,7 @@ Em cada coluna, nulos + só espaço = vazios. Linhas: 64.948 antes e depois.
 
 ## E-mail repetido (possível pessoa em duas contas)
 
-- Nenhum e-mail se repete no texto bruto, mas **959 e-mails** aparecem em duas contas depois de ignorar maiúsculas e minúsculas (**1.918 contas**, 2 por e-mail), por exemplo `aline.campos28@gmail.com` e `ALINE.CAMPOS28@GMAIL.COM`.
+- Nenhum e-mail se repete no texto bruto, mas **959 e-mails** aparecem em duas contas depois de ignorar maiúsculas e minúsculas (**1.918 contas**, 2 por e-mail), por exemplo `fulano.silva@exemplo.com` e `FULANO.SILVA@EXEMPLO.COM` (exemplo fictício: o e-mail real não vai para o relatório).
 - Em 959 desses e-mails as duas contas têm a mesma data de nascimento, sexo e cidade; as datas de cadastro são diferentes.
 - 472 dessas contas têm assinatura em `assinaturas.csv`; nenhuma é conta de teste.
 - **Não removi nem juntei nada.** Cada `user_id` tem o seu onboarding, assinaturas e treinos; juntar contas exige uma regra que o dicionário não dá. Proposta: **marcar** (`flag_email_repetido`) e decidir depois, com o grupo, se as duas contas contam como uma pessoa.

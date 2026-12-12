@@ -99,7 +99,7 @@ def main() -> None:
           f"- Contas sem nenhum vazio nas outras 11 colunas: {fmt(comp_linha)} ({pct(comp_linha, n)}).", "",
           "## E-mail repetido (possível pessoa em duas contas)", "",
           f"- Nenhum e-mail se repete no texto bruto, mas **{fmt(n_pares)} e-mails** aparecem em duas contas depois de ignorar maiúsculas e minúsculas "
-          f"(**{fmt(len(rep))} contas**, 2 por e-mail), por exemplo `aline.campos28@gmail.com` e `ALINE.CAMPOS28@GMAIL.COM`.",
+          f"(**{fmt(len(rep))} contas**, 2 por e-mail), por exemplo `fulano.silva@exemplo.com` e `FULANO.SILVA@EXEMPLO.COM` (exemplo fictício: o e-mail real não vai para o relatório).",
           f"- Em {fmt(mesmo_perfil)} desses e-mails as duas contas têm a mesma data de nascimento, sexo e cidade; as datas de cadastro são diferentes.",
           f"- {fmt(contas_ass)} dessas contas têm assinatura em `assinaturas.csv`; nenhuma é conta de teste.",
           "- **Não removi nem juntei nada.** Cada `user_id` tem o seu onboarding, assinaturas e treinos; juntar contas exige uma regra que o dicionário não dá. "
