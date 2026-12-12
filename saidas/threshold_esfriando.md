@@ -1,6 +1,6 @@
 # Threshold e precisão × recall · persona Esfriando (insumo do Slide 4)
 
-> **Atenção (12/12/2026, decisão 138): os valores em R$ e os p\* deste relatório ainda usam o LTV de R$ 287 do case v2, que não vale no Artefato 2.** O script já foi corrigido para o case v1 (valor do cliente = margem de 6 meses do mensal, R$ 187,10) e precisa ser rodado de novo. A base (data room, 14.753 ativos em 30/09/2026) já é a do case v1 e não muda; contagens, precisão e recall também não. Conta de controle com a fórmula da seção 6: com a reversão medida de 13,5%, p\* do WhatsApp com plano personalizado sobe de 0,010 para 0,016, ainda abaixo do threshold 0,110 da decisão 53, que deve se manter. Com a oferta do mensal (R$ 36,31) e reversão de 15%, p\* passa de 0,843 para 1,29: acima de 1, a oferta para todos os Esfriando deixa de se pagar em qualquer score.
+> **Base:** data room com corte em 30/09/2026 (14.753 ativos), que reproduz o case v1. O valor do cliente perdido é a margem de 6 meses do case v1 (R$ 187,10, decisões 112 e 138); a versão de 24/11 usava o LTV de R$ 287 do case v2, que não vale.
 
 > **Atualizado em 24/11:** a frase e o threshold das seções 6 e 7 supõem que o contato nunca faz mal. A campanha de 10/08 mostrou sleeping dogs nos anuais parados e indício de piora no Esfriando anual. **A frase e o threshold válidos estão em `uplift_campanha.md`, seção 10** (só Esfriando mensal; reversão medida).
 
@@ -171,27 +171,27 @@ Cada linha é um threshold possível (os scores da árvore são as taxas das fol
 
 | threshold (score ≥) | alcance | VP | FP | precisão | recall | lift | saldo realista · WhatsApp + plano personalizado | saldo realista · WhatsApp + oferta do plano |
 |---|---|---|---|---|---|---|---|---|
-| 0,904 | 141 | 133 | 8 | 94,3% | 29,1% | 5,14 | R$ 5.669 | R$ 2.144 |
-| 0,799 | 186 | 160 | 26 | 86,0% | 35,0% | 4,69 | R$ 6.814 | R$ 1.673 |
-| 0,727 | 235 | 198 | 37 | 84,3% | 43,3% | 4,59 | R$ 8.430 | R$ 2.064 |
-| 0,544 | 274 | 213 | 61 | 77,7% | 46,6% | 4,24 | R$ 9.060 | R$ 1.294 |
-| 0,384 | 304 | 238 | 66 | 78,3% | 52,1% | 4,27 | R$ 10.124 | R$ 1.608 |
-| 0,358 | 358 | 250 | 108 | 69,8% | 54,7% | 3,80 | R$ 10.619 | R$ 164 |
-| 0,346 | 484 | 295 | 189 | 61,0% | 64,6% | 3,32 | R$ 12.506 | R$ -2.474 |
-| 0,248 | 496 | 298 | 198 | 60,1% | 65,2% | 3,27 | R$ 12.630 | R$ -2.781 |
-| 0,231 | 654 | 370 | 284 | 56,6% | 81,0% | 3,08 | R$ 15.667 | R$ -3.694 |
-| 0,216 | 677 | 374 | 303 | 55,2% | 81,8% | 3,01 | R$ 15.830 | R$ -4.357 |
-| 0,202 | 839 | 415 | 424 | 49,5% | 90,8% | 2,70 | R$ 17.530 | R$ -8.474 |
-| 0,177 | 885 | 425 | 460 | 48,0% | 93,0% | 2,62 | R$ 17.942 | R$ -9.714 |
-| 0,123 | 888 | 425 | 463 | 47,9% | 93,0% | 2,61 | R$ 17.941 | R$ -9.790 |
-| 0,116 | 914 | 430 | 484 | 47,0% | 94,1% | 2,56 | R$ 18.146 | R$ -10.519 |
-| 0,110 | 1.000 | 449 | 551 | 44,9% | 98,2% | 2,45 | R$ 18.929 | R$ -12.824 |
-| 0,052 | 1.088 | 454 | 634 | 41,7% | 99,3% | 2,27 | R$ 19.109 | R$ -14.844 |
-| 0,011 | 1.157 | 454 | 703 | 39,2% | 99,3% | 2,14 | R$ 19.082 | R$ -16.596 |
-| 0,006 | 1.223 | 457 | 766 | 37,4% | 100,0% | 2,04 | R$ 19.185 | R$ -18.144 |
-| 0,004 | 1.330 | 457 | 873 | 34,4% | 100,0% | 1,87 | R$ 19.142 | R$ -20.861 |
-| 0,003 | 1.603 | 457 | 1.146 | 28,5% | 100,0% | 1,55 | R$ 19.033 | R$ -27.796 |
-| 0,000 | 2.490 | 457 | 2.033 | 18,4% | 100,0% | 1,00 | R$ 18.678 | R$ -50.325 |
+| 0,904 | 141 | 133 | 8 | 94,3% | 29,1% | 5,14 | R$ 3.676 | R$ 151 |
+| 0,799 | 186 | 160 | 26 | 86,0% | 35,0% | 4,69 | R$ 4.416 | R$ -725 |
+| 0,727 | 235 | 198 | 37 | 84,3% | 43,3% | 4,59 | R$ 5.463 | R$ -903 |
+| 0,544 | 274 | 213 | 61 | 77,7% | 46,6% | 4,24 | R$ 5.868 | R$ -1.898 |
+| 0,384 | 304 | 238 | 66 | 78,3% | 52,1% | 4,27 | R$ 6.558 | R$ -1.959 |
+| 0,358 | 358 | 250 | 108 | 69,8% | 54,7% | 3,80 | R$ 6.873 | R$ -3.583 |
+| 0,346 | 484 | 295 | 189 | 61,0% | 64,6% | 3,32 | R$ 8.086 | R$ -6.895 |
+| 0,248 | 496 | 298 | 198 | 60,1% | 65,2% | 3,27 | R$ 8.165 | R$ -7.246 |
+| 0,231 | 654 | 370 | 284 | 56,6% | 81,0% | 3,08 | R$ 10.122 | R$ -9.239 |
+| 0,216 | 677 | 374 | 303 | 55,2% | 81,8% | 3,01 | R$ 10.226 | R$ -9.962 |
+| 0,202 | 839 | 415 | 424 | 49,5% | 90,8% | 2,70 | R$ 11.311 | R$ -14.693 |
+| 0,177 | 885 | 425 | 460 | 48,0% | 93,0% | 2,62 | R$ 11.574 | R$ -16.083 |
+| 0,123 | 888 | 425 | 463 | 47,9% | 93,0% | 2,61 | R$ 11.572 | R$ -16.159 |
+| 0,116 | 914 | 430 | 484 | 47,0% | 94,1% | 2,56 | R$ 11.702 | R$ -16.963 |
+| 0,110 | 1.000 | 449 | 551 | 44,9% | 98,2% | 2,45 | R$ 12.201 | R$ -19.552 |
+| 0,052 | 1.088 | 454 | 634 | 41,7% | 99,3% | 2,27 | R$ 12.306 | R$ -21.647 |
+| 0,011 | 1.157 | 454 | 703 | 39,2% | 99,3% | 2,14 | R$ 12.279 | R$ -23.400 |
+| 0,006 | 1.223 | 457 | 766 | 37,4% | 100,0% | 2,04 | R$ 12.337 | R$ -24.992 |
+| 0,004 | 1.330 | 457 | 873 | 34,4% | 100,0% | 1,87 | R$ 12.294 | R$ -27.710 |
+| 0,003 | 1.603 | 457 | 1.146 | 28,5% | 100,0% | 1,55 | R$ 12.185 | R$ -34.644 |
+| 0,000 | 2.490 | 457 | 2.033 | 18,4% | 100,0% | 1,00 | R$ 11.830 | R$ -57.174 |
 
 Base toda (referência):
 
@@ -223,7 +223,7 @@ Base toda (referência):
 
 | premissa | valor | origem |
 |---|---|---|
-| ltv | R$ 287,00 | LTV médio · case v2 |
+| ltv | R$ 187,10 | margem de 6 meses do mensal · case v1 (decisões 112 e 138) |
 | whatsapp | R$ 0,40 | custo por WhatsApp · docs/contexto_case.md |
 | oferta_mensal | R$ 35,91 | oferta do mensal: 30% por 3 meses · docs/contexto_case.md |
 | oferta_anual | R$ 25,00 | oferta do anual: 1 mês grátis · docs/contexto_case.md |
@@ -236,29 +236,29 @@ Threshold de equilíbrio p\* (abaixo dele o contato custa mais do que salva):
 
 | intervenção | plano | custo por contato | p* pessimista (10%) | p* realista (15%) | p* otimista (25%) |
 |---|---|---|---|---|---|
-| WhatsApp + plano personalizado | mensal | R$ 0,40 | 0,014 | 0,009 | 0,006 |
-| WhatsApp + plano personalizado | anual | R$ 0,40 | 0,014 | 0,009 | 0,006 |
-| WhatsApp + oferta do plano | mensal | R$ 36,31 | 1,265 | 0,843 | 0,506 |
-| WhatsApp + oferta do plano | anual | R$ 25,40 | 0,885 | 0,590 | 0,354 |
+| WhatsApp + plano personalizado | mensal | R$ 0,40 | 0,021 | 0,014 | 0,009 |
+| WhatsApp + plano personalizado | anual | R$ 0,40 | 0,021 | 0,014 | 0,009 |
+| WhatsApp + oferta do plano | mensal | R$ 36,31 | 1,941 | 1,294 | 0,776 |
+| WhatsApp + oferta do plano | anual | R$ 25,40 | 1,358 | 0,905 | 0,543 |
 
 Melhor threshold por cenário (maior saldo no teste de 30/06):
 
 | intervenção | cenário | threshold | alcance | precisão | recall | saldo em 60 dias |
 |---|---|---|---|---|---|---|
-| WhatsApp + plano personalizado | pessimista (10%) | 0,006 | 1.223 | 37,4% | 100,0% | R$ 12.627 |
-| WhatsApp + plano personalizado | realista (15%) | 0,006 | 1.223 | 37,4% | 100,0% | R$ 19.185 |
-| WhatsApp + plano personalizado | otimista (25%) | 0,006 | 1.223 | 37,4% | 100,0% | R$ 32.301 |
-| WhatsApp + oferta do plano | pessimista (10%) | 0,904 | 141 | 94,3% | 29,1% | R$ 236 |
-| WhatsApp + oferta do plano | realista (15%) | 0,904 | 141 | 94,3% | 29,1% | R$ 2.144 |
-| WhatsApp + oferta do plano | otimista (25%) | 0,384 | 304 | 78,3% | 52,1% | R$ 8.438 |
+| WhatsApp + plano personalizado | pessimista (10%) | 0,006 | 1.223 | 37,4% | 100,0% | R$ 8.061 |
+| WhatsApp + plano personalizado | realista (15%) | 0,006 | 1.223 | 37,4% | 100,0% | R$ 12.337 |
+| WhatsApp + plano personalizado | otimista (25%) | 0,006 | 1.223 | 37,4% | 100,0% | R$ 20.887 |
+| WhatsApp + oferta do plano | pessimista (10%) | 0,904 | 141 | 94,3% | 29,1% | R$ -1.093 |
+| WhatsApp + oferta do plano | realista (15%) | 0,904 | 141 | 94,3% | 29,1% | R$ 151 |
+| WhatsApp + oferta do plano | otimista (25%) | 0,727 | 235 | 84,3% | 43,3% | R$ 2.801 |
 
 **Leitura:** com a intervenção barata (WhatsApp + plano personalizado), p\* fica perto de zero: qualquer Esfriando vale o contato, e o limite real é o **teto de 1.500 WhatsApp por mês**, não o custo. Aí o erro caro é o falso negativo e o **recall** pesa mais. Com oferta para todos, p\* passa do score de quase todas as folhas: a oferta só se paga em quem tem risco muito alto, e a **precisão** passa a mandar.
 
 ## 6. Frase de 24/11 (para a aula de 26/11)
 
-> Para o segmento **Esfriando**, acreditamos que o **recall** pesa mais porque deixar um cliente sair custa cerca de R$ 287 de LTV e o contato por WhatsApp com plano personalizado custa R$ 0,40 (p\* = 0,009). Com threshold de 0,006 no score da árvore, alcançamos 1.223 Esfriando com precisão de 37,4% e recall de 100,0%. Queremos verificar se essa precisão se mantém no arquivo de 4.000 do case v2 e se cabe no teto de 1.500 WhatsApp por mês.
+> Para o segmento **Esfriando**, acreditamos que o **recall** pesa mais porque deixar um cliente sair custa cerca de R$ 187 de margem em 6 meses e o contato por WhatsApp com plano personalizado custa R$ 0,40 (p\* = 0,014). Com threshold de 0,006 no score da árvore, alcançamos 1.223 Esfriando com precisão de 37,4% e recall de 100,0%. Queremos verificar se essa precisão se mantém em outro corte e se cabe no teto de 1.500 WhatsApp por mês.
 
-> Contraponto: se o contato levar a **oferta do plano** (R$ 36,31 no mensal, R$ 25,40 no anual), p\* sobe para 0,843 no mensal e a **precisão** passa a pesar mais: o melhor threshold realista é 0,904, com 141 contatos e saldo de R$ 2.144.
+> Contraponto: se o contato levar a **oferta do plano** (R$ 36,31 no mensal, R$ 25,40 no anual), p\* sobe para 1,294 no mensal e a **precisão** passa a pesar mais: o melhor threshold realista é 0,904, com 141 contatos e saldo de R$ 151.
 
 Em 30/09 há 2.824 ativos no Esfriando; 1.408 ficam com score ≥ 0,006 (alcance do threshold acima).
 
@@ -282,7 +282,7 @@ Leitura: essa folha é, na prática, o **anual que chega ao primeiro aniversári
 
 ## 9. Limites
 
-- Base antiga (14.753): refazer no arquivo de 4.000 do case v2 e escalar com 27.901 assinantes.
+- Valor do cliente = margem de 6 meses (premissa do grupo, decisão 112); com LTV = margem ÷ churn do segmento, p\* cai.
 - A reversão é premissa: nenhum dado do arquivo mede o efeito do contato (a campanha de agosto pode calibrar isso depois).
 - Teste em um só corte (30/06). A árvore usa poucos cortes de score, então o threshold só pode cair nas taxas das folhas.
 - O threshold final é o da aula de 26/11, calibrado no score do modelo da Tecnologia.

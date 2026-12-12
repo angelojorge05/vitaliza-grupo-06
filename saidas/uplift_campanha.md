@@ -1,8 +1,6 @@
 # Campanha de 10/08: uplift, sleeping dogs e reversão medida (persona Esfriando)
 
-> **Atenção (12/12/2026, decisão 138):** os valores em R$ (seções 9 e 10) ainda usam o LTV de R$ 287 do case v2, que não vale; o script já usa a margem de 6 meses do case v1 (R$ 187,10) e precisa ser rodado de novo. Os efeitos em p.p. e os intervalos não mudam. A base (data room de 30/09/2026) já é a do case v1.
-
-> Mede o que a análise do threshold supunha: se o contato faz alguém sair (sleeping dogs) e quanto ele reverte. Gerado por `src/uplift_campanha.py`.
+> **Base:** data room de 30/09/2026, que reproduz o case v1. Valores em R$ com a margem de 6 meses do case v1 (R$ 187,10, decisões 112 e 138); a versão de 24/11 usava o LTV de R$ 287 do case v2, que não vale. Mede o que a análise do threshold supunha: se o contato faz alguém sair (sleeping dogs) e quanto ele reverte. Gerado por `src/uplift_campanha.py`.
 
 ## 1. Desenho
 
@@ -179,18 +177,18 @@ Desligamento da renovação (quem estava com ela ligada), por segmento e janela:
 
 ## 7. Reversão medida no Esfriando, por plano (substitui a premissa de 10% / 15% / 25%)
 
-Esfriando que podem sair até 30/09. Reversão = redução da saída ÷ saída do controle. Valor por contato = redução × LTV (R$ 287, case v2) − custo. Custo: push + e-mail R$ 0,01; no cupom, mais a oferta do plano × taxa de clique do braço (**premissa do grupo**: quem clicou resgatou).
+Esfriando que podem sair até 30/09. Reversão = redução da saída ÷ saída do controle. Valor por contato = redução × LTV (R$ 187, margem de 6 meses do case v1, decisão 138) − custo. Custo: push + e-mail R$ 0,01; no cupom, mais a oferta do plano × taxa de clique do braço (**premissa do grupo**: quem clicou resgatou).
 
 | plano | braço | n controle | n braço | saída controle | saída braço | redução | IC da redução | reversão medida | reversão (IC) | custo | valor por contato |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| mensal | conteudo | 156 | 171 | 19,2% | 15,2% | 4,0 p.p. | -4,2 a 12,2 | 20,9% | -21,7% a 63,6% | R$ 0,01 | R$ 11,54 |
-| mensal | desafio | 156 | 152 | 19,2% | 19,7% | -0,5 p.p. | -9,4 a 8,3 | -2,6% | -48,6% a 43,4% | R$ 0,01 | R$ -1,46 |
-| mensal | cupom | 156 | 146 | 19,2% | 15,1% | 4,2 p.p. | -4,3 a 12,6 | 21,6% | -22,5% a 65,7% | R$ 7,14 | R$ 4,80 |
-| mensal | contato | 156 | 469 | 19,2% | 16,6% | 2,6 p.p. | -4,4 a 9,6 | 13,5% | -23,1% a 50,1% | R$ 0,01 | R$ 7,45 |
-| anual | conteudo | 100 | 84 | 73,0% | 78,6% | -5,6 p.p. | -17,9 a 6,8 | -7,6% | -24,6% a 9,3% | R$ 0,01 | R$ -16,00 |
-| anual | desafio | 100 | 102 | 73,0% | 80,4% | -7,4 p.p. | -19,0 a 4,2 | -10,1% | -26,0% a 5,8% | R$ 0,01 | R$ -21,23 |
-| anual | cupom | 100 | 96 | 73,0% | 85,4% | -12,4 p.p. | -23,6 a -1,2 | -17,0% | -32,4% a -1,7% | R$ 1,57 | R$ -37,21 |
-| anual | contato | 100 | 282 | 73,0% | 81,6% | -8,6 p.p. | -18,4 a 1,2 | -11,7% | -25,2% a 1,7% | R$ 0,01 | R$ -24,58 |
+| mensal | conteudo | 156 | 171 | 19,2% | 15,2% | 4,0 p.p. | -4,2 a 12,2 | 20,9% | -21,7% a 63,6% | R$ 0,01 | R$ 7,52 |
+| mensal | desafio | 156 | 152 | 19,2% | 19,7% | -0,5 p.p. | -9,4 a 8,3 | -2,6% | -48,6% a 43,4% | R$ 0,01 | R$ -0,96 |
+| mensal | cupom | 156 | 146 | 19,2% | 15,1% | 4,2 p.p. | -4,3 a 12,6 | 21,6% | -22,5% a 65,7% | R$ 7,14 | R$ 0,64 |
+| mensal | contato | 156 | 469 | 19,2% | 16,6% | 2,6 p.p. | -4,4 a 9,6 | 13,5% | -23,1% a 50,1% | R$ 0,01 | R$ 4,85 |
+| anual | conteudo | 100 | 84 | 73,0% | 78,6% | -5,6 p.p. | -17,9 a 6,8 | -7,6% | -24,6% a 9,3% | R$ 0,01 | R$ -10,43 |
+| anual | desafio | 100 | 102 | 73,0% | 80,4% | -7,4 p.p. | -19,0 a 4,2 | -10,1% | -26,0% a 5,8% | R$ 0,01 | R$ -13,84 |
+| anual | cupom | 100 | 96 | 73,0% | 85,4% | -12,4 p.p. | -23,6 a -1,2 | -17,0% | -32,4% a -1,7% | R$ 1,57 | R$ -24,80 |
+| anual | contato | 100 | 282 | 73,0% | 81,6% | -8,6 p.p. | -18,4 a 1,2 | -11,7% | -25,2% a 1,7% | R$ 0,01 | R$ -16,03 |
 
 ## 8. Sleeping dogs encontrados (qualquer contato × controle)
 
@@ -224,16 +222,16 @@ Mesma árvore A. Saldo em 60 dias = VP × reversão medida × LTV − alcance ×
 
 | threshold | alcance | VP | precisão | recall | saldo · pessimista (IC inferior) | saldo · medida | saldo · otimista (IC superior) |
 |---|---|---|---|---|---|---|---|
-| 0,799 | 45 | 27 | 60,0% | 14,9% | R$ -18 | R$ 1.030 | R$ 3.868 |
-| 0,544 | 84 | 42 | 50,0% | 23,2% | R$ -34 | R$ 1.596 | R$ 6.011 |
-| 0,358 | 138 | 54 | 39,1% | 29,8% | R$ -55 | R$ 2.040 | R$ 7.716 |
-| 0,346 | 264 | 99 | 37,5% | 54,7% | R$ -106 | R$ 3.735 | R$ 14.141 |
-| 0,248 | 276 | 102 | 37,0% | 56,4% | R$ -110 | R$ 3.847 | R$ 14.568 |
-| 0,216 | 299 | 106 | 35,5% | 58,6% | R$ -120 | R$ 3.993 | R$ 15.135 |
-| 0,202 | 461 | 147 | 31,9% | 81,2% | R$ -184 | R$ 5.519 | R$ 20.970 |
-| 0,177 | 507 | 157 | 31,0% | 86,7% | R$ -203 | R$ 5.888 | R$ 22.391 |
-| 0,116 | 533 | 162 | 30,4% | 89,5% | R$ -213 | R$ 6.072 | R$ 23.100 |
-| 0,110 | 619 | 181 | 29,2% | 100,0% | R$ -248 | R$ 6.775 | R$ 25.800 |
+| 0,799 | 45 | 27 | 60,0% | 14,9% | R$ -18 | R$ 665 | R$ 2.515 |
+| 0,544 | 84 | 42 | 50,0% | 23,2% | R$ -34 | R$ 1.029 | R$ 3.907 |
+| 0,358 | 138 | 54 | 39,1% | 29,8% | R$ -55 | R$ 1.311 | R$ 5.011 |
+| 0,346 | 264 | 99 | 37,5% | 54,7% | R$ -106 | R$ 2.398 | R$ 9.182 |
+| 0,248 | 276 | 102 | 37,0% | 56,4% | R$ -110 | R$ 2.469 | R$ 9.459 |
+| 0,216 | 299 | 106 | 35,5% | 58,6% | R$ -120 | R$ 2.561 | R$ 9.825 |
+| 0,202 | 461 | 147 | 31,9% | 81,2% | R$ -184 | R$ 3.534 | R$ 13.607 |
+| 0,177 | 507 | 157 | 31,0% | 86,7% | R$ -203 | R$ 3.768 | R$ 14.527 |
+| 0,116 | 533 | 162 | 30,4% | 89,5% | R$ -213 | R$ 3.884 | R$ 14.985 |
+| 0,110 | 619 | 181 | 29,2% | 100,0% | R$ -248 | R$ 4.330 | R$ 16.733 |
 
 ### Frase revista (substitui a do `threshold_esfriando.md`)
 
@@ -247,7 +245,7 @@ Em 30/09: 704 Esfriando mensais e 2.120 anuais; 704 mensais passam do threshold 
 - Janela de 52 dias (10/08 a 30/09), não 60. Saídas depois de 30/09 não entram.
 - O cupom não é a mesma oferta nos dois planos (mensal 30% por 3 meses; anual 1 mês grátis).
 - Muitas células: com tantas comparações, uma ou outra sai "significativa" por acaso. Só vale o que for coerente entre células.
-- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).
+- Base: data room de 30/09/2026, que reproduz o case v1 (14.753 ativos).
 
 ---
 Conferências: `assinaturas.csv` inalterado · `eventos_assinatura.csv` inalterado · `usuarios.csv` inalterado · `campanha_ago26.csv` inalterado · `uso_mensal.csv` inalterado · `pagamentos.csv` inalterado.
