@@ -96,10 +96,14 @@ def main() -> None:
     se = pd.DataFrame(index=ult.index)
     se["renovacao_desligada"] = ult["ult_evento"].eq("renovacao_automatica_desligada")
     se["dias_desde_desligamento"] = np.where(se["renovacao_desligada"], (FIM_DIA - ult["quando"]).dt.days, 0)
-    se["n_renovacoes"] = ev[ev["evento"] == "renovacao"].groupby("user_id").size()
-    se["n_carencia"] = ev[ev["evento"] == "periodo_carencia"].groupby("user_id").size()
     se["tem_cancelamento_web"] = ev[ev["evento"] == "cancelamento_web"].groupby("user_id").size().gt(0)
-    sub = sub.merge(se.reset_index(), on="user_id", how="left")
+    sub = sub.merge(se.reset_index(), on="user_id", how="left", validate="one_to_one")
+    # decisão 63: contagens para toda conta com assinatura (antes ficavam no índice de `se`, só de quem desligou/religou)
+    cont = pd.DataFrame({"n_renovacoes": ev[ev["evento"] == "renovacao"].groupby("user_id").size(),
+                         "n_carencia": ev[ev["evento"] == "periodo_carencia"].groupby("user_id").size()})
+    antes_cont = len(sub)
+    sub = sub.merge(cont.rename_axis("user_id").reset_index(), on="user_id", how="left", validate="one_to_one")
+    assert len(sub) == antes_cont
     ativos_idx = sub["situacao_no_corte"] == "ativo"
     fim_calc = fim_do_periodo(a.set_index("user_id").loc[sub["user_id"], "inicio_d"].reset_index(drop=True), CORTE,
                               sub["plano_atual"].reset_index(drop=True))

@@ -37,6 +37,7 @@ FAMILIA_C = [f"obj_pc{i + 1}" for i in range(N_PCA)] + ["sem_embedding"]
 FAMILIA_D = ["razao_sessoes_mes_3m", "razao_treinos_30d_90d", "razao_min_treino_30d_90d", "gap_dias_semana"]
 # n_renovacoes e n_carencia do painel só são contadas para quem já desligou/religou a renovação automática (o índice de
 # `sit` em src/base_assinantes.py vem desses eventos): viram um substituto de renovacao_desligada. Aqui, a contagem certa.
+# Corrigido na origem na decisão 63: desde então as colunas do painel são iguais a estas em 100% das linhas.
 FAMILIA_A_CORRIGIDA = ["n_renovacoes_ate_corte", "n_carencia_ate_corte"]
 
 
