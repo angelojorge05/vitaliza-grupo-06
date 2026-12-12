@@ -45,5 +45,7 @@ quem sai, por quê e em quem vale a pena agir. Enunciado e dicionário de dados 
   o 09 lê ~25 mil heatmaps na 1ª vez e depois reaproveita dados/processados/heatmaps_pixels.parquet).
   Opcional: `src/07_ganho_bloco1.py bloco1|bloco2|bloco2_selecao|bloco3` (ganho de cada bloco no
   modelo) e `src/11_ganho_heatmaps.py` (ganho dos heatmaps, validação cruzada em 31/07).
+  Planilha do ROI do Slide 5: `src/12_planilha_roi.py` (depois do 03 e do 05; grava
+  `saidas/roi_plano_retencao.xlsx`, com premissas em amarelo e fórmulas abertas).
   Extração por LLM: `src/10_objetivo_llm.py estimar|amostra|todos|comparar` (requer
   `pip install anthropic python-dotenv` e credencial; não faz parte do fluxo padrão).
