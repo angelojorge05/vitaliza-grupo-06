@@ -1,4 +1,4 @@
-# Vitaliza · grupo 08
+# Vitaliza · grupo 06
 
 Projeto do MBA em IA e Dados para Negócios (Módulo 2, Trilha de Tecnologia).
 
@@ -22,3 +22,11 @@ Todo o processo segue o CRISP-DM, com as regras do grupo no CLAUDE.md e cada dec
 1. Abrir a pasta no Claude Code.
 2. Pedir o plano antes de executar; conferir o resultado.
 3. Commit antes de cada pedido grande.
+
+## Objetivo 5 · análise dos heatmaps (Felipe)
+Vale a pena usar as imagens de rota (heatmaps) para prever a saída? Resposta: não. As imagens não entram no modelo de churn, e os clusters de rota ficam para a camada de mensagem e produto.
+- Relatórios: `saidas/heatmaps_valor.md` (análise própria) e `saidas/heatmaps_auditoria_prof_cesar.md` (os 4 passos do prompt do professor)
+- Scripts, na ordem: `src/heatmaps_extracao.py` → `heatmaps_reconciliacao.py` → `heatmaps_zonas.py` → `heatmaps_clusters.py` → `heatmaps_valor.py` → `heatmaps_churn_real.py` → `heatmaps_benchmark_ml.py` → `heatmaps_grafico.py`
+- Dependências: `src/base_analitica.py`, `src/reconciliacao_pagamentos.py` e `config/parametros.py` (base por assinante no corte, pagamentos deduplicados e fuso de Brasília)
+- Imagens em `dados/brutos/heatmaps_2026-07-31/` e `dados/brutos/heatmaps_2026-09-30/` (fora do Git). Decisões 89 a 96 no `decisoes.md`
+- Rodar da raiz do repositório; os argumentos e pré-requisitos de cada script estão no cabeçalho dele (a extração roda uma vez por lote, 31/07 e 30/09)
