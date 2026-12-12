@@ -112,7 +112,7 @@ def main() -> None:
 
     # ---------------- relatório
     L = ["# Matriz persona × plano: tamanho, receita e saída\n",
-         "> **PROVISÓRIO · base antiga.** Gerado por `src/matriz_persona_plano.py`. Personas da segmentação de referência (decisão 47).\n",
+         "> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/matriz_persona_plano.py`. Personas da segmentação de referência (decisão 47).\n",
          "## Como ler\n",
          "- **Contas e receita:** ativos em 30/09/2026. Receita mensal = última cobrança aprovada até 30/09 (anual ÷ 12); "
          "líquida = sem a taxa do método de cobrança (App Store e Google Play 15%, cartão 3,5%, Pix 0,99%; `config/parametros.py`). "
@@ -153,7 +153,7 @@ def main() -> None:
                                        for k in ["até 90 dias", "mais de 90 dias"]])
     L.append(tabela(pd.DataFrame(rows, columns=["persona", "plano", "até 90 dias", "mais de 90 dias"])) + "\n")
     L += ["## Limites\n",
-          "- Base antiga (14.753 ativos). O case v2 fala em 27.901 assinantes: os valores em reais não escalam sozinhos.",
+          "- Base do case v1 (14.753 ativos em 30/09/2026). Receita do data room, líquida das taxas de `config/parametros.py`.",
           "- A receita usa a última cobrança: quem pagou com cupom ou antes do reajuste aparece pelo valor que pagou.",
           "- A saída é histórica (abr–jun) e a receita é de 30/09: a receita em risco supõe que a taxa se repete.\n",
           "---\nConferências: " + "; ".join(f"`{p.name}` {'inalterado' if sha(p) == h else 'ALTERADO'}" for p, h in h0.items()) + "."]

@@ -1,6 +1,6 @@
 # Matriz persona × plano: tamanho, receita e saída
 
-> **PROVISÓRIO · base antiga.** Gerado por `src/matriz_persona_plano.py`. Personas da segmentação de referência (decisão 47).
+> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/matriz_persona_plano.py`. Personas da segmentação de referência (decisão 47).
 
 ## Como ler
 
@@ -66,7 +66,7 @@ Saída em 60 dias por tempo de casa no corte:
 
 ## Limites
 
-- Base antiga (14.753 ativos). O case v2 fala em 27.901 assinantes: os valores em reais não escalam sozinhos.
+- Base do case v1 (14.753 ativos em 30/09/2026). Receita do data room, líquida das taxas de `config/parametros.py`.
 - A receita usa a última cobrança: quem pagou com cupom ou antes do reajuste aparece pelo valor que pagou.
 - A saída é histórica (abr–jun) e a receita é de 30/09: a receita em risco supõe que a taxa se repete.
 
