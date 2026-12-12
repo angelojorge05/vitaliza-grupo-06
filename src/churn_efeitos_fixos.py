@@ -43,7 +43,7 @@ CONT_FIXAS = ["tenure_dias", "idade", "pg_estornos"]
 BIN_A = ["mensal", "flag_email_repetido", "flag_nascimento_invalido"]  # sem_questionario é 0 em todo o painel
 CAT_A = {"canal_cobranca": "app_store", "sexo": "F", "sistema": "android", "relogio_conectado": "nenhum",
          "canal_aquisicao": "organico", "nivel_declarado": "intermediario"}
-SINAIS_CONT = ["dias_ate_fim_periodo"]  # n_carencia é 0 em todo o painel (nenhum ativo passou por carência antes do corte)
+SINAIS_CONT = ["dias_ate_fim_periodo"]  # n_carencia fica fora: quase constante (53 de 42.280 linhas do painel depois da correção da decisão 63)
 SINAIS_BIN = ["renovacao_desligada", "tem_cancelamento_web"]
 NOMES = {"mensal": "plano mensal (× anual)", "renovacao_desligada": "renovação desligada", "tem_cancelamento_web": "cancelamento no site",
          "dias_ate_fim_periodo": "dias até o fim do período", "n_carencia": "eventos de carência"}
@@ -253,7 +253,7 @@ def main() -> None:
          "Contínuas padronizadas (1 dp no painel; `log` nas contagens assimétricas). Categóricas contra a referência entre parênteses. "
          "Idade ausente recebe a mediana e a marca `flag_nascimento_invalido` entra no modelo. "
          "`cancelamento_web` só aparece nos eventos a partir de 01/06/2026 (mesma data em que começou a pesquisa de saída): vale só no corte de 30/06 e fica fora do teste fora do tempo. "
-         "Fora por não variar no painel: `sem_questionario` (todo assinante ativo respondeu) e `n_carencia` (nenhum ativo tinha passado por carência antes do corte: a carência termina em expiração).\n",
+         "Fora por não variar no painel: `sem_questionario` (todo assinante ativo respondeu) e `n_carencia` (quase constante: 53 de 42.280 linhas com carência antes do corte, depois da correção da decisão 63).\n",
          "## 2. Logit agrupado com efeito fixo de corte (principal)\n",
          f"Erro-padrão agrupado por assinante. Pseudo-R²: A {g(mA.prsquared, 3)}; B {g(mB.prsquared, 3)}. Efeito = mudança média na probabilidade de sair (pontos percentuais).\n",
          "### Especificação A: comportamento e contexto (leitura dos fatores)\n",
