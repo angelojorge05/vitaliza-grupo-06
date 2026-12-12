@@ -1,6 +1,6 @@
 # Cinco modelos de churn por persona (mensais)
 
-> **PROVISÓRIO · base antiga.** Gerado por `src/comparar_modelos_churn.py`. Treino em 30/04 + 31/05, teste fora do tempo em 30/06; mesmo desenho do simulador do Esfriando (decisão 59).
+> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/comparar_modelos_churn.py`. Treino em 30/04 + 31/05, teste fora do tempo em 30/06; mesmo desenho do simulador do Esfriando (decisão 59).
 
 ## Resumo
 

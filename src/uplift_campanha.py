@@ -1,6 +1,6 @@
 """Uplift da campanha de 10/08/2026 por segmento: sleeping dogs e reversão medidos (persona Esfriando).
 
-PROVISÓRIO · base antiga. A campanha é um experimento sorteado (controle, conteúdo, desafio, cupom) entre os
+Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138). A campanha é um experimento sorteado (controle, conteúdo, desafio, cupom) entre os
 14.120 pagantes de 10/08. Desenho:
 1. Base de 31/07 com `base_assinantes.construir()` (último corte com o mês de `uso_mensal` fechado antes do
    sorteio; em 09/08 o mês de agosto já traria dias depois da campanha).
@@ -212,7 +212,7 @@ def main() -> None:
 
     # ------------------------------------------------------------ relatório
     L = ["# Campanha de 10/08: uplift, sleeping dogs e reversão medida (persona Esfriando)\n",
-         "> **PROVISÓRIO · base antiga.** Mede o que a análise do threshold supunha: se o contato faz alguém sair (sleeping dogs) "
+         "> **Base:** data room de 30/09/2026, que reproduz o case v1. Valores em R$ com a margem de 6 meses do case v1 (R$ 187,10, decisões 112 e 138); a versão de 24/11 usava o LTV de R$ 287 do case v2, que não vale. Mede o que a análise do threshold supunha: se o contato faz alguém sair (sleeping dogs) "
          "e quanto ele reverte. Gerado por `src/uplift_campanha.py`.\n",
          "## 1. Desenho\n",
          f"- **Experimento:** `campanha_ago26.csv`, sorteio de 10/08 entre os pagantes ativos (controle, conteúdo, desafio, cupom), "

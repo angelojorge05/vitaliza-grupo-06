@@ -1,6 +1,6 @@
 # Simulador de churn · rede neural na persona Esfriando
 
-> **PROVISÓRIO · base antiga.** Gerado por `src/simulador_churn_esfriando.py`. Treino em 30/04 + 31/05, teste fora do tempo em 30/06.
+> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/simulador_churn_esfriando.py`. Treino em 30/04 + 31/05, teste fora do tempo em 30/06.
 
 ## 1. Contas
 
