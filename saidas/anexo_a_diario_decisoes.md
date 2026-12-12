@@ -1,0 +1,31 @@
+# Anexo A · Diário de decisões do grupo 06
+
+> **Rascunho para o grupo completar.** As decisões, datas, alternativas e evidências abaixo saem do
+> repositório (o `decisoes.md` e os relatórios citados). Os campos **[grupo preenche]** só o grupo sabe:
+> quem defendeu cada alternativa na discussão e o que o grupo aprovou. O passo a passo do Board Deck diz que
+> segmento, threshold, caminho e premissas do ROI são escolhas do grupo, e não da IA: por isso nada aqui
+> está marcado como aprovado sem a confirmação de vocês.
+>
+> O `decisoes.md` continua sendo o registro de limpeza e de método (decisões numeradas). Este diário é outra
+> coisa: as 8 decisões que mudam o deck, com quem defendeu o quê e o que decidiu.
+
+| # | Data | Decisão | Alternativas descartadas | Quem defendeu cada uma | Evidência que decidiu | Mudou depois de aula, devolutiva ou mentoria? |
+|---|---|---|---|---|---|---|
+| 1 | 10/11 | Segmentação com **k = 4** grupos | k = 2 (silhueta maior: 0,377 contra 0,247) | Registrada por Ângelo. **[grupo preenche]** | k = 2 só separava quem treina de quem parou; k = 4 é estável (ARI 0,996 no K-fold e 0,985 no bootstrap). Fontes: decisão 47, `segmentacao_kmeans.md` (silhuetas) e `segmentacao_ampliada.md` | Não. A devolutiva (3.3) aprovou a escolha, mas pediu para escrever que a silhueta perto de 0,2 indica grupos que se tocam |
+| 2 | 24/11 → revista depois da análise da campanha | **Threshold do Esfriando:** contatar só o Esfriando **mensal**, threshold 0,110 no score da árvore (619 contas no teste de 30/06, precisão 29,2%, recall 100%); o Esfriando anual fica fora | Frase de 24/11: todo o Esfriando, threshold 0,006 (1.223 contas, precisão 37,4%, recall 100%), supondo que o contato nunca faz mal. Contraponto da mesma data: com a oferta do plano, threshold 0,904 (141 contatos), porque a precisão passa a pesar mais | **[grupo preenche]** | Campanha de 10/08: no Esfriando anual, a estimativa foi de piora (+8,6 pp, IC −1,2 a +18,4 pp), e o vizinho Parado piorou com clareza. Fontes: `threshold_esfriando.md`, seção 6, e `uplift_campanha.md`, seção 10 | **Sim:** mudou depois da análise da campanha de 10/08 (o relatório marca "Atualizado em 24/11"). **[grupo preenche]** se a aula de 26/11 também pesou |
+| 3 | 24/11 a 08/12 | **Não contatar o anual adormecido / Parado** em campanha de massa | Incluir o grupo no desafio ou no cupom, como as outras personas | **[grupo preenche]** | Na campanha de 10/08, o anual adormecido (personas de `src/02`) que recebeu qualquer mensagem desligou mais a renovação: 11,6% contra 3,9% no controle (−7,7 pp, IC −9,7 a −5,7 pp). Em 30/09, seriam ~217 desligamentos a mais nos 2.808 adormecidos. Fonte: `uplift_campanha.md`, `roi_plano_retencao.xlsx` (aba ROI, linha 47) | Sim: é o grupo "não acordar" de Siegel, pedido no passo a passo (Passo 1) |
+| 4 | 03/12 | A intenção declarada no onboarding **não muda** a segmentação; entra como camada por cima das personas | Segmentar pela intenção (grupos "sem texto / meta / cuidado") | Registrada por Ângelo. **[grupo preenche]** | Regra fixada antes de rodar (ARI ≥ 0,90 = não muda): ARI 0,965 com a referência. A segmentação por intenção era instável (bootstrap 0,688). Fonte: decisão 58 | Não |
+| 5 | 03/12 | **Simulador do Esfriando só com os mensais**; o anual entra como regra de calendário | Modelo com mensais e anuais juntos (AUC 0,952 no teste) | Registrada por Ângelo ("opção 1 do usuário"). **[grupo preenche]** | A AUC de 0,952 vinha do calendário: o anual fora da janela sai 0,1 a 0,2%, na janela 83%. Só nos mensais a AUC é 0,651, e é essa a parte que vem do comportamento. Fonte: decisão 59 | Não |
+| 6 | 08/12 a 12/12 | **Modelo do score para o deck:** regressão logística, top 1.500 = teto do WhatsApp | Rede neural (AUC 0,922) e boosting (0,926), com a mesma captura; XGBoost por persona (decisões 60 a 62), melhor só dentro dos mensais | Logística: João (pipeline de feature engineering). XGBoost por persona: Ângelo. **[grupo preenche qual vale]** | Logística: AUC 0,928 e 64% das saídas nos 10% de maior risco (teste em 31/07), mais simples de explicar ao Conselho. Ressalva: sem `renov_desligada`, AUC 0,910. Fonte: `personas_rede_neural.md`, `board_deck_numeros.json` | **[grupo preenche]** |
+| 7 | 12/12 | Deck e ROI **só com números do case v1** (14.753 pagantes, churn 6,6%, CAC R$ 118), sem escalar o data room | Case v2 (27.901 assinantes, churn 10,2%, LTV R$ 287, CAC R$ 142), que o deck usava até então | Correção feita no PR #6 (Felipe). **[grupo preenche]** | O passo a passo lista esses números como inválidos; o data room já é a base do case v1. Fonte: decisão 138 | **Sim:** mudou depois da devolutiva do Artefato 1 e do retorno do Prof. Fabio |
+| 8 | 05/12 e 08/12 | **Heatmaps fora do modelo de churn**; clusters de rota ficam para a camada de mensagem e produto | Usar as variáveis das imagens no score | Felipe (análise com o prompt do Prof. César) e João (`src/11`), cada um por um caminho. **[grupo preenche]** | Duas análises independentes chegam ao mesmo lugar. Felipe: XGBoost com e sem imagem, Δ AUC −0,002 (IC cruza zero), decisão 96. João: logística, Δ AUC −0,0002 (IC −0,0013 a +0,0010), validação cruzada em 31/07 | Sim: o prompt de auditoria veio da aula do Prof. César |
+
+## Decisões em aberto (entram no diário quando o grupo decidir)
+
+| Decisão | Opções na mesa | Onde muda o deck |
+|---|---|---|
+| D1 · Segmentação do deck | Personas de `src/02` (Treina pelo app, Treina com relógio, Novato, Anual adormecido) **ou** segmentação de referência, decisão 47 (Engajado no app, Engajado com relógio, Esfriando, Parado). Hoje o deck usa uma e os relatórios outra: a devolutiva já cobrou dois jogos de nomes | Slides 2, 4 e 5, planilha do ROI (aba Segmentos) |
+| D2 · Threshold do deck | Top 1.500 da logística (Slide 4) **ou** o threshold 0,110 do Esfriando mensal (entrada 2) | Slides 4 e 5 |
+| Efeito do cupom no ROI | 5,7 pp (todos os mensais) **ou** 6,9 pp (só "Treina pelo app", o número do deck) | Slide 5, planilha (Premissas, linha 28) |
+| Resgate do cupom | Sem dado. Com 50%, o cupom custa mais do que preserva; só se paga abaixo de ~31% | Slide 5, planilha (Premissas, linha 27) |
+| Inferência do sexo pelo nome do e-mail (decisão 45) | Retirar, como pede a devolutiva (3.3), já que o sexo não entra no modelo | Segmentação de referência |
