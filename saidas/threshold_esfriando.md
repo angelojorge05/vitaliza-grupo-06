@@ -1,6 +1,6 @@
 # Threshold e precisão × recall · persona Esfriando (insumo do Slide 4)
 
-> **PROVISÓRIO · base antiga (14.753 ativos em 30/09/2026).** O passo a passo do Artefato 2 pede para validar as personas no arquivo de 4.000 assinantes e escalar com os números do case v2 (27.901 assinantes). Os números abaixo servem para levar o método e a frase à aula de 26/11; refazer quando o arquivo v2 chegar.
+> **Atenção (12/12/2026, decisão 138): os valores em R$ e os p\* deste relatório ainda usam o LTV de R$ 287 do case v2, que não vale no Artefato 2.** O script já foi corrigido para o case v1 (valor do cliente = margem de 6 meses do mensal, R$ 187,10) e precisa ser rodado de novo. A base (data room, 14.753 ativos em 30/09/2026) já é a do case v1 e não muda; contagens, precisão e recall também não. Conta de controle com a fórmula da seção 6: com a reversão medida de 13,5%, p\* do WhatsApp com plano personalizado sobe de 0,010 para 0,016, ainda abaixo do threshold 0,110 da decisão 53, que deve se manter. Com a oferta do mensal (R$ 36,31) e reversão de 15%, p\* passa de 0,843 para 1,29: acima de 1, a oferta para todos os Esfriando deixa de se pagar em qualquer score.
 
 > **Atualizado em 24/11:** a frase e o threshold das seções 6 e 7 supõem que o contato nunca faz mal. A campanha de 10/08 mostrou sleeping dogs nos anuais parados e indício de piora no Esfriando anual. **A frase e o threshold válidos estão em `uplift_campanha.md`, seção 10** (só Esfriando mensal; reversão medida).
 

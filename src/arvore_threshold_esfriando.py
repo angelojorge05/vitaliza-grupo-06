@@ -1,7 +1,7 @@
 """Árvore de decisão, precisão × recall e threshold de custo para a persona Esfriando (insumo do Slide 4, 24/11).
 
-PROVISÓRIO · base antiga (14.753 ativos em 30/09/2026). O passo a passo do Artefato 2 pede o arquivo de 4.000
-assinantes do case v2; refazer quando ele chegar.
+Base: data room com corte em 30/09/2026 (14.753 ativos), que reproduz o case v1. Desde 12/12/2026 o valor do
+cliente perdido é a margem de 6 meses do case v1 (decisão 138), não mais o LTV de R$ 287 do case v2.
 
 Desenho:
 1. Painel `base_assinantes_painel_rotulado.parquet` (30/04, 31/05, 30/06; rótulo `saiu_60d`).
@@ -55,13 +55,15 @@ EXTRA_B = ["renovacao_desligada", "dias_ate_fim_periodo"]
 
 # premissas de custo: cada uma com origem
 PREMISSAS = {
-    "ltv": (287.00, "LTV médio · case v2"),
+    # valor de um cliente que sai: margem de 6 meses do mensal no mix de canais do case v1 (decisões 112 e 138):
+    # receita líquida (70% loja R$ 33,92 · 20,3% cartão R$ 38,50 · 9,5% Pix R$ 39,50) − R$ 4,20 de custo de servir, × 6
+    "ltv": (187.10, "margem de 6 meses do mensal · case v1 (decisões 112 e 138)"),
     "whatsapp": (0.40, "custo por WhatsApp · docs/contexto_case.md"),
     "oferta_mensal": (35.91, "oferta do mensal: 30% por 3 meses · docs/contexto_case.md"),
     "oferta_anual": (25.00, "oferta do anual: 1 mês grátis · docs/contexto_case.md"),
     "teto_whatsapp_mes": (1500, "teto de WhatsApp por mês · docs/contexto_case.md"),
 }
-REVERSAO = {"pessimista": 0.10, "realista": 0.15, "otimista": 0.25}  # premissa do grupo (case v2: Caminho A recupera 15% a 25%)
+REVERSAO = {"pessimista": 0.10, "realista": 0.15, "otimista": 0.25}  # premissa do grupo; a reversão medida na campanha de 10/08 substitui (decisão 53)
 # custo por contato: (mensal, anual). Plano personalizado não tem custo direto (contexto_case.md)
 INTERVENCOES = {
     "WhatsApp + plano personalizado": (PREMISSAS["whatsapp"][0], PREMISSAS["whatsapp"][0]),
@@ -313,9 +315,8 @@ def main() -> None:
 
     # ------------------------------------------------------------ relatório
     L = ["# Threshold e precisão × recall · persona Esfriando (insumo do Slide 4)\n",
-         "> **PROVISÓRIO · base antiga (14.753 ativos em 30/09/2026).** O passo a passo do Artefato 2 pede para validar as personas "
-         "no arquivo de 4.000 assinantes e escalar com os números do case v2 (27.901 assinantes). Os números abaixo servem para "
-         "levar o método e a frase à aula de 26/11; refazer quando o arquivo v2 chegar.\n",
+         "> **Base:** data room com corte em 30/09/2026 (14.753 ativos), que reproduz o case v1. O valor do cliente perdido é a "
+         "margem de 6 meses do case v1 (R$ 187,10, decisões 112 e 138); a versão de 24/11 usava o LTV de R$ 287 do case v2, que não vale.\n",
          "> **Atualizado em 24/11:** a frase e o threshold das seções 6 e 7 supõem que o contato nunca faz mal. A campanha de 10/08 "
          "mostrou sleeping dogs nos anuais parados e indício de piora no Esfriando anual. **A frase e o threshold válidos estão em "
          "`uplift_campanha.md`, seção 10** (só Esfriando mensal; reversão medida).\n",
@@ -394,9 +395,9 @@ def main() -> None:
          "**precisão** passa a mandar.\n",
          "## 6. Frase de 24/11 (para a aula de 26/11)\n",
          f"> Para o segmento **Esfriando**, acreditamos que o **recall** pesa mais porque deixar um cliente sair custa cerca de R$ {g(ltv, 0)} "
-         f"de LTV e o contato por WhatsApp com plano personalizado custa R$ {g(custo_a[0])} (p\\* = {g(p_a, 3)}). Com threshold de "
+         f"de margem em 6 meses e o contato por WhatsApp com plano personalizado custa R$ {g(custo_a[0])} (p\\* = {g(p_a, 3)}). Com threshold de "
          f"{g(real_a['_th'], 3)} no score da árvore, alcançamos {real_a['alcance']} Esfriando com precisão de {real_a['precisão']} e "
-         f"recall de {real_a['recall']}. Queremos verificar se essa precisão se mantém no arquivo de 4.000 do case v2 e se cabe no teto "
+         f"recall de {real_a['recall']}. Queremos verificar se essa precisão se mantém em outro corte e se cabe no teto "
          f"de 1.500 WhatsApp por mês.\n",
          f"> Contraponto: se o contato levar a **oferta do plano** (R$ {g(custo_b[0])} no mensal, R$ {g(custo_b[1])} no anual), p\\* sobe para "
          f"{g(p_b, 3)} no mensal e a "
@@ -420,7 +421,7 @@ def main() -> None:
          "| `segmentacao_ampliada_importancia_rf.png` | não existe (`segmentacao_ampliada_importancia.png`) | `saidas/` |\n"
          "| Engajado no app: 29 treinos, recência 2,0, 1,0 seguidor | 29 treinos é da segmentação antiga; na ampliada: recência 1,0 e 2,0 seguidores | `segmentacao_ampliada.md` seção 7 |\n",
          "## 9. Limites\n",
-         "- Base antiga (14.753): refazer no arquivo de 4.000 do case v2 e escalar com 27.901 assinantes.",
+         "- Valor do cliente = margem de 6 meses (premissa do grupo, decisão 112); com LTV = margem ÷ churn do segmento, p\\* cai.",
          "- A reversão é premissa: nenhum dado do arquivo mede o efeito do contato (a campanha de agosto pode calibrar isso depois).",
          "- Teste em um só corte (30/06). A árvore usa poucos cortes de score, então o threshold só pode cair nas taxas das folhas.",
          "- O threshold final é o da aula de 26/11, calibrado no score do modelo da Tecnologia.\n",

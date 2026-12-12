@@ -112,7 +112,7 @@ Taxa média de saída no teste: 29,24%. AUC da rede com 5 sementes diferentes: 0
 
 ## 8. Limites
 
-- Base antiga; refazer no arquivo do case v2. Uma conta aparece em mais de um corte do treino (CV agrupada por conta).
+- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138). Uma conta aparece em mais de um corte do treino (CV agrupada por conta).
 - A família do objetivo vem da régua do grupo (decisão 55), sem a validação à mão do passo 4.
 - Conferência: a conta da rede refeita à mão (como no simulador) bate com o scikit-learn (maior diferença 0.0e+00).
 

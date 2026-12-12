@@ -283,7 +283,7 @@ def main() -> None:
             L.append(tabela(cv.assign(auc=cv["auc"].map(lambda x: g(x, 3))).rename(columns={"config": "configuração", "auc": "AUC CV"})) + "\n")
         L.append("</details>\n")
     L += ["## Limites\n",
-          "- Base antiga; refazer no arquivo do case v2. A mesma conta aparece nos dois cortes do treino (CV agrupada por conta).",
+          "- Base: data room de 30/09/2026, que reproduz o case v1. A mesma conta aparece nos dois cortes do treino (CV agrupada por conta).",
           "- Hiperparâmetros numa grade pequena; a regra de simplicidade (a até 0,005 da melhor AUC na CV) foi fixada antes de rodar.",
           "- AUC do teste com IC por bootstrap das linhas; diferenças pequenas entre modelos não se distinguem de zero.\n",
           "---\nConferências: " + "; ".join(f"`{p.name}` {'inalterado' if sha(p) == h else 'ALTERADO'}" for p, h in h0.items()) + "."]

@@ -1,6 +1,8 @@
 # Campanha de 10/08: uplift, sleeping dogs e reversão medida (persona Esfriando)
 
-> **PROVISÓRIO · base antiga.** Mede o que a análise do threshold supunha: se o contato faz alguém sair (sleeping dogs) e quanto ele reverte. Gerado por `src/uplift_campanha.py`.
+> **Atenção (12/12/2026, decisão 138):** os valores em R$ (seções 9 e 10) ainda usam o LTV de R$ 287 do case v2, que não vale; o script já usa a margem de 6 meses do case v1 (R$ 187,10) e precisa ser rodado de novo. Os efeitos em p.p. e os intervalos não mudam. A base (data room de 30/09/2026) já é a do case v1.
+
+> Mede o que a análise do threshold supunha: se o contato faz alguém sair (sleeping dogs) e quanto ele reverte. Gerado por `src/uplift_campanha.py`.
 
 ## 1. Desenho
 
@@ -245,7 +247,7 @@ Em 30/09: 704 Esfriando mensais e 2.120 anuais; 704 mensais passam do threshold 
 - Janela de 52 dias (10/08 a 30/09), não 60. Saídas depois de 30/09 não entram.
 - O cupom não é a mesma oferta nos dois planos (mensal 30% por 3 meses; anual 1 mês grátis).
 - Muitas células: com tantas comparações, uma ou outra sai "significativa" por acaso. Só vale o que for coerente entre células.
-- Base antiga: refazer no arquivo do case v2.
+- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).
 
 ---
 Conferências: `assinaturas.csv` inalterado · `eventos_assinatura.csv` inalterado · `usuarios.csv` inalterado · `campanha_ago26.csv` inalterado · `uso_mensal.csv` inalterado · `pagamentos.csv` inalterado.

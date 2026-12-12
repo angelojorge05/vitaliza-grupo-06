@@ -46,9 +46,9 @@
   .cover .kicker{color:#9fb0cf}
   .cover .foot{color:#9fb0cf;border-top-color:#2c3a5c}
   .weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
-  .wk{background:var(--bg);border-radius:8px;padding:12px 13px;border-top:4px solid var(--accent);min-height:172px}
+  .wk{background:var(--bg);border-radius:8px;padding:10px 12px;border-top:4px solid var(--accent);min-height:150px}
   .wk h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
-  .wk p{font-size:13.6px;line-height:1.38;color:var(--ink2)}
+  .wk p{font-size:13px;line-height:1.38;color:var(--ink2)}
   .wk .gate{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
   @media print{
     @page{size:1280px 720px;margin:0}
@@ -70,50 +70,50 @@
     Recomendamos agir <b style="color:#fff">antes</b> da decisão de sair, com score de risco, e
     <b style="color:#fff">não contatar</b> quem está adormecido.</p>
   <p style="margin-top:60px;color:#9fb0cf;font-size:16px">Apresentação: Camila Ferraz · Preparado pelo grupo 06 · Artefato 2 · dezembro de 2026</p>
-  <div class="foot"><span class="src">Números de negócio: case Vitaliza v2. Segmentos, modelo e efeito das mensagens: data room (corte em 30/09/2026), aplicados à base do case v2 em proporção.</span><span>1 / 7</span></div>
+  <div class="foot"><span class="src">Números de negócio: case Vitaliza v1. Segmentos, modelo e efeito das mensagens: data room (corte em 30/09/2026), que é a própria base do case v1 (14.753 pagantes): nada é escalado. Rascunho para revisão do grupo: a segmentação (D1) e o threshold (D2) ainda estão em decisão.</span><span>1 / 7</span></div>
 </section>
 
 <!-- ============================== 1. DIAGNÓSTICO ============================== -->
 <section class="slide">
   <div class="kicker">1 · Diagnóstico</div>
-  <h2>Cada cliente vale só 2,0 vezes o que custa trazê-lo; a Série B pede 3,0</h2>
-  <p class="sub">Com churn de 10,2% ao mês, saem cerca de 2.850 assinantes por mês. O CAC continua o mesmo; o que encurta é a vida do cliente.</p>
+  <h2>O churn subiu de 5,6% para 6,6% ao mês sem causa conhecida, e repor cada saída custa R$ 118</h2>
+  <p class="sub">São cerca de 970 assinaturas perdidas por mês, quase 150 a mais do que no ritmo de 2025. E 7 em cada 10 saem pela loja, onde a Vitaliza não vê a tela nem o motivo.</p>
 
   <div class="grid" style="grid-template-columns:1.15fr 1fr;margin-top:26px;align-items:start">
     <div class="card" style="padding:22px 26px">
-      <div style="font-size:14px;color:var(--ink2);font-weight:600;margin-bottom:12px">LTV/CAC: atual × exigência da Série B</div>
+      <div style="font-size:14px;color:var(--ink2);font-weight:600;margin-bottom:12px">Churn mensal: 2025 × 2026</div>
       <svg viewBox="0 0 560 190" width="100%">
-        <line x1="0" y1="150" x2="560" y2="150" stroke="#cfd5df"/>
-        <!-- escala 0..3.5 -> 0..520 -->
-        <rect x="0" y="30" width="300" height="44" rx="4" fill="#c8553d"/>
-        <text x="310" y="60" font-size="26" font-weight="700" fill="#c8553d">2,02</text>
-        <text x="0" y="22" font-size="13" fill="#3d4a63">Hoje (LTV R$ 287 ÷ CAC R$ 142)</text>
-        <rect x="0" y="100" width="446" height="44" rx="4" fill="#cfd8e6"/>
-        <text x="456" y="130" font-size="26" font-weight="700" fill="#2b5a9b">3,0</text>
-        <text x="0" y="94" font-size="13" fill="#3d4a63">Piso da Série B</text>
-        <line x1="446" y1="20" x2="446" y2="160" stroke="#2b5a9b" stroke-dasharray="4 4"/>
-        <text x="0" y="178" font-size="12" fill="#7a8499">Para chegar a 3,0 com o CAC atual, o LTV teria de subir de R$ 287 para cerca de R$ 426 (+48%).</text>
+        <!-- escala 0..9% -> 0..450 -->
+        <text x="0" y="22" font-size="13" fill="#3d4a63">Média de 2025</text>
+        <rect x="0" y="30" width="280" height="34" rx="4" fill="#cfd8e6"/>
+        <text x="290" y="54" font-size="22" font-weight="700" fill="#2b5a9b">5,6%</text>
+        <text x="0" y="86" font-size="13" fill="#3d4a63">Média de jan. a set. de 2026</text>
+        <rect x="0" y="94" width="330" height="34" rx="4" fill="#c8553d"/>
+        <text x="340" y="118" font-size="22" font-weight="700" fill="#c8553d">6,6%</text>
+        <text x="0" y="150" font-size="13" fill="#3d4a63">Pico: abril de 2026</text>
+        <rect x="0" y="158" width="405" height="22" rx="4" fill="#c8553d" opacity=".55"/>
+        <text x="415" y="175" font-size="18" font-weight="700" fill="#c8553d">8,1%</text>
       </svg>
     </div>
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
-      <div class="card"><div class="big risk" style="font-size:42px">10,2%</div><div class="lbl">churn ao mês<br><span class="mut">meta: 6,0%</span></div></div>
-      <div class="card"><div class="big" style="font-size:42px">~2.850</div><div class="lbl">assinantes perdidos por mês<br><span class="mut">base de 27.901</span></div></div>
-      <div class="card"><div class="big risk" style="font-size:42px">R$ 817 mil</div><div class="lbl">de LTV saindo pela porta todo mês<br><span class="mut">2.846 × R$ 287</span></div></div>
-      <div class="card"><div class="big acc" style="font-size:42px">R$ 336 mil</div><div class="lbl">por mês é a distância até a meta<br><span class="mut">~1.170 saídas a mais que em 6,0%</span></div></div>
+      <div class="card"><div class="big risk" style="font-size:42px">6,6%</div><div class="lbl">churn ao mês em 2026<br><span class="mut">5,6% em 2025</span></div></div>
+      <div class="card"><div class="big" style="font-size:42px">~970</div><div class="lbl">assinaturas perdidas por mês<br><span class="mut">6,6% × 14.753 (conta do grupo)</span></div></div>
+      <div class="card"><div class="big risk" style="font-size:42px">R$ 115 mil</div><div class="lbl">por mês só para repor quem sai<br><span class="mut">~970 × CAC de R$ 118 (conta do grupo)</span></div></div>
+      <div class="card"><div class="big acc" style="font-size:42px">70%</div><div class="lbl">cancelam pela loja, sem motivo<br><span class="mut">2.271 de 3.389 saídas (jun.–set.)</span></div></div>
     </div>
   </div>
   <div class="card" style="margin-top:20px;background:var(--accent-soft);font-size:16px;line-height:1.45">
-    <b>Por que olhar agora:</b> o LTV caiu de R$ 412 no Q1 para R$ 287, e LTV/CAC é a métrica que a Série B vai cobrar.
-    Num app de assinatura que já não cresce tanto por aquisição, segurar quem paga é a alavanca mais barata.
+    <b>Por que agir agora:</b> o churn subiu sem causa conhecida, a loja só avisa depois que a decisão foi tomada, e o Strava disputa o mesmo corredor com personalização.
+    <b>A pergunta deste deck:</b> em quem agir, com qual mensagem e quanto isso rende, dentro dos R$ 40 mil por mês de CRM.
   </div>
-  <div class="foot"><span class="src">Fonte: case Vitaliza v2 (27.901 assinantes, churn 10,2%/mês, LTV R$ 287, CAC R$ 142, LTV no Q1 R$ 412). LTV necessário = 3,0 × R$ 142 = R$ 426.</span><span>2 / 7</span></div>
+  <div class="foot"><span class="src">Fonte: case Vitaliza v1 (14.753 pagantes em 30/09/2026; CAC de R$ 118; saídas por canal jun.–set.; CRM de R$ 40 mil/mês), reproduzido no data room em saidas/churn_mensal.md (5,6%, 6,6% e abril 8,1%). Saídas e custo de reposição: contas do grupo.</span><span>2 / 7</span></div>
 </section>
 
 <!-- ============================== 2. QUEM CANCELA ============================== -->
 <section class="slide">
   <div class="kicker">2 · O que os dados dizem sobre quem cancela</div>
   <h2>Dois grupos somam 36% da base e 47% das saídas: o anual adormecido e o novato</h2>
-  <p class="sub">Quatro personas, formadas pelo comportamento sem usar quem saiu. Cada uma pede uma decisão diferente.</p>
+  <p class="sub">Quatro personas, formadas pelo comportamento sem usar quem saiu. Cada uma pede uma decisão diferente. <span class="pending">Segmentação a decidir pelo grupo (D1)</span></p>
 
   <div class="grid" style="grid-template-columns:520px 1fr;margin-top:18px;gap:28px">
     <svg viewBox="0 0 640 380" width="100%">
@@ -149,20 +149,20 @@
     </svg>
 
     <table>
-      <thead><tr><th>Persona</th><th class="num">Na base v2</th><th class="num">% das saídas</th><th>Decisão</th></tr></thead>
+      <thead><tr><th>Persona</th><th class="num">Assinantes</th><th class="num">% das saídas</th><th>Decisão</th></tr></thead>
       <tbody>
         <tr><td><b>Anual adormecido</b><br><span class="mut" style="font-size:13px">Paga o anual e quase não treina (&lt;1 dia/mês); 62% já desligaram a renovação</span></td>
-            <td class="num">~5.300</td><td class="num"><b>28%</b></td><td><span class="tag t-risk">NÃO PERTURBAR</span></td></tr>
+            <td class="num">2.808</td><td class="num"><b>28%</b></td><td><span class="tag t-risk">NÃO PERTURBAR</span></td></tr>
         <tr><td><b>Novato em aquecimento</b><br><span class="mut" style="font-size:13px">1º mês de casa, treino subindo; 2 em cada 3 no mensal</span></td>
-            <td class="num">~4.600</td><td class="num"><b>18%</b></td><td><span class="tag t-acc">INTERVIR CEDO</span></td></tr>
+            <td class="num">2.433</td><td class="num"><b>18%</b></td><td><span class="tag t-acc">INTERVIR CEDO</span></td></tr>
         <tr><td><b>Treina com relógio</b><br><span class="mut" style="font-size:13px">9 dias ativos/mês, mas o treino chega pelo relógio: abre o app pouco</span></td>
-            <td class="num">~6.900</td><td class="num">21%</td><td><span class="tag t-ok">PROTEGER</span></td></tr>
+            <td class="num">3.634</td><td class="num">21%</td><td><span class="tag t-ok">PROTEGER</span></td></tr>
         <tr><td><b>Treina pelo app</b><br><span class="mut" style="font-size:13px">9 dias ativos e 15 sessões no app/mês; 41% da receita</span></td>
-            <td class="num">~11.100</td><td class="num">32%</td><td><span class="tag t-ok">PROTEGER</span> <span class="mut" style="font-size:12px">(mensal em risco: cupom)</span></td></tr>
+            <td class="num">5.878</td><td class="num">32%</td><td><span class="tag t-ok">PROTEGER</span> <span class="mut" style="font-size:12px">(mensal em risco: cupom)</span></td></tr>
       </tbody>
     </table>
   </div>
-  <div class="foot"><span class="src">K-means sobre tempo de casa, plano, canal, relógio, uso e tendência (data room, 30/09/2026; sem a informação de saída). Risco = saída em 60 dias nas fotos de 31/05 e 31/07, dividida pela média. Tamanhos: % do data room × 27.901. Treinos vêm do log de atividades: o painel mensal omite treinos sincronizados de relógio.</span><span>3 / 7</span></div>
+  <div class="foot"><span class="src">K-means sobre tempo de casa, plano, canal, relógio, uso e tendência (data room, 30/09/2026; sem a informação de saída). Risco = saída em 60 dias nas fotos de 31/05 e 31/07, dividida pela média. Tamanhos: assinantes em 30/09/2026 no data room, que é a base do case v1 (saidas/personas_rede_neural.md). Alternativa em discussão (D1): segmentação de referência, decisão 47 (Engajado no app 6.779, Engajado com relógio 4.390, Esfriando 2.824, Parado 760; saidas/segmentacao_ampliada.md). Treinos vêm do log de atividades: o painel mensal omite treinos sincronizados de relógio.</span><span>3 / 7</span></div>
 </section>
 
 <!-- ============================== 3. AS DUAS APOSTAS ============================== -->
@@ -179,7 +179,7 @@
           <td><span class="ok"><b>A base toda.</b></span> O score cobre loja e site; os 10% de maior risco concentram <b>64% das saídas</b>.</td></tr>
       <tr><td><b>Impacto financeiro</b></td>
           <td>Limitado a quem chega à tela de cancelamento, na hora em que a decisão já foi tomada.</td>
-          <td>Só o desafio, enviado às personas ativas, preserva <b>~R$ 120 mil de LTV por disparo</b> (faixa de R$ 33 mil a R$ 210 mil), a custo de envio de ~R$ 230. <span class="pending">ROI final: Aula 10</span></td></tr>
+          <td>Só o desafio, enviado às 3 personas ativas (11.945 assinantes), preserva <b>~R$ 33 mil de margem em 6 meses por disparo</b> (faixa de R$ 9 mil a R$ 58 mil), a custo de envio de ~R$ 120. <span class="pending">ROI: entrega final</span></td></tr>
       <tr><td><b>Prazo</b></td>
           <td><span class="ok"><b>MVP em 4 semanas.</b></span></td>
           <td><span class="warn"><b>6 semanas</b></span> de dados até o score rodar com confiança; ação a partir da semana 5–6.</td></tr>
@@ -191,7 +191,7 @@
           <td>Constrói hábito e progresso (desafio, plano de treino): laços estrutural e social, o fosso de dados que o Strava usa.</td></tr>
     </tbody>
   </table>
-  <div class="foot"><span class="src">Saídas por canal: enunciado do case (jun–set/2026). Captura do score: regressão logística testada em 31/07, sem ter visto o período. LTV preservado: uplift do desafio nas personas ativas (+1,9 pp; IC 95% de 0,5 a 3,2 pp) × ~22.600 assinantes × R$ 287. Prazos: glossário da Aula 8.</span><span>4 / 7</span></div>
+  <div class="foot"><span class="src">Saídas por canal: enunciado do case (jun–set/2026). Captura do score: regressão logística testada em 31/07, sem ter visto o período. Margem preservada: uplift do desafio nas personas ativas (+1,9 pp; IC 95% de 0,5 a 3,2 pp) × 11.945 assinantes × R$ 149 (receita líquida média das 3 personas − R$ 4,20, × 6 meses; premissa do grupo, decisão 112). Prazos: glossário da Aula 8.</span><span>4 / 7</span></div>
 </section>
 
 <!-- ============================== 4. RECOMENDAÇÃO ============================== -->
@@ -220,14 +220,14 @@
         </svg>
       </div>
       <div class="card" style="margin-top:14px;font-size:15px;line-height:1.45">
-        <b>Corte proposto:</b> agir sobre os <b>10% de maior risco</b> (~2.800 assinantes), em que <b>2 de cada 3</b> sairiam de fato.
-        <span class="pending">Threshold provisório: calibrar com o César</span>
+        <b>Corte proposto:</b> agir sobre os <b>10% de maior risco</b> (~1.475 assinantes em 30/09, dentro do teto de 1.500 WhatsApp por mês), em que <b>2 de cada 3</b> sairiam de fato.
+        <span class="pending">Threshold no score, com precisão e recall: decisão do grupo (D2)</span>
       </div>
     </div>
     <div>
       <ul class="clean">
-        <li><b>Por que B:</b> é o único caminho que alcança os 67% que cancelam na loja, e o score acerta (AUC 0,93 em dados que o modelo não viu).</li>
-        <li><b>A regra que protege a receita:</b> <span class="risk"><b>nunca contatar o anual adormecido</b></span> com campanha de massa. As três mensagens de agosto aumentaram o desligamento da renovação nesse grupo. Nos ~5.300 do case v2, seriam <b>~410 desligamentos a mais</b>, ou <b>~R$ 118 mil de LTV</b>.</li>
+        <li><b>Por que B:</b> é o único caminho que alcança os 67% que cancelam na loja, e o score acerta (AUC 0,93 em dados que o modelo não viu; parte desse acerto vem do calendário de renovação, ver slide 6).</li>
+        <li><b>A regra que protege a receita:</b> <span class="risk"><b>nunca contatar o anual adormecido</b></span> com campanha de massa. As três mensagens de agosto aumentaram o desligamento da renovação nesse grupo. Nos 2.808 adormecidos, seriam <b>~217 desligamentos a mais</b> (IC de 160 a 273), ou <b>~R$ 24 mil de margem em 6 meses</b>.</li>
         <li><b>A ação certa por persona</b>, medida num sorteio com grupo de controle (campanha de 10/08):
           <span style="display:block;margin-top:6px">
           <span class="tag t-acc">Novato e ativos</span> desafio de 6 semanas: −4,5 pp no desligamento da renovação, custo quase zero.<br>
@@ -236,7 +236,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span class="src">Captura e precisão: regressão logística treinada na foto de 31/05 e testada na de 31/07 (14.032 assinantes, 10,5% saíram em 60 dias). Efeitos: campanha de 10/08 (14.120 sorteados em 4 grupos), saída até 30/09. Escala v2: % do data room × 27.901 × LTV de R$ 287.</span><span>5 / 7</span></div>
+  <div class="foot"><span class="src">Captura e precisão: regressão logística treinada na foto de 31/05 e testada na de 31/07 (14.032 assinantes, 10,5% saíram em 60 dias). Efeitos: campanha de 10/08 (14.120 sorteados em 4 grupos), saída até 30/09. Valores em R$: margem de 6 meses por assinante da persona (case v1; premissa do grupo, decisão 112). Sem escala: o data room é a base do case v1.</span><span>5 / 7</span></div>
 </section>
 
 <!-- ============================== 5. PLANO E MÉTRICAS ============================== -->
@@ -246,33 +246,33 @@
 
   <div class="weeks">
     <div class="wk"><h4>Semanas 1–2</h4><p>Pipeline do score diário para a base toda. Lista de exclusão do anual adormecido. Grupo de controle permanente de 10%, sorteado.</p><div class="gate">Pronto: score rodando todo dia</div></div>
-    <div class="wk"><h4>Semanas 3–4</h4><p>Modo sombra: o score roda sem acionar ninguém. Recalibrar na base do case v2 e conferir se os 10% do topo concentram ≥ 50% das saídas.</p><div class="gate">Gate: precisão do topo confirmada</div></div>
+    <div class="wk"><h4>Semanas 3–4</h4><p>Modo sombra: o score roda sem acionar ninguém. Conferir, em dados novos, se os 10% do topo concentram ≥ 50% das saídas.</p><div class="gate">Gate: precisão do topo confirmada</div></div>
     <div class="wk" style="border-top-color:var(--ok)"><h4 style="color:var(--ok)">Semanas 5–6</h4><p>Liga a ação: desafio por push e e-mail para novatos e ativos em risco. Cupom por WhatsApp só para mensais ativos do topo (até 1.500/mês).</p><div class="gate">Primeiro disparo medido contra o controle</div></div>
     <div class="wk"><h4>Semanas 7–8</h4><p>Leitura intermediária: desligamento da renovação e resgate do cupom, contatados × controle. Em paralelo, MVP do Caminho A no site.</p><div class="gate">Gatilho de pausa ativo</div></div>
-    <div class="wk" style="border-top-color:var(--risk)"><h4 style="color:var(--risk)">Semanas 9–10</h4><p>Reavaliação no Conselho: churn, receita preservada e LTV/CAC. Decidir se escala o CS (300 atendimentos/mês) e testa novo formato para o adormecido.</p><div class="gate">Decisão: escalar, ajustar ou parar</div></div>
+    <div class="wk" style="border-top-color:var(--risk)"><h4 style="color:var(--risk)">Semanas 9–10</h4><p>Reavaliação no Conselho: churn, margem preservada e payback. Decidir se escala o CS (300 atendimentos/mês) e testa novo formato para o adormecido.</p><div class="gate">Decisão: escalar, ajustar ou parar</div></div>
   </div>
 
   <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:12px;gap:22px">
-    <table style="font-size:14px">
+    <table style="font-size:13px">
       <thead><tr><th>Custo e receita (por mês)</th><th class="num">Estimativa</th></tr></thead>
       <tbody>
-        <tr><td>Desafio, push e e-mail para ~22.600 ativos</td><td class="num">~R$ 230</td></tr>
-        <tr><td>Cupom para 1.500 mensais (teto, se todos que ficam resgatarem)</td><td class="num">até ~R$ 50 mil</td></tr>
-        <tr><td>LTV preservado pelo desafio, por disparo</td><td class="num ok"><b>~R$ 120 mil</b><br><span class="mut" style="font-size:12px">faixa de R$ 33 mil a R$ 210 mil</span></td></tr>
-        <tr><td>ROI consolidado e cupom dentro do orçamento de R$ 40 mil</td><td class="num"><span class="pending">Aula 10</span></td></tr>
+        <tr><td>Desafio, push e e-mail para 11.945 ativos</td><td class="num">~R$ 120</td></tr>
+        <tr><td>Cupom para 1.500 mensais (teto, se todos que ficam resgatarem)</td><td class="num risk">até ~R$ 51 mil<br><span class="mut" style="font-size:12px">acima de 78% de resgate, estoura os R$ 40 mil</span></td></tr>
+        <tr><td>Margem em 6 meses preservada pelo desafio, por disparo</td><td class="num ok"><b>~R$ 33 mil</b><br><span class="mut" style="font-size:12px">faixa de R$ 9 mil a R$ 58 mil</span></td></tr>
+        <tr><td>ROI consolidado e cupom dentro do orçamento de R$ 40 mil</td><td class="num"><span class="pending">entrega final</span></td></tr>
       </tbody>
     </table>
-    <table style="font-size:14px">
+    <table style="font-size:13px">
       <thead><tr><th>Métrica de acompanhamento</th><th>Meta na semana 10</th></tr></thead>
       <tbody>
-        <tr><td><b>Churn mensal</b> (North Star do Conselho)</td><td>trajetória de 10,2% em direção a 6,0% <span class="pending">meta intermediária a definir</span></td></tr>
+        <tr><td><b>Churn mensal</b> (North Star do Conselho)</td><td>abaixo de 6,6% ao mês, rumo aos 5,6% de 2025 <span class="pending">meta intermediária a definir</span></td></tr>
         <tr><td><b>Uplift</b>: saída dos contatados × controle</td><td>≥ 1,5 pp nas personas ativas</td></tr>
         <tr><td><b>Desligamento da renovação</b>, contatados × controle</td><td>menor no contatado; nunca maior</td></tr>
-        <tr><td><b>Resgate do cupom</b></td><td>abaixo do ponto de empate (~59% com LTV de R$ 287)</td></tr>
+        <tr><td><b>Resgate do cupom</b></td><td>abaixo do ponto de empate (~38% com margem de 6 meses)</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="foot"><span class="src">Cupom: 30% por 3 meses no mensal = R$ 35,91 por resgate; 1.500 × 94% que ficam × R$ 35,91 ≈ R$ 50 mil. Empate do cupom: 6,9 pp × R$ 287 ÷ (94% × R$ 35,91). Capacidade de CRM (1.500 WhatsApps e 300 CS por mês) e orçamento de R$ 40 mil: premissas do case.</span><span>6 / 7</span></div>
+  <div class="foot"><span class="src">Cupom: 1.500 × (R$ 0,40 + 94% que ficam × R$ 35,91) ≈ R$ 51 mil. Empate: 6,9 pp × R$ 187 ÷ (94% × R$ 35,91). R$ 187 = (R$ 35,38 líquido no mix 70% loja, 20,3% cartão, 9,5% Pix − R$ 4,20) × 6 meses. Tetos e orçamento: case v1.</span><span>6 / 7</span></div>
 </section>
 
 <!-- ============================== 6. RISCOS ============================== -->
@@ -280,7 +280,7 @@
   <div class="kicker">6 · Riscos e contingências</div>
   <h2>O maior risco é o contato causar a saída; por isso cada ação nasce com grupo de controle e gatilho de pausa</h2>
 
-  <table style="margin-top:16px;font-size:14.2px">
+  <table style="margin-top:12px;font-size:13.4px">
     <thead><tr><th style="width:250px">O que pode dar errado</th><th>Como vamos saber antes</th><th style="width:330px">Contingência</th></tr></thead>
     <tbody>
       <tr><td><b class="risk">Acordar quem está quieto</b><br><span class="mut">já visto no anual adormecido</span></td>
@@ -292,9 +292,9 @@
       <tr><td><b>O score aponta quem já decidiu</b></td>
           <td>49% do topo já desligaram a renovação: o modelo lê muito o calendário de cobrança e pouco o uso.</td>
           <td>Agir na janela entre os dois avisos da loja; dar prioridade a quem está em risco e ainda com a renovação ligada.</td></tr>
-      <tr><td><b>Os números do data room não valem no case v2</b></td>
-          <td>O data room tem 14.753 assinantes e churn de 6,6%; o case v2, 27.901 e 10,2%. Medir no modo sombra (semanas 3–4).</td>
-          <td>Recalibrar o corte e o tamanho das personas antes de ligar a ação.</td></tr>
+      <tr><td><b>Premissa mais frágil: o retido fica 6 meses</b></td>
+          <td>Renovação dos retidos no 3º e no 6º mês, contra o controle.</td>
+          <td>Com 3 meses, o desafio ainda se paga (~R$ 17 mil contra R$ 120); o empate do cupom cai de 38% para 19%: cortar o cupom primeiro.</td></tr>
       <tr><td><b>O cupom vira custo sem retorno</b></td>
           <td>Resgate acompanhado por semana; o arquivo de agosto não diz quem resgatou.</td>
           <td>Cortar o cupom se o resgate passar do empate; ficar só com o desafio.</td></tr>

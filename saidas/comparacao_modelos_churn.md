@@ -228,7 +228,7 @@ Taxa média de saída no teste: 29,24%; top 10% = 62 contas.
 
 ## Limites
 
-- Base antiga; refazer no arquivo do case v2. A mesma conta aparece nos dois cortes do treino (CV agrupada por conta).
+- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138). A mesma conta aparece nos dois cortes do treino (CV agrupada por conta).
 - Hiperparâmetros numa grade pequena; a regra de simplicidade (a até 0,005 da melhor AUC na CV) foi fixada antes de rodar.
 - AUC do teste com IC por bootstrap das linhas; diferenças pequenas entre modelos não se distinguem de zero.
 
