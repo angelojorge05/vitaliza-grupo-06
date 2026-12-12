@@ -279,7 +279,7 @@ def main() -> None:
          f"e erra {n(M['fp'])} que ficariam. O threshold certo depende do custo do contato e do teto de WhatsApp (o simulador mostra a troca).",
          "- Leitura com cuidado: a campanha de 10/08 não mostrou efeito maior em quem tem mais risco; o modelo diz **quem** tende a sair, não **quem** responde ao contato.\n",
          "## 8. Limites\n",
-         "- Base antiga; refazer no arquivo do case v2. Uma conta aparece em mais de um corte do treino (CV agrupada por conta).",
+         "- Base: data room de 30/09/2026, que reproduz o case v1. Uma conta aparece em mais de um corte do treino (CV agrupada por conta).",
          "- A família do objetivo vem da régua do grupo (decisão 55), sem a validação à mão do passo 4.",
          f"- Conferência: a conta da rede refeita à mão (como no simulador) bate com o scikit-learn (maior diferença {dif:.1e}).\n",
          "---\nConferências: " + "; ".join(f"`{p.name}` {'inalterado' if sha(p) == h else 'ALTERADO'}" for p, h in h0.items()) + "."]

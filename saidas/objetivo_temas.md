@@ -190,7 +190,7 @@ Percentual de cada persona em cada família (colunas somam 100%); última coluna
 - O objetivo é escrito uma vez, no cadastro, e pode estar antigo; o prazo citado pode já ter passado.
 - O gabarito automático só cobre textos de forma-base exata; a validação à mão é o passo 4.
 - A base parece gerada a partir de poucos moldes de frase: o embedding aqui serve mais para absorver a escrita (digitação, emoji, inglês) do que para descobrir temas.
-- Base antiga: refazer no arquivo do case v2.
+- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).
 
 ---
 Conferências: nenhum arquivo de `dados/brutos/` foi lido neste passo.

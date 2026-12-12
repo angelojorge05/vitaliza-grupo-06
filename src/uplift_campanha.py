@@ -258,7 +258,7 @@ def main() -> None:
          "Desligamento da renovação (quem estava com ela ligada), por segmento e janela:\n", tabela(fmt(j_desl, ["persona", "janela"])) + "\n",
          "## 7. Reversão medida no Esfriando, por plano (substitui a premissa de 10% / 15% / 25%)\n",
          f"Esfriando que podem sair até 30/09. Reversão = redução da saída ÷ saída do controle. Valor por contato = redução × LTV "
-         f"(R$ {g(ltv, 0)}, case v2) − custo. Custo: push + e-mail R$ {g(CUSTO_PUSH_EMAIL)}; no cupom, mais a oferta do plano × taxa de "
+         f"(R$ {g(ltv, 0)}, margem de 6 meses do case v1, decisão 138) − custo. Custo: push + e-mail R$ {g(CUSTO_PUSH_EMAIL)}; no cupom, mais a oferta do plano × taxa de "
          "clique do braço (**premissa do grupo**: quem clicou resgatou).\n",
          tabela(eco.drop(columns=[c for c in eco.columns if c.startswith("_")])) + "\n",
          "## 8. Sleeping dogs encontrados (qualquer contato × controle)\n",
@@ -302,7 +302,7 @@ def main() -> None:
          f"- Janela de {(FIM - INICIO).days + 1} dias (10/08 a 30/09), não 60. Saídas depois de 30/09 não entram.",
          "- O cupom não é a mesma oferta nos dois planos (mensal 30% por 3 meses; anual 1 mês grátis).",
          "- Muitas células: com tantas comparações, uma ou outra sai \"significativa\" por acaso. Só vale o que for coerente entre células.",
-         "- Base antiga: refazer no arquivo do case v2.\n",
+         "- Base: data room de 30/09/2026, que reproduz o case v1 (14.753 ativos).\n",
          "---", f"Conferências: {conf}."]
     MD.write_text("\n".join(L), encoding="utf-8")
     print(f"[saída] {MD.relative_to(RAIZ)}")

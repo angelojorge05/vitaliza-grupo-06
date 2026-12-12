@@ -71,7 +71,7 @@ Achadas pela contagem de frequência: são as únicas formas curtas (1 a 2 palav
 ## 6. Limites
 
 - O objetivo é escrito uma vez, no cadastro, e pode estar antigo.
-- Base antiga: refazer no arquivo do case v2.
+- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).
 
 ---
 Conferências: `onboarding.csv` inalterado (md5 igual antes e depois).

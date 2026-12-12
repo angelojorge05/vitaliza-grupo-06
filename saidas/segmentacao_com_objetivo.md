@@ -163,7 +163,7 @@ Família dentro de cada grupo da sensibilidade (%):
 ## 9. Limites
 
 - A família vem da régua do grupo (decisão 55); o passo 4 (validação à mão) não foi feito.
-- Base antiga: refazer no arquivo do case v2.
+- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).
 - A sensibilidade sem peso dá ao objetivo um peso escolhido por nós; serve só para ver se, forçando, a intenção cria grupos próprios.
 - ARI por sementes (0,751, mín 0,099) usa um só início (n_init = 1): alguns inícios caem num mínimo ruim. O modelo usa 20 inícios, e K-fold e bootstrap (que também reajustam) ficam acima de 0,97.
 

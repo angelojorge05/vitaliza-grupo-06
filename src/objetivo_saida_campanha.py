@@ -326,7 +326,7 @@ def main() -> None:
     L.append("- O objetivo é escrito no cadastro; o prazo pode já ter passado e não sabemos a data do evento.")
     L.append("- Campanha por push + e-mail, janela de 52 dias, células pequenas: ler só o que for coerente.")
     L.append("- A família vem de uma régua do grupo (decisão 55); o acerto do encaixe foi medido só no gabarito automático.")
-    L.append("- Base antiga: refazer no arquivo do case v2.\n")
+    L.append("- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).\n")
     L.append("---")
     L.append("Conferências: lê só `dados/processados/` (e `usuarios.csv`/treinos via `montar_painel`, sem alterar).")
     (SAIDAS / "objetivo_saida_campanha.md").write_text("\n".join(L) + "\n", encoding="utf-8")
