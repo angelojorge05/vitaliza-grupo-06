@@ -193,7 +193,7 @@ def main() -> None:
     # ---------- relatório ----------
     L: list[str] = []
     L.append("# Objetivo do onboarding · famílias e evento com prazo (passo 3)\n")
-    L.append("> **PROVISÓRIO · base antiga (14.753 ativos em 30/09/2026).** "
+    L.append("> **Base:** data room de 30/09/2026 (14.753 ativos), que reproduz o case v1 (decisão 138). "
              "Gerado por `src/temas_objetivo_onboarding.py`. Rodou localmente.\n")
 
     L.append("## 1. Contagens\n")

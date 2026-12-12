@@ -108,7 +108,7 @@ def main() -> None:
     # ---------- relatório ----------
     L: list[str] = []
     L.append("# Objetivo do onboarding · embeddings (passo 2)\n")
-    L.append("> **PROVISÓRIO · base antiga.** Gerado por `src/embeddings_objetivo_onboarding.py`. "
+    L.append("> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/embeddings_objetivo_onboarding.py`. "
              "Rodou localmente: os textos não saíram da máquina.\n")
     L.append("## 1. O que foi feito\n")
     L.append("| item | valor |\n|---|---|")

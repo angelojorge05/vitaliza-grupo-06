@@ -1,6 +1,6 @@
 """Passo 5 dos embeddings: o objetivo do onboarding muda a leitura da saída e da campanha?
 
-PROVISÓRIO · base antiga. Perguntas:
+Base: data room de 30/09/2026, case v1 (decisão 138). Perguntas:
   1. A família do objetivo e a marca de evento com prazo têm saída em 60 dias diferente?
   2. Isso se mantém controlando por persona, plano, janela do anual e tempo de casa?
   3. Acrescentam poder de previsão à árvore A (teste fora do tempo, 30/06), sobretudo entre os mensais?
@@ -253,7 +253,7 @@ def main() -> None:
 
     # ======================================================== relatório
     L.append("# O objetivo do onboarding muda a leitura da saída e da campanha? (passo 5)\n")
-    L.append("> **PROVISÓRIO · base antiga.** Gerado por `src/objetivo_saida_campanha.py`. Família e marca de "
+    L.append("> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/objetivo_saida_campanha.py`. Família e marca de "
              "evento dos passos 3 (régua do grupo + embeddings; decisões 55 e 56).\n")
 
     L.append("## 1. Contagens e conferências\n")

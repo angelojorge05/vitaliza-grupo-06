@@ -167,7 +167,7 @@ def main() -> None:
         return g(100 * x)
 
     L = ["# A intenção do onboarding muda a segmentação? (passo 6, ativos em 30/09/2026)\n",
-         "> **PROVISÓRIO · base antiga.** Gerado por `src/segmentacao_com_objetivo.py`. Só leitura; a segmentação de referência "
+         "> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/segmentacao_com_objetivo.py`. Só leitura; a segmentação de referência "
          "(`segmentos_ampliada_30set.parquet`, decisões 45 a 47) não foi alterada.\n",
          "## Resposta\n",
          f"Pela regra fixada antes de rodar (ARI com a referência ≥ {g(REGRA, 2)} = não muda), a família do objetivo + a marca de evento "

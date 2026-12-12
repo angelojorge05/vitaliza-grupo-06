@@ -1,6 +1,6 @@
 # Objetivo do onboarding dos ativos · preparação para embeddings (passo 1)
 
-> **PROVISÓRIO · base antiga (14.753 ativos em 30/09/2026).** Gerado por `src/preparar_objetivo_onboarding.py`. Nenhuma conta foi removida: cada uma recebe `objetivo_status`.
+> **Base:** data room de 30/09/2026 (14.753 ativos), que reproduz o case v1 (decisão 138). Gerado por `src/preparar_objetivo_onboarding.py`. Nenhuma conta foi removida: cada uma recebe `objetivo_status`.
 
 ## 1. Contagens
 

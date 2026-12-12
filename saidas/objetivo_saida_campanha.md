@@ -1,6 +1,6 @@
 # O objetivo do onboarding muda a leitura da saída e da campanha? (passo 5)
 
-> **PROVISÓRIO · base antiga.** Gerado por `src/objetivo_saida_campanha.py`. Família e marca de evento dos passos 3 (régua do grupo + embeddings; decisões 55 e 56).
+> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/objetivo_saida_campanha.py`. Família e marca de evento dos passos 3 (régua do grupo + embeddings; decisões 55 e 56).
 
 ## 1. Contagens e conferências
 

@@ -93,7 +93,7 @@ svg text { fill: var(--muted); font-family: var(--body); font-size: 11px }
 
 <div class="wrap">
   <header>
-    <div class="tags"><span class="tag">Persona Esfriando</span><span class="tag">Rede neural (MLP)</span><span class="tag">Saída em 60 dias</span><span class="tag">Base provisória</span></div>
+    <div class="tags"><span class="tag">Persona Esfriando</span><span class="tag">Rede neural (MLP)</span><span class="tag">Saída em 60 dias</span><span class="tag">Case v1</span></div>
     <h1>Simulador de churn · Esfriando</h1>
     <p class="muted">Monte o perfil de um assinante do Esfriando e veja a chance de ele cancelar nos próximos 60 dias. Para o plano mensal, quem calcula é a rede neural treinada em 30/04 e 31/05. Para o anual, vale a regra de calendário, porque o anual só sai quando o período vence. Embaixo, você move o threshold e vê como as métricas mudam no teste fora do tempo (30/06).</p>
   </header>
@@ -359,7 +359,7 @@ document.getElementById("biz").innerHTML = [
 ].map(t => `<li>${t}</li>`).join("");
 const imp = D.importancia.filter(i => i.queda > 0.003).slice(0, 8), mx = imp[0].queda;
 document.getElementById("imp").innerHTML = imp.map(i => `<div class="bar"><span>${(ROT[i.variavel] || [i.variavel])[0]}</span><div class="t" style="width:${100 * i.queda / mx}%"></div><span class="num">${fmt(i.queda, 3)}</span></div>`).join("");
-document.getElementById("rodape").textContent = `Base provisória (base antiga). Persona da segmentação de referência (decisão 47). Rede escolhida por validação cruzada agrupada por conta, só no treino. Sem dados pessoais: a página traz só os pesos da rede e os scores do teste, sem identificação.`;
+document.getElementById("rodape").textContent = `Base: data room de 30/09/2026, case v1 (decisão 138). Persona da segmentação de referência (decisão 47). Rede escolhida por validação cruzada agrupada por conta, só no treino. Sem dados pessoais: a página traz só os pesos da rede e os scores do teste, sem identificação.`;
 
 carregar("típico");
 </script>

@@ -1,6 +1,6 @@
 # Objetivo do onboarding · embeddings (passo 2)
 
-> **PROVISÓRIO · base antiga.** Gerado por `src/embeddings_objetivo_onboarding.py`. Rodou localmente: os textos não saíram da máquina.
+> **Base:** data room de 30/09/2026, que reproduz o case v1 (decisão 138). Gerado por `src/embeddings_objetivo_onboarding.py`. Rodou localmente: os textos não saíram da máquina.
 
 ## 1. O que foi feito
 
