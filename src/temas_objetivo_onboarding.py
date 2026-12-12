@@ -290,7 +290,7 @@ def main() -> None:
     L.append("- O gabarito automático só cobre textos de forma-base exata; a validação à mão é o passo 4.")
     L.append("- A base parece gerada a partir de poucos moldes de frase: o embedding aqui serve mais para "
              "absorver a escrita (digitação, emoji, inglês) do que para descobrir temas.")
-    L.append("- Base antiga: refazer no arquivo do case v2.\n")
+    L.append("- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).\n")
     L.append("---")
     L.append("Conferências: nenhum arquivo de `dados/brutos/` foi lido neste passo.")
     (SAIDAS / "objetivo_temas.md").write_text("\n".join(L) + "\n", encoding="utf-8")

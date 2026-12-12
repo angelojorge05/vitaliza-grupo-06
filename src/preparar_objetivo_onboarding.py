@@ -153,7 +153,7 @@ def main() -> None:
 
     L.append("## 6. Limites\n")
     L.append("- O objetivo é escrito uma vez, no cadastro, e pode estar antigo.")
-    L.append("- Base antiga: refazer no arquivo do case v2.\n")
+    L.append("- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).\n")
     L.append("---")
     L.append("Conferências: `onboarding.csv` inalterado (md5 igual antes e depois).")
 

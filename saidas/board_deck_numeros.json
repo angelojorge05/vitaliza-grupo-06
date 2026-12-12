@@ -1,24 +1,8 @@
 {
- "v2": {
-  "base": 27901,
-  "churn_mes": 0.102,
-  "meta_churn": 0.06,
-  "ltv": 287,
-  "cac": 142,
-  "ticket": 39.9,
-  "ltv_cac_serie_b": 3.0,
-  "ltv_cac": 2.0211267605633805,
-  "saidas_mes": 2845.902,
-  "ltv_em_risco_mes": 816773.8740000001,
-  "saidas_mes_na_meta": 1674.06,
-  "gap_saidas_mes": 1171.842,
-  "gap_ltv_mes": 336318.65400000004
- },
  "personas": [
   {
    "persona": "Anual adormecido",
    "pct_base": 0.19033416932149394,
-   "n_v2": 5311.0,
    "churn60_hist": 0.17570202808112326,
    "indice_risco": 1.5377603204678403,
    "cobertura_saidas": 0.28404791929382095,
@@ -32,7 +16,6 @@
   {
    "persona": "Novato em aquecimento",
    "pct_base": 0.16491561038432861,
-   "n_v2": 4601.0,
    "churn60_hist": 0.13838748495788206,
    "indice_risco": 1.2111800048165424,
    "cobertura_saidas": 0.1812736443883985,
@@ -46,7 +29,6 @@
   {
    "persona": "Treina com relógio",
    "pct_base": 0.24632278180709008,
-   "n_v2": 6873.0,
    "churn60_hist": 0.09172686384080687,
    "indice_risco": 0.8028019543987462,
    "cobertura_saidas": 0.21216897856242117,
@@ -60,7 +42,6 @@
   {
    "persona": "Treina pelo app",
    "pct_base": 0.3984274384870874,
-   "n_v2": 11117.0,
    "churn60_hist": 0.08884835852006254,
    "indice_risco": 0.7776090109089165,
    "cobertura_saidas": 0.3225094577553594,
@@ -204,23 +185,101 @@
   },
   "cupom_resgate_empate_app": 0.17643032994016175
  },
- "escala_v2": {
-  "n_ativos_v2": 22591.0,
-  "n_adormecido_v2": 5311.0,
-  "desafio_retidos": 424.0932932263814,
-  "desafio_retidos_inf": 115.58696603012612,
-  "desafio_retidos_sup": 732.5996204226367,
-  "desafio_custo": 225.91,
-  "adormecido_desligamentos_extra": 410.27540872013196,
-  "desafio_ltv_preservado": 121714.77515597145,
-  "desafio_ltv_inf": 33173.4592506462,
-  "desafio_ltv_sup": 210256.09106129673,
-  "adormecido_ltv_em_risco": 117749.04230267787
- },
  "canal": {
   "saidas_jun_set": 3389,
   "pela_loja": 2271,
   "pelo_site": 1118,
   "responderam_pesquisa": 353
+ },
+ "v1": {
+  "base": 14753,
+  "churn_mes_2026": 0.066,
+  "churn_mes_2025": 0.056,
+  "churn_abr_2026": 0.081,
+  "cac": 118.0,
+  "custo_servir": 4.2,
+  "preco_mensal": 39.9,
+  "liq_loja": 33.92,
+  "liq_cartao": 38.5,
+  "liq_pix": 39.5,
+  "mix_loja": 0.7,
+  "mix_cartao": 0.203,
+  "mix_pix": 0.095,
+  "cupom_mensal": 35.91,
+  "custo_email": 0.01,
+  "custo_whatsapp": 0.4,
+  "teto_whatsapp": 1500,
+  "teto_cs": 300,
+  "orcamento_crm": 40000.0,
+  "meses_valor": 6,
+  "liq_mensal_mix": 35.38276553106212,
+  "margem_mensal_mix": 31.18276553106212,
+  "saidas_mes": 973.6980000000001,
+  "saidas_mes_ritmo_2025": 826.168,
+  "saidas_extra_mes_vs_2025": 147.5300000000001,
+  "custo_repor_mes": 114896.36400000002,
+  "cac_em_meses_margem_loja": 3.9703903095558544,
+  "top10_base_30set": 1475,
+  "personas": {
+   "Anual adormecido": {
+    "n": 2808,
+    "pct_base": 0.19033416932149394,
+    "churn60_hist": 0.17570202808112326,
+    "cobertura_saidas": 0.28404791929382095,
+    "receita_liq_mes_por_assinante": 22.318849702635326,
+    "valor_retido_6m": 108.71309821581195
+   },
+   "Novato em aquecimento": {
+    "n": 2433,
+    "pct_base": 0.16491561038432861,
+    "churn60_hist": 0.13838748495788206,
+    "cobertura_saidas": 0.1812736443883985,
+    "receita_liq_mes_por_assinante": 30.918966936566648,
+    "valor_retido_6m": 160.3138016193999
+   },
+   "Treina com relógio": {
+    "n": 3634,
+    "pct_base": 0.24632278180709008,
+    "churn60_hist": 0.09172686384080687,
+    "cobertura_saidas": 0.21216897856242117,
+    "receita_liq_mes_por_assinante": 28.678952739864243,
+    "valor_retido_6m": 146.87371643918547
+   },
+   "Treina pelo app": {
+    "n": 5878,
+    "pct_base": 0.3984274384870874,
+    "churn60_hist": 0.08884835852006254,
+    "cobertura_saidas": 0.3225094577553594,
+    "receita_liq_mes_por_assinante": 28.54853829477146,
+    "valor_retido_6m": 146.09122976862878
+   }
+  },
+  "desafio_ativos": {
+   "n_ativos": 11945,
+   "valor_retido_6m": 149.2261878158225,
+   "retidos": 224.23949305427493,
+   "retidos_inf": 61.11665305784854,
+   "retidos_sup": 387.36233305070135,
+   "custo_envio": 119.45,
+   "margem_preservada": 33462.40470624206,
+   "margem_preservada_inf": 9120.205147884968,
+   "margem_preservada_sup": 57804.60426459915
+  },
+  "nao_acordar": {
+   "n": 2808,
+   "desligamentos_extra": 216.91834827454917,
+   "desligamentos_extra_inf": 160.40018089294298,
+   "desligamentos_extra_sup": 273.43651565615534,
+   "valor_retido_6m": 108.71309821581195,
+   "margem_em_risco": 23581.865700782768
+  },
+  "cupom_mensal_whatsapp": {
+   "uplift_pp": 6.878704970360237,
+   "fica_entre_contatados": 0.9364341085271318,
+   "valor_retido_6m_mensal": 187.09659318637273,
+   "custo_teto_todos_resgatam": 51041.023255813954,
+   "resgate_empate": 0.3827189207566964,
+   "resgate_max_no_orcamento": 0.7811102443378498
+  }
  }
 }

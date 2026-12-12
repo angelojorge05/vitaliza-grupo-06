@@ -135,7 +135,7 @@ Interação contato × evento (logit com persona e plano): razão de chances 0,9
 - O objetivo é escrito no cadastro; o prazo pode já ter passado e não sabemos a data do evento.
 - Campanha por push + e-mail, janela de 52 dias, células pequenas: ler só o que for coerente.
 - A família vem de uma régua do grupo (decisão 55); o acerto do encaixe foi medido só no gabarito automático.
-- Base antiga: refazer no arquivo do case v2.
+- Base: data room de 30/09/2026, que reproduz o case v1 (decisão 138).
 
 ---
 Conferências: lê só `dados/processados/` (e `usuarios.csv`/treinos via `montar_painel`, sem alterar).
