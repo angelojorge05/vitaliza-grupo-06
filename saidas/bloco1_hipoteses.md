@@ -37,7 +37,7 @@ de 2025.
   4º mês.
 - O efeito se dissipa: em ago e set/26 o mensal ficou abaixo de 2025 (9,2% e 6,4%). Duas leituras
   possíveis, que este bloco não separa: quem era sensível a preço já saiu, ou a campanha de
-  10/08 teve efeito. O uplift está em `saidas/uplift_campanha.md`.
+  10/08 teve efeito. O uplift está em `saidas/uplift_campanha_pipeline_fe.md`.
 
 ## H2 · Cupom de influenciador (R$ 239,90 no 1º ano do anual)
 

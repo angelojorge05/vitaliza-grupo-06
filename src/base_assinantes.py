@@ -180,11 +180,16 @@ def construir(f: Fontes, corte_txt: str, papel: str, log: list[str]) -> tuple[pd
     sit = pd.DataFrame(index=ult.index)
     sit["renovacao_desligada"] = ult["ult_evento"].eq("renovacao_automatica_desligada")
     sit["dias_desde_desligamento"] = np.where(sit["renovacao_desligada"], (fim_dia - ult["quando"]).dt.days, 0)
-    sit["n_renovacoes"] = ev[ev["evento"] == "renovacao"].groupby("user_id").size()
-    sit["n_carencia"] = ev[ev["evento"] == "periodo_carencia"].groupby("user_id").size()
     sit["tem_cancelamento_web"] = ev[ev["evento"] == "cancelamento_web"].groupby("user_id").size().gt(0)
     sit = sit.reset_index()
     juntar("situação pelos eventos", sit, f"{n(int(sit['renovacao_desligada'].sum()))} com renovação desligada")
+    # decisão 63: contagens para todo assinante (antes ficavam no índice de `sit`, só de quem desligou/religou a renovação)
+    cont = pd.DataFrame({"n_renovacoes": ev[ev["evento"] == "renovacao"].groupby("user_id").size(),
+                         "n_carencia": ev[ev["evento"] == "periodo_carencia"].groupby("user_id").size()})
+    cont = cont.rename_axis("user_id").reset_index()
+    juntar("renovações e carência pelos eventos", cont, f"{n(len(cont))} contas com renovação ou carência")
+    tcw = base.pop("tem_cancelamento_web")
+    base.insert(base.columns.get_loc("n_carencia") + 1, "tem_cancelamento_web", tcw)  # mesma ordem de colunas de antes
     for c in ["renovacao_desligada", "tem_cancelamento_web"]:
         base[c] = base[c].fillna(False).astype(bool)
     for c in ["dias_desde_desligamento", "n_renovacoes", "n_carencia"]:

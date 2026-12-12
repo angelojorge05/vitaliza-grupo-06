@@ -39,6 +39,7 @@ Painel rotulado (30/04, 31/05 e 30/06): **42.280** linhas em `base_assinantes_pa
 | assinaturas sem cortesia/teste | 32.643 | 32.583 | decisão 1 |
 | ativas no corte | 32.583 | 14.119 | série de churn: 14.119 |
 | junção: situação pelos eventos | 14.119 | 14.119 | 2.038 com renovação desligada |
+| junção: renovações e carência pelos eventos | 14.119 | 14.119 | 8.659 contas com renovação ou carência |
 | junção: perfil (usuarios) | 14.119 | 14.119 |  |
 | junção: onboarding | 14.119 | 14.119 |  |
 | junção: treinos até o corte | 14.119 | 14.119 | 13.647 contas com treino |
@@ -54,6 +55,7 @@ Painel rotulado (30/04, 31/05 e 30/06): **42.280** linhas em `base_assinantes_pa
 | assinaturas sem cortesia/teste | 32.643 | 32.583 | decisão 1 |
 | ativas no corte | 32.583 | 14.102 | série de churn: 14.102 |
 | junção: situação pelos eventos | 14.102 | 14.102 | 2.139 com renovação desligada |
+| junção: renovações e carência pelos eventos | 14.102 | 14.102 | 8.656 contas com renovação ou carência |
 | junção: perfil (usuarios) | 14.102 | 14.102 |  |
 | junção: onboarding | 14.102 | 14.102 |  |
 | junção: treinos até o corte | 14.102 | 14.102 | 13.713 contas com treino |
@@ -69,6 +71,7 @@ Painel rotulado (30/04, 31/05 e 30/06): **42.280** linhas em `base_assinantes_pa
 | assinaturas sem cortesia/teste | 32.643 | 32.583 | decisão 1 |
 | ativas no corte | 32.583 | 14.059 | série de churn: 14.059 |
 | junção: situação pelos eventos | 14.059 | 14.059 | 2.336 com renovação desligada |
+| junção: renovações e carência pelos eventos | 14.059 | 14.059 | 8.763 contas com renovação ou carência |
 | junção: perfil (usuarios) | 14.059 | 14.059 |  |
 | junção: onboarding | 14.059 | 14.059 |  |
 | junção: treinos até o corte | 14.059 | 14.059 | 13.722 contas com treino |
@@ -84,6 +87,7 @@ Painel rotulado (30/04, 31/05 e 30/06): **42.280** linhas em `base_assinantes_pa
 | assinaturas sem cortesia/teste | 32.643 | 32.583 | decisão 1 |
 | ativas no corte | 32.583 | 14.753 | série de churn: 14.753 |
 | junção: situação pelos eventos | 14.753 | 14.753 | 2.255 com renovação desligada |
+| junção: renovações e carência pelos eventos | 14.753 | 14.753 | 9.264 contas com renovação ou carência |
 | junção: perfil (usuarios) | 14.753 | 14.753 |  |
 | junção: onboarding | 14.753 | 14.753 |  |
 | junção: treinos até o corte | 14.753 | 14.753 | 14.576 contas com treino |

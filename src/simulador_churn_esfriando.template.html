@@ -1,0 +1,365 @@
+<title>Simulador de Churn Esfriando</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: ferramenta em duas colunas (perfil à esquerda, resultado fixo à direita) e, abaixo, a avaliação no teste com o threshold ao vivo */
+:root {
+  --bg: #f3f5f4; --surface: #ffffff; --line: #d9dfdc; --ink: #14201c; --muted: #5b6863;
+  --accent: #0f6b5c; --accent-soft: #dcefe9; --risk: #c2410c; --risk-soft: #fde5d6; --ok: #15803d; --ok-soft: #dcf3e3;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1513; --surface: #151f1c; --line: #2a3733; --ink: #e6eeeb; --muted: #97a6a0;
+  --accent: #4fc2a9; --accent-soft: #173a32; --risk: #fb8a4c; --risk-soft: #3d2316; --ok: #5fd08a; --ok-soft: #173826; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1513; --surface: #151f1c; --line: #2a3733; --ink: #e6eeeb; --muted: #97a6a0;
+  --accent: #4fc2a9; --accent-soft: #173a32; --risk: #fb8a4c; --risk-soft: #3d2316; --ok: #5fd08a; --ok-soft: #173826; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em }
+h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800 }
+h2 { font-size: 20px; font-weight: 700 }
+h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted) }
+p { margin: 0; max-width: 68ch }
+.muted { color: var(--muted) }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums }
+header { display: grid; gap: 8px }
+.tags { display: flex; flex-wrap: wrap; gap: 6px }
+.tag { font-size: 12px; padding: 2px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600 }
+.grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 16px; min-width: 0 }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+button, select { font: inherit; color: var(--ink) }
+.btn { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 500 }
+.btn:hover { border-color: var(--accent) }
+.btn[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; min-width: 0 }
+fieldset:disabled { opacity: 0.45 }
+legend { padding: 0; margin-bottom: 4px }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 18px }
+.f { display: grid; gap: 4px; min-width: 0 }
+.f label { font-weight: 500; font-size: 13px; display: flex; justify-content: space-between; gap: 8px }
+.f code { font-family: var(--mono); font-size: 11px; color: var(--muted) }
+.f output { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600 }
+input[type="range"] { width: 100%; accent-color: var(--accent) }
+select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg) }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 13px }
+.planos { display: flex; flex-wrap: wrap; gap: 8px }
+.result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px) }
+.prob { font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums }
+.verdict { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 15px; width: fit-content }
+.verdict.sai { background: var(--risk-soft); color: var(--risk) }
+.verdict.fica { background: var(--ok-soft); color: var(--ok) }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor }
+.meter { position: relative; height: 12px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); overflow: visible }
+.meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--risk) }
+.meter .mark { position: absolute; top: -5px; width: 2px; height: 20px; background: var(--ink) }
+.meter-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted) }
+.facts { display: grid; gap: 6px; font-size: 13px }
+.facts div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 6px }
+.eval { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px }
+@media (max-width: 860px) { .eval { grid-template-columns: 1fr } }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+@media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px }
+.kpi b { font-family: var(--mono); font-size: 22px; font-variant-numeric: tabular-nums }
+.kpi span { font-size: 12px; color: var(--muted) }
+.cm { width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 13px }
+.cm th { font-weight: 500; color: var(--muted); text-align: left }
+.cm td { border-radius: 8px; padding: 10px; text-align: center; font-family: var(--mono); font-size: 20px; font-weight: 600 }
+.cm td small { display: block; font-family: var(--body); font-size: 11px; font-weight: 500; color: var(--muted) }
+.cm .hit { background: var(--accent-soft) } .cm .miss { background: var(--risk-soft) }
+.th-row { display: grid; gap: 6px }
+.th-row label { display: flex; justify-content: space-between; font-weight: 600 }
+svg text { fill: var(--muted); font-family: var(--body); font-size: 11px }
+.chart-wrap { overflow-x: auto }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px }
+.bars { display: grid; gap: 6px }
+.bar { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 54px; gap: 8px; align-items: center; font-size: 12.5px }
+.bar .t { height: 8px; border-radius: 4px; background: var(--accent) }
+.biz { display: grid; gap: 10px }
+.biz li { margin-bottom: 6px; max-width: 75ch }
+.biz ul { margin: 0; padding-left: 18px }
+.note { font-size: 12px; color: var(--muted) }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="tags"><span class="tag">Persona Esfriando</span><span class="tag">Rede neural (MLP)</span><span class="tag">Saída em 60 dias</span><span class="tag">Base provisória</span></div>
+    <h1>Simulador de churn · Esfriando</h1>
+    <p class="muted">Monte o perfil de um assinante do Esfriando e veja a chance de ele cancelar nos próximos 60 dias. Para o plano mensal, quem calcula é a rede neural treinada em 30/04 e 31/05. Para o anual, vale a regra de calendário, porque o anual só sai quando o período vence. Embaixo, você move o threshold e vê como as métricas mudam no teste fora do tempo (30/06).</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="perfil-t">
+      <h2 id="perfil-t">Perfil do assinante</h2>
+      <div class="planos" role="group" aria-label="Plano">
+        <button class="btn" id="plano-mensal" data-plano="mensal" aria-pressed="true">Mensal</button>
+        <button class="btn" id="plano-fora" data-plano="anual fora da janela" aria-pressed="false">Anual · vence em mais de 60 dias</button>
+        <button class="btn" id="plano-janela" data-plano="anual na janela" aria-pressed="false">Anual · vence em até 60 dias</button>
+      </div>
+      <div class="presets"><span class="muted">Exemplos do treino:</span>
+        <button class="btn" id="p-tipico" data-perfil="típico">Típico</button>
+        <button class="btn" id="p-alto" data-perfil="alto risco">Alto risco</button>
+        <button class="btn" id="p-baixo" data-perfil="baixo risco">Baixo risco</button>
+      </div>
+      <fieldset id="form">
+        <legend><h3>Treino e uso do app</h3></legend>
+        <div class="fields" id="f-uso"></div>
+        <h3>Conta e pagamento</h3>
+        <div class="fields" id="f-conta"></div>
+        <h3>Perfil e objetivo do onboarding</h3>
+        <div class="fields" id="f-perfil"></div>
+      </fieldset>
+    </section>
+
+    <aside class="panel result" aria-live="polite">
+      <h3 id="res-titulo">Chance de sair em 60 dias</h3>
+      <div class="prob num" id="prob">–</div>
+      <div id="verdict" class="verdict fica"><span class="dot"></span><span id="verdict-t">–</span></div>
+      <div class="meter" aria-hidden="true"><div class="fill" id="m-fill"></div><div class="mark" id="m-mark"></div></div>
+      <div class="meter-legend"><span>0%</span><span id="m-leg">threshold</span><span>100%</span></div>
+      <div class="facts" id="facts"></div>
+      <p class="note" id="res-nota"></p>
+    </aside>
+  </div>
+
+  <section class="panel" aria-labelledby="aval-t">
+    <h2 id="aval-t">Como o modelo se sai no teste (Esfriando mensal, 30/06)</h2>
+    <p class="muted" id="aval-sub"></p>
+    <div class="th-row">
+      <label for="th"><span>Threshold: a partir desta chance, a conta é marcada como "vai sair"</span><output class="num" id="th-o"></output></label>
+      <input type="range" id="th" min="0.05" max="0.9" step="0.005">
+      <div class="presets"><button class="btn" id="th-reset">Voltar ao threshold do treino</button><span class="note" id="th-nota"></span></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>AUC</span><b id="k-auc"></b><span>não depende do threshold</span></div>
+      <div class="kpi"><span>Precisão</span><b id="k-p"></b><span>dos marcados, quantos saem</span></div>
+      <div class="kpi"><span>Recall</span><b id="k-r"></b><span>das saídas, quantas pegamos</span></div>
+      <div class="kpi"><span>F1</span><b id="k-f1"></b><span>equilíbrio entre os dois</span></div>
+    </div>
+    <div class="eval">
+      <div class="panel" style="border:0;padding:0">
+        <h3>Matriz de confusão</h3>
+        <table class="cm">
+          <thead><tr><th></th><th>previsto: sai</th><th>previsto: fica</th></tr></thead>
+          <tbody>
+            <tr><th>saiu de fato</th><td class="hit" id="c-tp"></td><td class="miss" id="c-fn"></td></tr>
+            <tr><th>ficou de fato</th><td class="miss" id="c-fp"></td><td class="hit" id="c-tn"></td></tr>
+          </tbody>
+        </table>
+        <h3>10% de maior risco</h3>
+        <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="kpi"><span>Precisão</span><b id="t-p"></b><span id="t-n"></span></div>
+          <div class="kpi"><span>Recall</span><b id="t-r"></b><span>das saídas</span></div>
+          <div class="kpi"><span>Lift</span><b id="t-l"></b><span id="t-base"></span></div>
+        </div>
+      </div>
+      <div class="panel" style="border:0;padding:0">
+        <h3>Precisão e recall por threshold</h3>
+        <div class="chart-wrap"><svg id="chart" viewBox="0 0 460 260" width="100%" role="img" aria-label="Precisão e recall do teste em cada threshold"></svg></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>precisão</span><span><i style="background:var(--risk)"></i>recall</span><span><i style="background:var(--muted)"></i>taxa média de saída</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel biz" aria-labelledby="biz-t">
+    <h2 id="biz-t">O que o modelo traz para o negócio</h2>
+    <ul id="biz"></ul>
+    <h3>O que mais pesa na rede (queda de AUC ao embaralhar a variável no teste)</h3>
+    <div class="bars" id="imp"></div>
+    <p class="note" id="rodape"></p>
+  </section>
+</div>
+
+<script id="dados" type="application/json">__DADOS__</script>
+<script>
+const D = JSON.parse(document.getElementById("dados").textContent);
+const fmt = (x, d = 1) => x.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 1) => fmt(100 * x, d) + "%";
+const int = x => Math.round(x).toLocaleString("pt-BR");
+
+const ROT = {
+  recencia_dias: ["Dias desde o último treino", 1], treinos_90d: ["Treinos nos últimos 90 dias", 1],
+  tendencia: ["Tendência: treinos em 30 dias ÷ média dos meses anteriores", 0.05], minutos_por_treino_90d: ["Minutos por treino (90 dias)", 1],
+  pct_ar_livre: ["% de treinos ao ar livre", 1], n_modalidades_90d: ["Modalidades diferentes (90 dias)", 1],
+  pct_relogio_90d: ["% de treinos com relógio", 1], sessoes_app_3m: ["Sessões no app (3 meses)", 0.1],
+  n_seguidores: ["Seguidores no app", 1], n_posts_90d: ["Posts (90 dias)", 1],
+  n_tickets_90d: ["Tickets de suporte (90 dias)", 1], pg_recusas_90d: ["Pagamentos recusados (90 dias)", 1],
+  tenure_dias: ["Dias desde o início da assinatura", 1], pg_estornos: ["Estornos", 1],
+  canal_cobranca: ["Canal de cobrança"], sistema: ["Sistema do celular"], relogio_conectado: ["Relógio conectado"],
+  canal_aquisicao: ["Canal de aquisição"], nivel_declarado: ["Nível declarado"], familia: ["Família do objetivo (onboarding)"],
+  evento: ["O objetivo cita evento ou prazo"],
+};
+const GRUPO = { uso: ["recencia_dias", "treinos_90d", "tendencia", "minutos_por_treino_90d", "pct_ar_livre", "n_modalidades_90d", "pct_relogio_90d", "sessoes_app_3m", "n_seguidores", "n_posts_90d"],
+  conta: ["tenure_dias", "n_tickets_90d", "pg_recusas_90d", "canal_cobranca", "sistema", "canal_aquisicao"],
+  perfil: ["relogio_conectado", "nivel_declarado", "familia", "evento"] };
+const FIXAS = D.num.filter(c => D.teto[c] <= 0);  // sem variação no treino (estornos): ficam em 0, sem controle
+
+let estado = {}, plano = "mensal";
+
+function campo(c) {
+  const box = document.createElement("div"); box.className = "f";
+  const [rot, passo] = ROT[c] || [c, 1];
+  if (D.num.includes(c)) {
+    const max = D.teto[c], dec = passo < 1 ? 2 : 0;
+    box.innerHTML = `<label for="in-${c}"><span>${rot}</span><output id="o-${c}"></output></label>
+      <input type="range" id="in-${c}" min="0" max="${max}" step="${passo}"><code>${c} · máx. ${fmt(max, dec)} (p99 do treino)</code>`;
+    const el = box.querySelector("input");
+    el.addEventListener("input", () => { estado[c] = +el.value; atualizar(); });
+  } else if (D.cat.includes(c)) {
+    box.innerHTML = `<label for="in-${c}"><span>${rot}</span></label><select id="in-${c}">${D.niveis[c].map(v => `<option>${v}</option>`).join("")}</select><code>${c}</code>`;
+    const el = box.querySelector("select");
+    el.addEventListener("change", () => { estado[c] = el.value; atualizar(); });
+  } else {
+    box.innerHTML = `<label class="check" for="in-${c}"><input type="checkbox" id="in-${c}"> ${rot}</label><code>${c}</code>`;
+    const el = box.querySelector("input");
+    el.addEventListener("change", () => { estado[c] = el.checked ? 1 : 0; atualizar(); });
+  }
+  return box;
+}
+for (const [g, cols] of Object.entries(GRUPO)) {
+  const alvo = document.getElementById("f-" + g);
+  cols.filter(c => !FIXAS.includes(c)).forEach(c => alvo.appendChild(campo(c)));
+}
+
+function carregar(nome) {
+  estado = { ...D.perfis[nome] };
+  FIXAS.forEach(c => estado[c] = 0);
+  for (const c of [...D.num, ...D.bin, ...D.cat]) {
+    const el = document.getElementById("in-" + c); if (!el) continue;
+    if (el.type === "checkbox") el.checked = !!estado[c]; else el.value = estado[c];
+    if (el.type === "range") estado[c] = +el.value;  // arredonda ao passo do controle
+  }
+  document.querySelectorAll("[data-perfil]").forEach(b => b.setAttribute("aria-pressed", b.dataset.perfil === nome));
+  atualizar();
+}
+
+// a mesma conta da rede no scikit-learn: teto p99 -> log1p -> z; binárias; one-hot; ReLU nas ocultas; sigmoide na saída
+function prever(x) {
+  let h = [];
+  for (const c of D.num) {
+    let v = Math.min(x[c], D.teto[c]);
+    if (D.log.includes(c)) v = Math.log1p(Math.max(v, 0));
+    h.push((v - D.media[c]) / D.dp[c]);
+  }
+  for (const c of D.bin) h.push(x[c] ? 1 : 0);
+  for (const c of D.cat) for (const v of D.niveis[c]) h.push(x[c] === v ? 1 : 0);
+  D.pesos.forEach((W, i) => {
+    const out = D.vieses[i].slice();
+    for (let a = 0; a < h.length; a++) { const ha = h[a]; if (ha === 0) continue; const Wa = W[a]; for (let b = 0; b < out.length; b++) out[b] += ha * Wa[b]; }
+    h = i < D.pesos.length - 1 ? out.map(v => Math.max(v, 0)) : out.map(v => 1 / (1 + Math.exp(-v)));
+  });
+  return h[0];
+}
+
+const S = D.teste.score, Y = D.teste.y, N = S.length, POS = Y.reduce((a, b) => a + b, 0);
+const ORD = S.slice().sort((a, b) => a - b);
+let th = D.threshold;
+
+function metr(t) {
+  let tp = 0, fp = 0, fn = 0, tn = 0;
+  for (let i = 0; i < N; i++) { const p = S[i] >= t; if (p && Y[i]) tp++; else if (p) fp++; else if (Y[i]) fn++; else tn++; }
+  const p = tp + fp ? tp / (tp + fp) : 0, r = tp / POS;
+  return { tp, fp, fn, tn, p, r, f1: p + r ? 2 * p * r / (p + r) : 0 };
+}
+
+function atualizar() {
+  const mensal = plano === "mensal";
+  document.getElementById("form").disabled = !mensal;
+  document.querySelectorAll(".presets [data-perfil]").forEach(b => b.disabled = !mensal);
+  let prob, nota, fatos;
+  if (mensal) {
+    prob = prever(estado);
+    const abaixo = ORD.filter(s => s < prob).length / N;
+    const top = prob >= D.metricas.corte10;
+    fatos = [["Mais arriscado que", pct(abaixo, 0) + " dos mensais do teste"], ["Entre os 10% de maior risco?", top ? "sim" : "não"],
+             ["Média de saída do grupo", pct(D.calendario.mensal.treino)], ["Threshold em uso", fmt(th, 3)]];
+    nota = "Rede neural com 1 camada oculta de " + D.arquitetura[0] + " neurônios (ReLU), treinada nos mensais do Esfriando em " + D.cortes.treino + ".";
+  } else {
+    prob = D.calendario[plano].treino;
+    fatos = [["Saída no treino", pct(prob)], ["Saída no teste (30/06)", pct(D.calendario[plano].teste) + " de " + int(D.calendario[plano].contas_teste)], ["Threshold em uso", fmt(th, 3)]];
+    nota = "Regra de calendário: o anual só cancela quando o período vence. A rede não é usada aqui, e o comportamento quase não muda essa taxa.";
+  }
+  document.getElementById("prob").textContent = pct(prob, prob < 0.01 ? 1 : 0);
+  const sai = prob >= th;
+  const v = document.getElementById("verdict");
+  v.className = "verdict " + (sai ? "sai" : "fica");
+  document.getElementById("verdict-t").textContent = sai ? "Vai sair: marcar para contato" : "Deve ficar";
+  document.getElementById("m-fill").style.width = (100 * prob) + "%";
+  document.getElementById("m-mark").style.left = `calc(${100 * th}% - 1px)`;
+  document.getElementById("m-leg").textContent = "threshold " + fmt(th, 3);
+  document.getElementById("facts").innerHTML = fatos.map(([a, b]) => `<div><span class="muted">${a}</span><span class="num">${b}</span></div>`).join("");
+  document.getElementById("res-nota").textContent = nota;
+  avaliar();
+}
+
+function avaliar() {
+  const m = metr(th);
+  document.getElementById("th").value = th;
+  document.getElementById("th-o").textContent = fmt(th, 3);
+  document.getElementById("th-nota").textContent = Math.abs(th - D.threshold) < 1e-9
+    ? `${fmt(D.threshold, 3)} = maior F1 fora da dobra no treino (nunca olhou o teste)` : `threshold do treino: ${fmt(D.threshold, 3)}`;
+  document.getElementById("k-auc").textContent = fmt(D.metricas.auc, 3);
+  document.getElementById("k-p").textContent = pct(m.p);
+  document.getElementById("k-r").textContent = pct(m.r);
+  document.getElementById("k-f1").textContent = fmt(m.f1, 3);
+  const cel = (id, n, t) => document.getElementById(id).innerHTML = `${int(n)}<small>${t}</small>`;
+  cel("c-tp", m.tp, "acertos: saíram e marcamos"); cel("c-fn", m.fn, "saíram sem aviso"); cel("c-fp", m.fp, "contato sem necessidade"); cel("c-tn", m.tn, "acertos: ficaram");
+  desenhar(m);
+}
+
+function desenhar(atual) {
+  const W = 460, H = 260, L = 40, R = 12, T = 12, B = 34;
+  const x = t => L + (t - 0.05) / (0.9 - 0.05) * (W - L - R), y = v => T + (1 - v) * (H - T - B);
+  const pts = []; for (let t = 0.05; t <= 0.9001; t += 0.01) { const m = metr(t); pts.push([t, m.p, m.r]); }
+  const linha = (i, cor) => `<polyline fill="none" stroke="${cor}" stroke-width="2.2" points="${pts.filter(p => i === 2 || p[1] > 0).map(p => x(p[0]) + "," + y(p[i])).join(" ")}"/>`;
+  let s = "";
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(100 * v, 0)}%</text>`;
+  for (const t of [0.1, 0.3, 0.5, 0.7, 0.9]) s += `<text x="${x(t)}" y="${H - B + 16}" text-anchor="middle">${fmt(t, 1)}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">threshold</text>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(D.metricas.base)}" y2="${y(D.metricas.base)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+  s += linha(1, "var(--accent)") + linha(2, "var(--risk)");
+  s += `<line x1="${x(th)}" x2="${x(th)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s += `<circle cx="${x(th)}" cy="${y(atual.p)}" r="4.5" fill="var(--accent)"/><circle cx="${x(th)}" cy="${y(atual.r)}" r="4.5" fill="var(--risk)"/>`;
+  document.getElementById("chart").innerHTML = s;
+}
+
+document.getElementById("th").addEventListener("input", e => { th = +e.target.value; atualizar(); });
+document.getElementById("th-reset").addEventListener("click", () => { th = D.threshold; atualizar(); });
+document.querySelectorAll("[data-perfil]").forEach(b => b.addEventListener("click", () => carregar(b.dataset.perfil)));
+document.querySelectorAll("[data-plano]").forEach(b => b.addEventListener("click", () => {
+  plano = b.dataset.plano;
+  document.querySelectorAll("[data-plano]").forEach(o => o.setAttribute("aria-pressed", o === b));
+  atualizar();
+}));
+
+// textos fixos
+const M = D.metricas, Lg = D.logistica, C = D.contas;
+document.getElementById("t-p").textContent = pct(M.top_prec);
+document.getElementById("t-n").textContent = int(M.top_n) + " contas mais arriscadas";
+document.getElementById("t-r").textContent = pct(M.top_recall);
+document.getElementById("t-l").textContent = fmt(M.top_lift, 2) + "×";
+document.getElementById("t-base").textContent = "sobre a média de " + pct(M.base);
+document.getElementById("aval-sub").textContent = `Teste fora do tempo: ${int(C.teste)} mensais do Esfriando em 30/06, ${int(C.saidas_teste)} saíram em 60 dias (${pct(M.base)}). Treino: ${int(C.treino)} linhas de 30/04 e 31/05. A logística com as mesmas variáveis deu AUC ${fmt(Lg.auc, 3)}, igual à rede.`;
+document.getElementById("biz").innerHTML = [
+  `<b>Ordena bem quem vai sair.</b> Nos 10% de maior risco, ${pct(M.top_prec, 0)} saem: ${fmt(M.top_lift, 1)} vezes a média do grupo (${pct(M.base, 0)}). Com o teto de WhatsApp, é por aí que começa a fila de contato.`,
+  `<b>O threshold é uma decisão de negócio.</b> No threshold do treino (${fmt(D.threshold, 3)}), a rede marca ${int(M.alcance)} contas, pega ${int(M.tp)} das ${int(M.tp + M.fn)} saídas e manda ${int(M.fp)} contatos para quem ficaria. Subir o threshold economiza contatos e deixa passar mais saídas.`,
+  `<b>Separa de forma moderada.</b> A AUC de ${fmt(M.auc, 3)} vem de dentro de uma persona em que todo mundo já está esfriando. O que mais pesa é a recência do último treino.`,
+  `<b>O anual não precisa de modelo.</b> Fora da janela, ${pct(D.calendario["anual fora da janela"].treino)} saem. Na janela de vencimento, ${pct(D.calendario["anual na janela"].treino, 0)} saem. A ação no anual é cuidar da renovação, não prever.`,
+  `<b>Limite:</b> o modelo diz quem tende a sair, não quem responde ao contato. Na campanha de 10/08, o efeito não foi maior em quem tinha mais risco.`,
+].map(t => `<li>${t}</li>`).join("");
+const imp = D.importancia.filter(i => i.queda > 0.003).slice(0, 8), mx = imp[0].queda;
+document.getElementById("imp").innerHTML = imp.map(i => `<div class="bar"><span>${(ROT[i.variavel] || [i.variavel])[0]}</span><div class="t" style="width:${100 * i.queda / mx}%"></div><span class="num">${fmt(i.queda, 3)}</span></div>`).join("");
+document.getElementById("rodape").textContent = `Base provisória (base antiga). Persona da segmentação de referência (decisão 47). Rede escolhida por validação cruzada agrupada por conta, só no treino. Sem dados pessoais: a página traz só os pesos da rede e os scores do teste, sem identificação.`;
+
+carregar("típico");
+</script>
