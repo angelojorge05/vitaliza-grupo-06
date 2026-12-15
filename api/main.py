@@ -18,7 +18,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
@@ -46,32 +46,43 @@ def autenticar(cred: HTTPBasicCredentials = Depends(seguranca)) -> str:
     return cred.username
 
 
+Persona = Literal["Engajado no app", "Engajado com relógio", "Esfriando", "Parado (anual dormente)"]
+Binaria = Literal[0, 1]
+
+
 class Assinante(BaseModel):
-    """Variáveis do assinante na data da foto (mesmas de base_assinantes_2026-09-30.parquet)."""
+    """Variáveis do assinante na data da foto (mesmas de base_assinantes_2026-09-30.parquet).
+
+    Todas as variáveis do modelo são obrigatórias e só aceitam os valores que o modelo viu no treino (decisão 141):
+    sem valor padrão, um pedido incompleto devolve 422 em vez de um score calculado sobre um perfil que não existe.
+    Campos fora desta lista também devolvem 422 (protege contra nome de campo digitado errado).
+    """
+    model_config = ConfigDict(extra="forbid")
+
     user_id: Optional[str] = None
-    persona: Optional[str] = Field(None, description="persona da segmentação de referência (decisão 47)")
+    persona: Optional[Persona] = Field(None, description="persona da segmentação de referência (decisão 47); define a ação")
     plano_atual: Literal["mensal", "anual"]
-    renovacao_desligada: int = 0
-    tem_cancelamento_web: int = 0
-    dias_ate_fim_periodo: float
-    tenure_dias: float
-    recencia_dias: Optional[float] = None
-    tendencia: Optional[float] = None
-    pct_relogio_90d: Optional[float] = None
-    treinos_90d: float = 0
-    minutos_90d: float = 0
-    n_modalidades_90d: float = 0
-    sessoes_app_3m: float = 0
-    n_seguidores: float = 0
-    n_posts_90d: float = 0
-    n_tickets_90d: float = 0
-    pg_recusas_90d: float = 0
-    pg_estornos: float = 0
-    canal_cobranca: Optional[str] = None
-    sistema: Optional[str] = None
-    relogio_conectado: Optional[str] = None
-    canal_aquisicao: Optional[str] = None
-    nivel_declarado: Optional[str] = None
+    renovacao_desligada: Binaria
+    tem_cancelamento_web: Binaria
+    dias_ate_fim_periodo: float = Field(ge=0, le=366)
+    tenure_dias: float = Field(ge=0)
+    recencia_dias: float = Field(ge=0, le=90, description="dias desde o último treino; 90 = sem treino nos últimos 90 dias")
+    tendencia: float = Field(ge=0)
+    pct_relogio_90d: float = Field(ge=0, le=100, description="% dos treinos de 90 dias vindos do relógio (0 a 100)")
+    treinos_90d: float = Field(ge=0)
+    minutos_90d: float = Field(ge=0)
+    n_modalidades_90d: float = Field(ge=0)
+    sessoes_app_3m: float = Field(ge=0)
+    n_seguidores: float = Field(ge=0)
+    n_posts_90d: float = Field(ge=0)
+    n_tickets_90d: float = Field(ge=0)
+    pg_recusas_90d: float = Field(ge=0)
+    pg_estornos: float = Field(ge=0)
+    canal_cobranca: Literal["app_store", "google_play", "web_cartao", "web_pix"]
+    sistema: Literal["android", "ios"]
+    relogio_conectado: Literal["nenhum", "garmin", "apple_watch"]
+    canal_aquisicao: Literal["organico", "meta_ads", "indicacao", "influenciador", "google_ads", "parceria_corporativa"]
+    nivel_declarado: Literal["iniciante", "intermediario", "avancado", "nao_informado"]
 
 
 def preparar(a: Assinante) -> pd.DataFrame:
@@ -102,7 +113,7 @@ def prever(a: Assinante, _usuario: str = Depends(autenticar)):
     if not dentro:
         acao = ACAO_FORA_DO_CORTE
     elif a.persona:
-        acao = ACAO_POR_PERSONA.get((a.persona, a.plano_atual), "persona desconhecida: revisar manualmente")
+        acao = ACAO_POR_PERSONA[(a.persona, a.plano_atual)]  # persona e plano já validados: toda combinação existe
     else:
         acao = "dentro do corte: informar a persona para definir a ação"
     return {"user_id": a.user_id, "probabilidade_saida_60d": round(prob, 4), "threshold": round(THRESHOLD, 4),

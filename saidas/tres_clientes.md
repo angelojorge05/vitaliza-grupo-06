@@ -4,9 +4,9 @@
 
 | caso | user_id | persona | plano | renovação desligada | dias até fim do período | treinos 90d | recência (dias) | probabilidade | classe | ação devolvida | clientes no grupo |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Esfriando mensal dentro do corte | `u_fab47867` | Esfriando | mensal | não | 14 | 1 | 12 | 33,8% | risco | WhatsApp com plano personalizado e cupom de 30% por 3 meses (decisão 53) | 241 |
-| Parado dentro do corte | `u_3a5f9b6b` | Parado (anual dormente) | anual | sim | 40 | 0 | 90 | 96,2% | risco | não contatar: grupo 'não acordar' (decisão 52) | 139 |
-| Engajado no app mensal fora do corte | `u_9150a6fb` | Engajado no app | mensal | não | 22 | 32 | 0 | 12,7% | sem_risco | sem contato ativo; monitorar | 2.986 |
+| Esfriando mensal dentro do corte | `u_fab47867` | Esfriando | mensal | não | 14 | 1 | 12 | 33,8% | risco | WhatsApp com plano personalizado e cupom de 30% por 3 meses (decisão 53) | 234 |
+| Parado dentro do corte | `u_63077ab8` | Parado (anual dormente) | anual | sim | 23 | 0 | 90 | 96,3% | risco | não contatar: grupo 'não acordar' (decisão 52) | 142 |
+| Engajado no app mensal fora do corte | `u_5761aebf` | Engajado no app | mensal | não | 1 | 15 | 2 | 12,7% | sem_risco | sem contato ativo; monitorar | 2.960 |
 
 Leitura:
 

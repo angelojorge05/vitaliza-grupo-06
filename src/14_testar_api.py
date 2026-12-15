@@ -22,27 +22,37 @@ os.environ["API_SENHA"] = secrets.token_urlsafe(16)
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+import joblib  # noqa: E402
+
 from api.main import Assinante, app  # noqa: E402
+from config.parametros import ACAO_FORA_DO_CORTE, ACAO_POR_PERSONA  # noqa: E402
 
 PROC = RAIZ / "dados" / "processados"
 cli = TestClient(app)
 auth = (os.environ["API_USUARIO"], os.environ["API_SENHA"])
 
-# 1) testes básicos
-r = cli.get("/saude"); assert r.status_code == 200, r.text
-print("[/saude]", r.json())
-corpo_min = {"plano_atual": "mensal", "dias_ate_fim_periodo": 10, "tenure_dias": 100}
-assert cli.post("/prever", json=corpo_min).status_code == 401
-assert cli.post("/prever", json=corpo_min, auth=("teste", "errada")).status_code == 401
-assert cli.post("/prever", json={"plano_atual": "semanal"}, auth=auth).status_code == 422
-print("[testes] sem senha 401 · senha errada 401 · entrada inválida 422: ok")
+# 0) o modelo congelado carrega fora da API (a versão de 12/12 não carregava: decisão 141)
+pacote = joblib.load(RAIZ / "modelos" / "modelo_churn.joblib")
+print(f"[modelo] carrega: {pacote['modelo']} · versão {pacote['versao']} · threshold {pacote['threshold']:.4f}")
 
-# 2) três clientes reais
 base = pd.read_parquet(PROC / "base_assinantes_2026-09-30.parquet")
 score = pd.read_parquet(PROC / "score_30set_modelo_final.parquet")
 print(f"[leitura] base 30/09: {len(base):,} linhas · scores: {len(score):,} linhas")
 d = base.merge(score[["user_id", "persona", "score", "dentro_do_corte"]], on="user_id", how="inner")
 print(f"[junção] base × scores por user_id: {len(d):,} linhas")
+campos = list(Assinante.model_fields)
+
+
+def corpo_de(c) -> dict:
+    """Pedido completo da API com os dados de uma linha da base (binárias True/False viram 0/1)."""
+    out = {}
+    for k in campos:
+        if k not in c.index:
+            continue
+        v = c[k]
+        v = None if pd.isna(v) else (v.item() if hasattr(v, "item") else v)
+        out[k] = int(v) if isinstance(v, bool) else v
+    return out
 
 
 def mediano(q):
@@ -50,21 +60,43 @@ def mediano(q):
     return g.iloc[len(g) // 2]
 
 
+# 1) testes básicos: saúde, senha e validação da entrada
+r = cli.get("/saude"); assert r.status_code == 200, r.text
+print("[/saude]", r.json())
+corpo_ok = corpo_de(d.iloc[0])
+assert cli.post("/prever", json=corpo_ok, auth=auth).status_code == 200
+assert cli.post("/prever", json=corpo_ok).status_code == 401
+assert cli.post("/prever", json=corpo_ok, auth=("teste", "errada")).status_code == 401
+invalidos = {
+    "plano inexistente": {**corpo_ok, "plano_atual": "semanal"},
+    "pedido incompleto": {"plano_atual": "mensal", "dias_ate_fim_periodo": 10, "tenure_dias": 100},
+    "persona inexistente": {**corpo_ok, "persona": "Parado"},
+    "categoria fora do treino": {**corpo_ok, "canal_cobranca": "boleto"},
+    "binária fora de 0/1": {**corpo_ok, "renovacao_desligada": 2},
+    "contagem negativa": {**corpo_ok, "treinos_90d": -1},
+    "campo desconhecido": {**corpo_ok, "treinos_90": 3},
+}
+for nome, corpo in invalidos.items():
+    st = cli.post("/prever", json=corpo, auth=auth).status_code
+    assert st == 422, f"{nome}: esperado 422, veio {st}"
+print(f"[testes] pedido completo 200 · sem senha 401 · senha errada 401 · {len(invalidos)} entradas inválidas 422 "
+      f"({', '.join(invalidos)}): ok")
+
+# 2) três clientes reais (o de score mediano de cada grupo)
 escolhas = [
     ("Esfriando mensal dentro do corte", d.query("persona == 'Esfriando' and plano_atual == 'mensal' and dentro_do_corte == 1")),
     ("Parado dentro do corte", d.query("persona == 'Parado (anual dormente)' and plano_atual == 'anual' and dentro_do_corte == 1")),
     ("Engajado no app mensal fora do corte", d.query("persona == 'Engajado no app' and plano_atual == 'mensal' and dentro_do_corte == 0")),
 ]
-campos = list(Assinante.model_fields)
 linhas = []
 for rotulo, grupo in escolhas:
     c = mediano(grupo)
-    corpo = {k: (None if pd.isna(c[k]) else (int(c[k]) if isinstance(c[k], (bool,)) or str(type(c[k])).endswith("bool_'>") else c[k]))
-             for k in campos if k in c.index}
-    corpo = {k: (v.item() if hasattr(v, "item") else v) for k, v in corpo.items()}
-    r = cli.post("/prever", json=corpo, auth=auth); assert r.status_code == 200, r.text
+    r = cli.post("/prever", json=corpo_de(c), auth=auth); assert r.status_code == 200, r.text
     res = r.json()
     assert abs(res["probabilidade_saida_60d"] - c["score"]) < 1e-3, (res, c["score"])
+    esperada = ACAO_POR_PERSONA[(c["persona"], c["plano_atual"])] if c["dentro_do_corte"] else ACAO_FORA_DO_CORTE
+    assert res["acao"] == esperada, (rotulo, res["acao"], esperada)
+    assert res["classe"] == ("risco" if c["dentro_do_corte"] else "sem_risco"), (rotulo, res["classe"])
     print(f"[{rotulo}] {c['user_id']} · {res['probabilidade_saida_60d']:.3f} · {res['classe']} · {res['acao']}")
     linhas.append((rotulo, c, res, len(grupo)))
 
