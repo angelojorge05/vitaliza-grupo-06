@@ -2,26 +2,26 @@
 
 > Insumo do Passo 7 do Board Deck: é o briefing de negócio que a Tecnologia coloca no prompt do app.
 > Ele usa o mesmo segmento do Slide 2, o mesmo corte do Slide 4 e a mesma oferta e o mesmo custo do Slide 5
-> e da planilha `roi_plano_retencao.xlsx`. Se o grupo mudar a segmentação (D1) ou o corte (D2), este
-> briefing muda junto. **Rascunho para o grupo aprovar**: público, oferta e restrições são decisões do grupo.
+> e da planilha `roi_plano_retencao.xlsx`. Atualizado em 12/12 para a segmentação de referência (decisões 47 e 140)
+> e o modelo final (decisão 139). Se o grupo mudar o corte (D2), este briefing muda junto. **Rascunho para o grupo aprovar**: público, oferta e restrições são decisões do grupo.
 
 ## 1. Para quem
 
-**Segmento principal: mensal ativo em risco.** É o assinante do plano mensal, de uma das três personas
-ativas (Treina pelo app, Treina com relógio, Novato em aquecimento), que está entre os 1.500 de maior
+**Segmento principal: mensal ativo em risco.** É o assinante do plano mensal, de um dos três grupos que
+podem ser contatados (Engajado no app, Engajado com relógio, Esfriando), que está entre os 1.500 de maior
 risco no score de 60 dias.
 
 | | Valor em 30/09/2026 | Fonte |
 |---|---|---|
-| Elegíveis | 863 (326 Treina pelo app, 196 Treina com relógio, 341 Novato) | `risco_60d_30set.csv` (src/03) |
-| Recebem a mensagem | 777, porque 10% ficam no grupo de controle e não recebem nada | planilha, aba ROI, linha 20 |
-| Corte no score | risco em 60 dias ≥ 0,227 (o menor score entre os 1.500 de maior risco) | `risco_60d_30set.csv` |
+| Elegíveis | 897 (410 Engajado no app, 246 Engajado com relógio, 241 Esfriando) | `score_30set_referencia.csv` (src/13 e src/15) |
+| Recebem a mensagem | 807, porque 10% ficam no grupo de controle e não recebem nada | planilha, aba ROI, linha 20 |
+| Corte no score | risco em 60 dias ≥ 0,2706 (o menor score entre os 1.500 de maior risco; modelo XGBoost) | `modelos/modelo_churn.joblib` |
 | Canal | WhatsApp (R$ 0,40 por envio, teto de 1.500 por mês) | case v1 |
-| Perfil mediano | 2,9 meses de casa, 6,7 dias ativos no mês, 3 treinos nos últimos 14 dias, 2 semanas paradas nas últimas 8 | `base_assinantes_fotos`, `features_bloco2` |
-| Pagamento | 58% pela loja (Google Play 32%, App Store 26%), 42% pelo site (cartão 29%, Pix 13%) | `risco_60d_30set.csv` |
+| Perfil mediano | 2,7 meses de casa; 19% já desligaram a renovação | `base_assinantes_2026-09-30` |
+| Pagamento | 58% pela loja (Google Play 39%, App Store 19%), 42% pelo site (cartão 30%, Pix 12%) | `base_assinantes_2026-09-30` |
 
 **Fica fora, e o app deve recusar gerar mensagem:**
-- **Anual adormecido:** na campanha de agosto, quem recebeu mensagem desligou mais a renovação (11,6% contra 3,9% no controle).
+- **Parado (anual dormente) e Esfriando anual:** na campanha de agosto, o Parado que recebeu mensagem desligou mais a renovação (35,3% contra 6,7% no controle); no Esfriando anual, indício de piora na saída (decisão 52).
 - **Grupo de controle (10%):** sem ele, não há como medir se a mensagem funciona.
 - **Qualquer assinante abaixo do corte, ou do plano anual:** a oferta do briefing é a do mensal.
 
@@ -59,7 +59,7 @@ depois da geração, fora do prompt.
 
 | Campo | O que é | Exemplo | Como a mensagem usa |
 |---|---|---|---|
-| `persona` | Persona do Slide 2 | Treina pelo app | Escolhe o jeito de falar do treino: pelo app, pelo relógio, primeiros meses |
+| `persona` | Grupo do Slide 2 | Engajado no app | Escolhe o jeito de falar do treino: pelo app, pelo relógio, voltar ao ritmo (Esfriando) |
 | `variante` | Gancho sorteado (seção 3) | proxima_meta | Define o gancho da mensagem |
 | `objetivo_cat` | Objetivo declarado, em categoria | estetica | Fala do objetivo com palavras gerais, sem citar o texto da pessoa |
 | `evento` | Tipo de evento ligado à meta, se houver | trabalho | Cita o tipo de evento, nunca a data exata |
@@ -114,7 +114,7 @@ depois da geração, fora do prompt.
 }
 ```
 
-Se a entrada for de persona "Anual adormecido", do plano anual, de alguém marcado como controle ou com
+Se a entrada for da persona "Parado (anual dormente)", do plano anual, de alguém marcado como controle ou com
 dado faltando, o modelo devolve `"gerar": false` e o motivo da recusa. O app também confere isso antes de
 chamar o modelo; a recusa do modelo é uma segunda trava.
 
@@ -135,7 +135,7 @@ escreveu; invente números; cite concorrentes; ofereça outra coisa além do des
 Siga o gancho da variante: "reta_final" (a meta está chegando), "proxima_meta" (a meta passou: proponha a
 próxima) ou "voltar_ao_ritmo" (sem meta com data).
 
-Se a persona for "Anual adormecido", o plano não for mensal ou faltar dado, não escreva: devolva
+Se a persona for "Parado (anual dormente)", o plano não for mensal ou faltar dado, não escreva: devolva
 "gerar": false com o motivo. Responda só com o JSON pedido.
 ```
 
@@ -147,8 +147,8 @@ planilha.
 
 | | `s_053923` | `s_060134` |
 |---|---|---|
-| Persona | Treina pelo app | Novato em aquecimento |
-| Score de risco em 60 dias | 0,273 (dentro do corte de 0,227) | 0,272 (dentro do corte) |
+| Persona (referência) | Engajado no app | Esfriando |
+| Score de risco em 60 dias | 0,112 no modelo final: **fora do corte de 0,2706** (era 0,273 na logística) | 0,306 no modelo final (dentro do corte) |
 | Pagamento | site, cartão | site, cartão |
 | Tempo de casa | 4,2 meses | 1,2 mês |
 | Dias ativos no mês · treinos em 14 dias · semanas paradas em 8 | 7 · 2 · 2 | 3 · 3 · 4 |
@@ -159,17 +159,18 @@ planilha.
 | Variante | `proxima_meta` | `voltar_ao_ritmo` |
 
 Fonte: `risco_60d_30set.csv`, `base_assinantes_fotos`, `features_bloco2` e `features_bloco3`, na foto de
-30/09. A captura da mensagem que o app gerar para um deles vai para o Slide 5 ou para um anexo, com o
+30/09. Com o modelo final, só `s_060134` continua elegível: para o segundo teste, use um Engajado mensal do
+corte (`saidas/tres_clientes.md` e `score_30set_referencia.csv`). A captura da mensagem que o app gerar para um deles vai para o Slide 5 ou para um anexo, com o
 segmento e o score que entraram no prompt, como pede o passo a passo.
 
 ## 10. Conferência de alinhamento (Passo 7)
 
 | Item | Slide | Neste briefing | Igual? |
 |---|---|---|---|
-| Segmento | 2 | Personas ativas, mensais | Sim, com as personas de `src/02`. **Muda se a D1 trocar a segmentação** |
-| Corte | 4 | Top 1.500 do score (≥ 0,227) | Sim. **Muda se a D2 trocar o corte** |
-| Exclusão do anual adormecido | 4 e 6 | O app recusa | Sim |
-| Oferta e custo | 5 | 30% por 3 meses, WhatsApp, 777 envios | Sim (planilha, aba ROI) |
+| Segmento | 2 | Mensais de Engajados e Esfriando | Sim, segmentação de referência (decisão 47) |
+| Corte | 4 | Top 1.500 do score (≥ 0,2706) | Sim. **Muda se a D2 trocar o corte** |
+| Exclusão do Parado e do Esfriando anual | 4 e 6 | O app recusa | Sim |
+| Oferta e custo | 5 | 30% por 3 meses, WhatsApp, 807 envios | Sim (planilha, aba ROI) |
 | Custo de IA | 5 | 1.500 + 250 tokens por mensagem | Sim (planilha, Premissas) |
 | Teste embutido | 5 e 6 | 3 variantes sorteadas mais controle de 10% | Sim |
 
