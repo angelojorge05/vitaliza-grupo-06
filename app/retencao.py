@@ -25,8 +25,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from api.main import PACOTE, PIPELINE, THRESHOLD, Assinante, preparar, prever  # noqa: E402  (carrega o .env)
 from config.parametros import (  # noqa: E402
-    CAMBIO_USD_BRL, ESFORCO_GENAI, LIMITE_CHAMADO, LIMITE_EMOJIS, LIMITE_MENSAGEM, MODELO_GENAI, OFERTA_CUPOM,
-    PRECO_GENAI_US_POR_MILHAO,
+    CAMBIO_USD_BRL, ESFORCO_GENAI, LIMITE_CHAMADO, LIMITE_EMOJIS, LIMITE_MENSAGEM, MODELO_GENAI, MODELOS_COM_RESERVA,
+    OFERTA_CUPOM, PRECO_GENAI_US_POR_MILHAO,
 )
 
 PERFIL = RAIZ / "dados" / "processados" / "perfil_app_30set.parquet"
@@ -203,15 +203,17 @@ def gerar_mensagem(entrada: dict, cliente=None) -> dict:
     import anthropic
     cliente = cliente or anthropic.Anthropic()
     t0 = time.time()
-    r = cliente.beta.messages.create(
+    pedido = dict(
         model=MODELO_GENAI,
         max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",  # se o modelo recusar por política, a API tenta outro modelo na mesma chamada
         system=SISTEMA,
         messages=[{"role": "user", "content": mensagem_usuario(entrada)}],
         output_config={"effort": ESFORCO_GENAI, "format": {"type": "json_schema", "schema": ESQUEMA}},
     )
+    if MODELO_GENAI in MODELOS_COM_RESERVA:  # se recusar por política, a API tenta outro modelo na mesma chamada
+        r = cliente.beta.messages.create(**pedido, betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+    else:
+        r = cliente.messages.create(**pedido)
     segundos = time.time() - t0
     if r.stop_reason == "refusal":
         raise RuntimeError(f"O modelo recusou o pedido ({getattr(r.stop_details, 'category', None)}).")

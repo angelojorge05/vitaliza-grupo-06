@@ -62,7 +62,8 @@ def cliente_falso(corpo: dict | None, stop="end_turn", modelo=rt.MODELO_GENAI):
         conteudo = [SimpleNamespace(type="text", text=json.dumps(corpo, ensure_ascii=False))] if corpo else []
         return SimpleNamespace(stop_reason=stop, stop_details=SimpleNamespace(category="teste"), content=conteudo,
                                usage=SimpleNamespace(input_tokens=1500, output_tokens=250), model=modelo, _request_id="req_teste")
-    return SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create)))
+    msgs = SimpleNamespace(create=create)
+    return SimpleNamespace(messages=msgs, beta=SimpleNamespace(messages=msgs))
 
 
 boa = {"gerar": True, "variante": entrada["variante"], "oferta": rt.OFERTA_CUPOM, "motivo_recusa": "",

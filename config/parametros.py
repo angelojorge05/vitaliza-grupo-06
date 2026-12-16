@@ -66,10 +66,12 @@ ACAO_POR_PERSONA = {
 ACAO_FORA_DO_CORTE = "sem contato ativo; monitorar"
 
 # ---------------------------------------------------------------- app de retenção com IA generativa (decisão 142)
-# Modelo que escreve a mensagem. Trocar aqui muda o app inteiro; a planilha do ROI (Premissas, linhas 31 e 32)
-# usa o preço do Haiku 5.5 e precisa acompanhar se o grupo ficar com outro modelo.
-MODELO_GENAI = "claude-opus-5-5"
+# Modelo que escreve a mensagem: o mesmo da planilha do ROI (Premissas, linhas 31 e 32: US$ 0,10 e 0,50 por milhão
+# de tokens = Haiku 5.5). Trocar aqui muda o app inteiro; se trocar, atualize também a planilha.
+MODELO_GENAI = "claude-haiku-5-5"
 ESFORCO_GENAI = "low"  # mensagem curta: esforço baixo basta
+# modelos com modelo reserva no servidor quando recusam por política (o Haiku 5.5 não tem)
+MODELOS_COM_RESERVA = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2"}
 PRECO_GENAI_US_POR_MILHAO = {  # (entrada, saída), tabela da Anthropic de 03/11/2026
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
