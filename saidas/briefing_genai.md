@@ -3,7 +3,7 @@
 > Insumo do Passo 7 do Board Deck: é o briefing de negócio que a Tecnologia coloca no prompt do app.
 > Ele usa o mesmo segmento do Slide 2, o mesmo corte do Slide 4 e a mesma oferta e o mesmo custo do Slide 5
 > e da planilha `roi_plano_retencao.xlsx`. Atualizado em 12/12 para a segmentação de referência (decisões 47 e 140)
-> e o modelo final (decisão 139). Se o grupo mudar o corte (D2), este briefing muda junto. **Rascunho para o grupo aprovar**: público, oferta e restrições são decisões do grupo.
+> e o modelo final (decisão 139); números do corte refeitos em 15/12 com o modelo regravado (decisão 141). Se o grupo mudar o corte (D2), este briefing muda junto. **Rascunho para o grupo aprovar**: público, oferta e restrições são decisões do grupo.
 
 ## 1. Para quem
 
@@ -13,12 +13,12 @@ risco no score de 60 dias.
 
 | | Valor em 30/09/2026 | Fonte |
 |---|---|---|
-| Elegíveis | 897 (410 Engajado no app, 246 Engajado com relógio, 241 Esfriando) | `score_30set_referencia.csv` (src/13 e src/15) |
-| Recebem a mensagem | 807, porque 10% ficam no grupo de controle e não recebem nada | planilha, aba ROI, linha 20 |
-| Corte no score | risco em 60 dias ≥ 0,2706 (o menor score entre os 1.500 de maior risco; modelo XGBoost) | `modelos/modelo_churn.joblib` |
+| Elegíveis | 894 (412 Engajado no app, 248 Engajado com relógio, 234 Esfriando) | `score_30set_referencia.csv` (src/13 e src/15) |
+| Recebem a mensagem | 805, porque 10% ficam no grupo de controle e não recebem nada | planilha, aba ROI, linha 20 |
+| Corte no score | risco em 60 dias ≥ 0,2702 (o menor score entre os 1.500 de maior risco; modelo XGBoost) | `modelos/modelo_churn.joblib` |
 | Canal | WhatsApp (R$ 0,40 por envio, teto de 1.500 por mês) | case v1 |
-| Perfil mediano | 2,7 meses de casa; 19% já desligaram a renovação | `base_assinantes_2026-09-30` |
-| Pagamento | 58% pela loja (Google Play 39%, App Store 19%), 42% pelo site (cartão 30%, Pix 12%) | `base_assinantes_2026-09-30` |
+| Perfil mediano | 2,8 meses de casa; 19% já desligaram a renovação | `base_assinantes_2026-09-30` |
+| Pagamento | 59% pela loja (Google Play 40%, App Store 19%), 41% pelo site (cartão 29%, Pix 12%) | `base_assinantes_2026-09-30` |
 
 **Fica fora, e o app deve recusar gerar mensagem:**
 - **Parado (anual dormente) e Esfriando anual:** na campanha de agosto, o Parado que recebeu mensagem desligou mais a renovação (35,3% contra 6,7% no controle); no Esfriando anual, indício de piora na saída (decisão 52).
@@ -148,7 +148,7 @@ planilha.
 | | `s_053923` | `s_060134` |
 |---|---|---|
 | Persona (referência) | Engajado no app | Esfriando |
-| Score de risco em 60 dias | 0,112 no modelo final: **fora do corte de 0,2706** (era 0,273 na logística) | 0,306 no modelo final (dentro do corte) |
+| Score de risco em 60 dias | 0,118 no modelo final: **fora do corte de 0,2702** (era 0,273 na logística) | 0,323 no modelo final (dentro do corte) |
 | Pagamento | site, cartão | site, cartão |
 | Tempo de casa | 4,2 meses | 1,2 mês |
 | Dias ativos no mês · treinos em 14 dias · semanas paradas em 8 | 7 · 2 · 2 | 3 · 3 · 4 |
@@ -168,17 +168,17 @@ segmento e o score que entraram no prompt, como pede o passo a passo.
 | Item | Slide | Neste briefing | Igual? |
 |---|---|---|---|
 | Segmento | 2 | Mensais de Engajados e Esfriando | Sim, segmentação de referência (decisão 47) |
-| Corte | 4 | Top 1.500 do score (≥ 0,2706) | Sim. **Muda se a D2 trocar o corte** |
+| Corte | 4 | Top 1.500 do score (≥ 0,2702) | Sim. **Muda se a D2 trocar o corte** |
 | Exclusão do Parado e do Esfriando anual | 4 e 6 | O app recusa | Sim |
-| Oferta e custo | 5 | 30% por 3 meses, WhatsApp, 807 envios | Sim (planilha, aba ROI) |
+| Oferta e custo | 5 | 30% por 3 meses, WhatsApp, 805 envios | Sim (planilha, aba ROI) |
 | Custo de IA | 5 | 1.500 + 250 tokens por mensagem | Sim (planilha, Premissas) |
 | Teste embutido | 5 e 6 | 3 variantes sorteadas mais controle de 10% | Sim |
 
 ## 11. Pendências para o grupo e a Tecnologia
 
-- **Desconto na loja:** 58% do segmento paga pelo Google Play ou pela App Store. A Tecnologia precisa
+- **Desconto na loja:** 59% do segmento paga pelo Google Play ou pela App Store. A Tecnologia precisa
   dizer se o desconto de 30% pode ser aplicado nesses canais (oferta promocional da loja) ou só no site.
-  Se for só no site, o alcance real do cupom cai para cerca de 42% do segmento, e a planilha precisa mudar.
+  Se for só no site, o alcance real do cupom cai para cerca de 41% do segmento, e a planilha precisa mudar.
 - **Variantes:** o grupo aprova as três variantes da seção 3 ou fica com uma só.
 - **Desafio por push e e-mail:** é a outra ação do deck, de custo quase zero. Ganha um briefing próprio
   se o app também gerar essas mensagens.

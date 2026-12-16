@@ -25,7 +25,7 @@
 
 | Decisão | Opções na mesa | Onde muda o deck |
 |---|---|---|
-| D2 · Threshold do deck | Top 1.500 do modelo final, score ≥ 0,2706 (proposta na branch entrega-final; 502 deles ficam fora do contato) **ou** top 1.500 só entre quem pode ser contatado **ou** o threshold 0,110 do Esfriando mensal (entrada 2) | Slides 4 e 5, `TOP_N_CONTATO` em `config/parametros.py` |
+| D2 · Threshold do deck | Top 1.500 do modelo final, score ≥ 0,2702 (proposta na branch entrega-final, modelo regravado na decisão 141; 503 deles ficam fora do contato) **ou** top 1.500 só entre quem pode ser contatado **ou** o threshold 0,110 do Esfriando mensal (entrada 2) | Slides 4 e 5, `TOP_N_CONTATO` em `config/parametros.py` |
 | Efeito do cupom no ROI | 5,4 pp (mensais de Engajados e Esfriando, padrão) **ou** 6,7 pp (só mensal Engajado no app) | Slide 5, planilha (Premissas, linha 28) |
 | Resgate do cupom | Sem dado. Com 50%, o cupom custa mais do que preserva; só se paga abaixo de ~30% (cenário realista) | Slide 5, planilha (Premissas, linha 27) |
 | Inferência do sexo pelo nome do e-mail (decisão 45) | Retirar, como pede a devolutiva (3.3), já que o sexo não entra no modelo | Segmentação de referência |
