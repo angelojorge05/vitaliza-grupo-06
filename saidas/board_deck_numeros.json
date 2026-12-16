@@ -401,29 +401,29 @@
   },
   "modelo_final": {
    "modelo": "XGBoost (decisão 139)",
-   "auc": 0.9148944473369586,
-   "auc_so_mensais": 0.7333582146433519,
+   "auc": 0.915113386555594,
+   "auc_so_mensais": 0.7345165472601585,
    "taxa_base_teste": 0.1191407639234654,
    "n_teste": 14059,
    "top5": {
-    "captura": 0.4077611940298507,
-    "precisao": 0.9729344729344729
+    "captura": 0.4065671641791045,
+    "precisao": 0.9700854700854701
    },
    "top10": {
-    "captura": 0.5540298507462686,
-    "precisao": 0.6604982206405694
+    "captura": 0.5486567164179105,
+    "precisao": 0.6540925266903914
    },
    "top20": {
-    "captura": 0.7176119402985075,
-    "precisao": 0.42760583422269655
+    "captura": 0.7223880597014926,
+    "precisao": 0.4304517965136962
    }
   },
   "plano_30set": {
    "top_n": 1500,
    "dentro": 1500,
-   "nao_contatar_no_corte": 502,
-   "whatsapp_mensais": 897,
-   "desafio_anuais_engajados_no_corte": 101,
+   "nao_contatar_no_corte": 503,
+   "whatsapp_mensais": 894,
+   "desafio_anuais_engajados_no_corte": 103,
    "por_persona_plano": [
     {
      "persona": "Engajado com relógio",
@@ -433,32 +433,32 @@
     {
      "persona": "Engajado com relógio",
      "plano_atual": "mensal",
-     "n": 246
+     "n": 248
     },
     {
      "persona": "Engajado no app",
      "plano_atual": "anual",
-     "n": 48
+     "n": 50
     },
     {
      "persona": "Engajado no app",
      "plano_atual": "mensal",
-     "n": 410
+     "n": 412
     },
     {
      "persona": "Esfriando",
      "plano_atual": "anual",
-     "n": 360
+     "n": 358
     },
     {
      "persona": "Esfriando",
      "plano_atual": "mensal",
-     "n": 241
+     "n": 234
     },
     {
      "persona": "Parado (anual dormente)",
      "plano_atual": "anual",
-     "n": 139
+     "n": 142
     },
     {
      "persona": "Parado (anual dormente)",

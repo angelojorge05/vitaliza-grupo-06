@@ -190,8 +190,8 @@ def main():
         L.append(f"| {r.persona} | {n(r.assinantes)} | {n(r.dentro)} | {n(r.mensais_dentro)} | {g(r.score_medio)} |")
     L += [f"| **Total** | {n(len(b))} | {n(b.dentro_do_corte.sum())} | "
           f"{n(((b.dentro_do_corte == 1) & (b.plano_atual == 'mensal')).sum())} | {g(b.score.mean())} |\n",
-          "A ação por persona e plano (quem recebe desafio, cupom ou nada) está em `config/parametros.py` (`ACAO_POR_PERSONA`) "
-          "e é aplicada pela API. O Parado e o Esfriando anual ficam fora do contato ativo mesmo dentro do corte (decisões 52 e 53).\n",
+          "A ação por persona e plano (quem recebe desafio, cupom ou nada) está em `config/parametros.py` (`acao_do_plano`) e é aplicada pela API. O desafio vai para todos os Engajados, dentro ou fora do corte (decisão 143). "
+          "O Parado e o Esfriando anual ficam fora do contato ativo mesmo dentro do corte (decisões 52 e 53).\n",
           "## 4. O que mais pesa no score\n", "Importância = participação no ganho do XGBoost; direção = sinal do coeficiente da logística (variáveis padronizadas).\n",
           "| variável | importância | direção na logística |\n|---|---|---|"]
     for k, v in imp.head(12).items():

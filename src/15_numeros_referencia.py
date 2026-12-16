@@ -22,7 +22,7 @@ from sklearn.metrics import roc_auc_score
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from config.parametros import ACAO_POR_PERSONA, TOP_N_CONTATO  # noqa: E402
+from config.parametros import TOP_N_CONTATO, acao_do_plano  # noqa: E402
 
 PROC, SAIDAS = RAIZ / "dados" / "processados", RAIZ / "saidas"
 CUSTO_SERVIR, MESES = 4.20, 6
@@ -106,7 +106,7 @@ print(f"[modelo] AUC {mod['auc']:.3f} (só mensais {mod['auc_so_mensais']:.3f}) 
 
 # ---------------------------------------------------------------- 4. plano em 30/09 (corte = top 1.500)
 s = pd.read_parquet(PROC / "score_30set_modelo_final.parquet")
-s["acao"] = [ACAO_POR_PERSONA[(p, pl)] if d else "fora do corte" for p, pl, d in zip(s.persona, s.plano_atual, s.dentro_do_corte)]
+s["acao"] = [acao_do_plano(p, pl, bool(d)) for p, pl, d in zip(s.persona, s.plano_atual, s.dentro_do_corte)]
 s.sort_values("score", ascending=False).to_csv(SAIDAS / "score_30set_referencia.csv", index=False, float_format="%.6f")
 print(f"[saída] saidas/score_30set_referencia.csv · {len(s):,} linhas · dentro do corte {int(s.dentro_do_corte.sum()):,}")
 dentro = s[s.dentro_do_corte == 1]

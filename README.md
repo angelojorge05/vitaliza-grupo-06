@@ -48,11 +48,31 @@ Modelo final de saída em 60 dias (XGBoost, teste limpo em 30/06: AUC 0,915), se
 2. `python src/15_numeros_referencia.py` → `saidas/score_30set_referencia.csv` e bloco `referencia` de `saidas/board_deck_numeros.json`
 3. `python src/12_planilha_roi.py` → `saidas/roi_plano_retencao.xlsx` (abrir no Excel ou LibreOffice para recalcular)
 4. `python src/14_testar_api.py` → testes da API e `saidas/tres_clientes.md`
+5. `python src/18_analise_erros.py` → `saidas/analise_erros_modelo.md` (em quem o modelo erra, calibração e o que muda no plano) e dois gráficos `saidas/erros_*.png`
 
 **Subir a API**: copie `.env.example` para `.env`, preencha `API_USUARIO` e `API_SENHA` e rode `uvicorn api.main:app --host 127.0.0.1 --port 8000`.
 - `GET /saude`: modelo, versão, threshold e AUC do teste (sem senha)
-- `POST /prever` (com senha): JSON com as variáveis do assinante em 30/09 (ver `Assinante` em `api/main.py`); devolve probabilidade, classe (risco ou sem risco) e a ação da persona
-- Exemplo: `curl -u usuario:senha -X POST 127.0.0.1:8000/prever -H "content-type: application/json" -d '{"plano_atual":"mensal","dias_ate_fim_periodo":5,"tenure_dias":60,"renovacao_desligada":1,"persona":"Esfriando"}'`
+- `POST /prever` (com senha): JSON com **todas** as 23 variáveis do assinante em 30/09 (ver `Assinante` em `api/main.py`); devolve probabilidade, classe (risco ou sem risco) e a ação do plano (`acao_do_plano` em `config/parametros.py`: cupom para mensais contatáveis no corte, desafio para todo Engajado, nada para Parado e Esfriando anual). Pedido incompleto, categoria que o modelo não viu no treino, persona inexistente ou campo desconhecido devolvem 422 (decisão 141)
+- Exemplo (o Esfriando mensal de `saidas/tres_clientes.md`): `curl -u usuario:senha -X POST 127.0.0.1:8000/prever -H "content-type: application/json" -d @api/exemplo_prever.json`
 - Documentação interativa: `http://127.0.0.1:8000/docs`
 
 **Monitoramento**: `docs/monitoramento.md` (drift por PSI, acerto com 60 dias de atraso, gatilhos de novo treino).
+
+## App de retenção · modelo + IA generativa (decisão 142)
+Tela para quem não é técnico: escolhe um assinante ativo em 30/09, vê o risco de sair em 60 dias, a ação do plano e por que o modelo deu aquele risco, e gera a mensagem de WhatsApp com a Claude, seguindo o briefing de negócio (`saidas/briefing_genai.md`).
+
+**Instalar:** `pip install -r requirements.txt -r requirements-api.txt -r requirements-app.txt`
+
+**Preparar os dados** (depois de `src/13_modelo_final.py`): `python src/16_perfil_app_30set.py` → `dados/processados/perfil_app_30set.parquet`
+
+**Chave da Claude:** coloque `ANTHROPIC_API_KEY=...` no `.env` da raiz (fora do git). Sem a chave, o app funciona até o prompt e avisa que a geração está desligada.
+
+**Abrir o app:** `marimo run app/app_retencao.py` (abre no navegador). Para editar: `marimo edit app/app_retencao.py`.
+
+O que a tela faz, de cima para baixo:
+1. **Risco:** probabilidade, classe (dentro ou fora do corte de 0,2702), persona, ação e as 5 variáveis que mais pesam no score do assinante. Usa o mesmo modelo e a mesma validação da API.
+2. **Travas:** Parado, plano anual, fora do corte e grupo de controle de 10% (sorteado por `user_id`) não recebem mensagem.
+3. **Prompt:** a instrução de `app/prompt_sistema.md` e só categorias e números de comportamento; nenhum nome, idade, cidade, e-mail ou texto livre vai para a IA.
+4. **Mensagem:** a resposta vem no JSON do briefing e passa por uma conferência das regras (tamanho, emojis, termos proibidos, preço, link, variante, números); a tela mostra tokens, custo e tempo.
+
+Modelo, esforço e preços ficam em `config/parametros.py` (`MODELO_GENAI`). **Testes:** `python src/17_testar_app.py` (sem custo); `python src/17_testar_app.py --real` gera 2 mensagens de verdade e grava `saidas/mensagens_geradas.md`.

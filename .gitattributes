@@ -1,0 +1,5 @@
+# modelos e planilhas: nunca converter quebras de linha
+*.joblib binary
+*.xlsx binary
+*.parquet binary
+*.png binary
