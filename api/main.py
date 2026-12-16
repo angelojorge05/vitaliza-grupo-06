@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from config.parametros import ACAO_FORA_DO_CORTE, ACAO_POR_PERSONA  # noqa: E402
+from config.parametros import acao_do_plano  # noqa: E402
 
 load_dotenv(RAIZ / ".env")
 CAMINHO_MODELO = RAIZ / "modelos" / "modelo_churn.joblib"
@@ -110,12 +110,7 @@ def saude():
 def prever(a: Assinante, _usuario: str = Depends(autenticar)):
     prob = float(PIPELINE.predict_proba(preparar(a))[:, 1][0])
     dentro = prob >= THRESHOLD
-    if not dentro:
-        acao = ACAO_FORA_DO_CORTE
-    elif a.persona:
-        acao = ACAO_POR_PERSONA[(a.persona, a.plano_atual)]  # persona e plano já validados: toda combinação existe
-    else:
-        acao = "dentro do corte: informar a persona para definir a ação"
+    acao = acao_do_plano(a.persona, a.plano_atual, dentro)  # persona e plano já validados pelo Pydantic
     return {"user_id": a.user_id, "probabilidade_saida_60d": round(prob, 4), "threshold": round(THRESHOLD, 4),
             "classe": "risco" if dentro else "sem_risco", "persona": a.persona, "plano": a.plano_atual,
             "acao": acao}

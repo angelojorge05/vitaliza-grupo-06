@@ -30,7 +30,7 @@ Leitura: o desenho anterior deixava o rótulo do treino de 31/05 (saídas até 3
 | Parado (anual dormente) | 760 | 145 | 3 | 0,167 |
 | **Total** | 14.753 | 1.500 | 897 | 0,120 |
 
-A ação por persona e plano (quem recebe desafio, cupom ou nada) está em `config/parametros.py` (`ACAO_POR_PERSONA`) e é aplicada pela API. O Parado e o Esfriando anual ficam fora do contato ativo mesmo dentro do corte (decisões 52 e 53).
+A ação por persona e plano (quem recebe desafio, cupom ou nada) está em `config/parametros.py` (`acao_do_plano`) e é aplicada pela API. O desafio vai para todos os Engajados, dentro ou fora do corte (decisão 143). O Parado e o Esfriando anual ficam fora do contato ativo mesmo dentro do corte (decisões 52 e 53).
 
 ## 4. O que mais pesa no score
 

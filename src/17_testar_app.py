@@ -41,6 +41,8 @@ esperado = [
 ]
 for (rotulo, r, pode, motivo), deve in esperado:
     assert pode == deve, (rotulo, pode, motivo)
+    if rotulo == "Mensal fora do corte":  # Engajado abaixo do corte: sem cupom, mas recebe o desafio (decisão 143)
+        assert "desafio" in motivo and rt.pontuar(r)["acao"] == rt.ACAO_DESAFIO, motivo
     print(f"[trava] {rotulo}: {'gera' if pode else 'não gera'} · {motivo[:70]}")
 
 # ------------------------------------------------------------------------------------------ 2) privacidade

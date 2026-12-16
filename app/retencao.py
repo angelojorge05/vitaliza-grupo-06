@@ -25,6 +25,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from api.main import PACOTE, PIPELINE, THRESHOLD, Assinante, preparar, prever  # noqa: E402  (carrega o .env)
 from config.parametros import (  # noqa: E402
+    ACAO_DESAFIO, PERSONAS_DESAFIO,
     CAMBIO_USD_BRL, ESFORCO_GENAI, LIMITE_CHAMADO, LIMITE_EMOJIS, LIMITE_MENSAGEM, MODELO_GENAI, MODELOS_COM_RESERVA,
     OFERTA_CUPOM, PRECO_GENAI_US_POR_MILHAO,
 )
@@ -126,8 +127,11 @@ def travas(r: pd.Series, risco: dict) -> tuple[bool, str]:
     if r["persona"] == "Parado (anual dormente)":
         return False, "Parado (anual dormente): grupo 'não acordar'. Na campanha de agosto, o contato elevou o desligamento da renovação de 6,7% para 35,3% (decisão 52)."
     if r["plano_atual"] != "mensal":
-        return False, "Plano anual: a oferta do briefing é só do mensal. Para Engajados anuais, a ação é o desafio por push e e-mail."
+        return False, "Plano anual: a oferta do briefing é só do mensal. Para Engajados anuais, a ação é o desafio por push e e-mail, com ou sem risco."
     if risco["classe"] != "risco":
+        if r["persona"] in PERSONAS_DESAFIO:
+            return False, (f"Abaixo do corte de risco ({THRESHOLD:.4f}): sem cupom por WhatsApp. Como Engajado, "
+                           "recebe o desafio de 6 semanas por push e e-mail, que não depende do score.")
         return False, f"Abaixo do corte de risco ({THRESHOLD:.4f}): sem contato ativo, só monitorar."
     if bool(r["grupo_controle"]):
         return False, "Grupo de controle (10%, sorteado): não recebe nada, para medir se a mensagem funciona."

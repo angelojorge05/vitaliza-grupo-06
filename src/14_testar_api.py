@@ -25,7 +25,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 import joblib  # noqa: E402
 
 from api.main import Assinante, app  # noqa: E402
-from config.parametros import ACAO_FORA_DO_CORTE, ACAO_POR_PERSONA  # noqa: E402
+from config.parametros import ACAO_DESAFIO, acao_do_plano  # noqa: E402
 
 PROC = RAIZ / "dados" / "processados"
 cli = TestClient(app)
@@ -94,7 +94,7 @@ for rotulo, grupo in escolhas:
     r = cli.post("/prever", json=corpo_de(c), auth=auth); assert r.status_code == 200, r.text
     res = r.json()
     assert abs(res["probabilidade_saida_60d"] - c["score"]) < 1e-3, (res, c["score"])
-    esperada = ACAO_POR_PERSONA[(c["persona"], c["plano_atual"])] if c["dentro_do_corte"] else ACAO_FORA_DO_CORTE
+    esperada = acao_do_plano(c["persona"], c["plano_atual"], bool(c["dentro_do_corte"]))
     assert res["acao"] == esperada, (rotulo, res["acao"], esperada)
     assert res["classe"] == ("risco" if c["dentro_do_corte"] else "sem_risco"), (rotulo, res["classe"])
     print(f"[{rotulo}] {c['user_id']} · {res['probabilidade_saida_60d']:.3f} · {res['classe']} · {res['acao']}")
@@ -119,7 +119,7 @@ for rotulo, c, res, n in linhas:
 md += ["", "Leitura:", "",
        "- O primeiro caso é o público que o plano manda contatar: mensal, perto da renovação e com risco acima do threshold. A mensagem do app para ele é a do Esfriando.",
        "- O segundo mostra que estar dentro do corte não basta: o Parado anual fica fora do contato porque o contato tende a lembrá-lo de cancelar (decisão 52).",
-       "- O terceiro está abaixo do threshold: nenhuma ação paga, só acompanhamento.",
+       "- O terceiro está abaixo do threshold: sem cupom por WhatsApp. Como é Engajado, recebe o desafio de 6 semanas por push e e-mail, que vai para todos os Engajados e não depende do score (decisão 143).",
        "", "Como reproduzir: `python src/13_modelo_final.py` e depois `python src/14_testar_api.py` (da raiz do repositório)."]
 (RAIZ / "saidas" / "tres_clientes.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 print("[saída] saidas/tres_clientes.md")

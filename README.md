@@ -51,7 +51,7 @@ Modelo final de saída em 60 dias (XGBoost, teste limpo em 30/06: AUC 0,915), se
 
 **Subir a API**: copie `.env.example` para `.env`, preencha `API_USUARIO` e `API_SENHA` e rode `uvicorn api.main:app --host 127.0.0.1 --port 8000`.
 - `GET /saude`: modelo, versão, threshold e AUC do teste (sem senha)
-- `POST /prever` (com senha): JSON com **todas** as 23 variáveis do assinante em 30/09 (ver `Assinante` em `api/main.py`); devolve probabilidade, classe (risco ou sem risco) e a ação da persona. Pedido incompleto, categoria que o modelo não viu no treino, persona inexistente ou campo desconhecido devolvem 422 (decisão 141)
+- `POST /prever` (com senha): JSON com **todas** as 23 variáveis do assinante em 30/09 (ver `Assinante` em `api/main.py`); devolve probabilidade, classe (risco ou sem risco) e a ação do plano (`acao_do_plano` em `config/parametros.py`: cupom para mensais contatáveis no corte, desafio para todo Engajado, nada para Parado e Esfriando anual). Pedido incompleto, categoria que o modelo não viu no treino, persona inexistente ou campo desconhecido devolvem 422 (decisão 141)
 - Exemplo (o Esfriando mensal de `saidas/tres_clientes.md`): `curl -u usuario:senha -X POST 127.0.0.1:8000/prever -H "content-type: application/json" -d @api/exemplo_prever.json`
 - Documentação interativa: `http://127.0.0.1:8000/docs`
 
