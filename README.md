@@ -56,3 +56,22 @@ Modelo final de saída em 60 dias (XGBoost, teste limpo em 30/06: AUC 0,915), se
 - Documentação interativa: `http://127.0.0.1:8000/docs`
 
 **Monitoramento**: `docs/monitoramento.md` (drift por PSI, acerto com 60 dias de atraso, gatilhos de novo treino).
+
+## App de retenção · modelo + IA generativa (decisão 142)
+Tela para quem não é técnico: escolhe um assinante ativo em 30/09, vê o risco de sair em 60 dias, a ação do plano e por que o modelo deu aquele risco, e gera a mensagem de WhatsApp com a Claude, seguindo o briefing de negócio (`saidas/briefing_genai.md`).
+
+**Instalar:** `pip install -r requirements.txt -r requirements-api.txt -r requirements-app.txt`
+
+**Preparar os dados** (depois de `src/13_modelo_final.py`): `python src/16_perfil_app_30set.py` → `dados/processados/perfil_app_30set.parquet`
+
+**Chave da Claude:** coloque `ANTHROPIC_API_KEY=...` no `.env` da raiz (fora do git). Sem a chave, o app funciona até o prompt e avisa que a geração está desligada.
+
+**Abrir o app:** `marimo run app/app_retencao.py` (abre no navegador). Para editar: `marimo edit app/app_retencao.py`.
+
+O que a tela faz, de cima para baixo:
+1. **Risco:** probabilidade, classe (dentro ou fora do corte de 0,2702), persona, ação e as 5 variáveis que mais pesam no score do assinante. Usa o mesmo modelo e a mesma validação da API.
+2. **Travas:** Parado, plano anual, fora do corte e grupo de controle de 10% (sorteado por `user_id`) não recebem mensagem.
+3. **Prompt:** a instrução de `app/prompt_sistema.md` e só categorias e números de comportamento; nenhum nome, idade, cidade, e-mail ou texto livre vai para a IA.
+4. **Mensagem:** a resposta vem no JSON do briefing e passa por uma conferência das regras (tamanho, emojis, termos proibidos, preço, link, variante, números); a tela mostra tokens, custo e tempo.
+
+Modelo, esforço e preços ficam em `config/parametros.py` (`MODELO_GENAI`). **Testes:** `python src/17_testar_app.py` (sem custo); `python src/17_testar_app.py --real` gera 2 mensagens de verdade e grava `saidas/mensagens_geradas.md`.
