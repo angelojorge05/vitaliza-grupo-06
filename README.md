@@ -48,6 +48,7 @@ Modelo final de saída em 60 dias (XGBoost, teste limpo em 30/06: AUC 0,915), se
 2. `python src/15_numeros_referencia.py` → `saidas/score_30set_referencia.csv` e bloco `referencia` de `saidas/board_deck_numeros.json`
 3. `python src/12_planilha_roi.py` → `saidas/roi_plano_retencao.xlsx` (abrir no Excel ou LibreOffice para recalcular)
 4. `python src/14_testar_api.py` → testes da API e `saidas/tres_clientes.md`
+5. `python src/18_analise_erros.py` → `saidas/analise_erros_modelo.md` (em quem o modelo erra, calibração e o que muda no plano) e dois gráficos `saidas/erros_*.png`
 
 **Subir a API**: copie `.env.example` para `.env`, preencha `API_USUARIO` e `API_SENHA` e rode `uvicorn api.main:app --host 127.0.0.1 --port 8000`.
 - `GET /saude`: modelo, versão, threshold e AUC do teste (sem senha)
