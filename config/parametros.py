@@ -64,3 +64,20 @@ ACAO_POR_PERSONA = {
     ("Parado (anual dormente)", "anual"): "não contatar: grupo 'não acordar' (decisão 52)",
 }
 ACAO_FORA_DO_CORTE = "sem contato ativo; monitorar"
+
+# ---------------------------------------------------------------- app de retenção com IA generativa (decisão 142)
+# Modelo que escreve a mensagem. Trocar aqui muda o app inteiro; a planilha do ROI (Premissas, linhas 31 e 32)
+# usa o preço do Haiku 5.5 e precisa acompanhar se o grupo ficar com outro modelo.
+MODELO_GENAI = "claude-opus-5-5"
+ESFORCO_GENAI = "low"  # mensagem curta: esforço baixo basta
+PRECO_GENAI_US_POR_MILHAO = {  # (entrada, saída), tabela da Anthropic de 03/11/2026
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+}
+CAMBIO_USD_BRL = 5.5  # mesmo câmbio da planilha do ROI (Premissas, linha 33)
+OFERTA_CUPOM = "30% por 3 meses"
+PRECO_COM_CUPOM = "R$ 27,93"
+LIMITE_MENSAGEM = 450  # caracteres (briefing, seção 5)
+LIMITE_CHAMADO = 25
+LIMITE_EMOJIS = 2

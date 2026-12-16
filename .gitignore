@@ -16,3 +16,6 @@ __pycache__/
 
 # Sistema
 .DS_Store
+
+# cache de sessão do Marimo (guarda saídas com dados de assinantes)
+__marimo__/
