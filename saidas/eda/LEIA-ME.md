@@ -1,4 +1,4 @@
-# EDA · Vitaliza grupo 08 (artefato de Tecnologia, semana 5)
+# EDA · Vitaliza grupo 06 (artefato de Tecnologia, semana 5)
 
 Análise exploratória da saída de assinantes: carrega, limpa e visualiza os dados, mostra os padrões ligados à saída e dá a base empírica da segmentação.
 
