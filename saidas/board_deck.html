@@ -70,7 +70,7 @@
     Recomendamos agir <b style="color:#fff">antes</b> da decisão de sair, com score de risco, e
     <b style="color:#fff">não contatar</b> quem está parado.</p>
   <p style="margin-top:60px;color:#9fb0cf;font-size:16px">Apresentação: Camila Ferraz · Preparado pelo grupo 06 · Artefato 2 · dezembro de 2026</p>
-  <div class="foot"><span class="src">Números de negócio: case Vitaliza v1. Segmentos, modelo e efeito das mensagens: data room (corte em 30/09/2026), que é a própria base do case v1 (14.753 pagantes): nada é escalado. Segmentação de referência do grupo (decisão 47). Rascunho para revisão: o threshold (D2, top 1.500) ainda precisa da confirmação do grupo.</span><span>1 / 7</span></div>
+  <div class="foot"><span class="src">Números de negócio: case Vitaliza v1. Segmentos, modelo e efeito das mensagens: data room (corte em 30/09/2026), que é a própria base do case v1 (14.753 pagantes): nada é escalado. Segmentação de referência do grupo (decisão 47).</span><span>1 / 7</span></div>
 </section>
 
 <!-- ============================== 1. DIAGNÓSTICO ============================== -->
@@ -219,8 +219,7 @@
         </svg>
       </div>
       <div class="card" style="margin-top:14px;font-size:15px;line-height:1.45">
-        <b>Corte proposto:</b> os <b>1.500 de maior risco</b> em 30/09 (10% da base, o teto de WhatsApp por mês): threshold de <b>0,27</b> no score. No teste, <b>2 de cada 3</b> do topo de 10% saíram (precisão 65%, recall 55%). Desses 1.500, 503 (Parado e Esfriando anual) ficam fora do contato.
-        <span class="pending">Threshold: confirmar no grupo (D2)</span>
+        <b>Corte:</b> os <b>1.500 de maior risco entre quem pode ser contatado</b> em 30/09 (o teto de WhatsApp por mês): threshold de <b>0,23</b> no score. Outros 516 passam do corte, mas são Parado ou Esfriando anual e ficam fora do contato. No teste, com a mesma fração marcada (13,7% da base), <b>54% dos marcados saíram</b> (recall 62%).
       </div>
     </div>
     <div>
@@ -256,9 +255,9 @@
       <thead><tr><th>Custo e receita (por mês)</th><th class="num">Estimativa</th></tr></thead>
       <tbody>
         <tr><td>Desafio a ~10 mil Engajados (push, e-mail, IA)</td><td class="num">~R$ 120</td></tr>
-        <tr><td>Cupom por WhatsApp a 805 mensais do topo (50% de resgate)</td><td class="num">~R$ 13,5 mil (34% da verba)</td></tr>
-        <tr><td>Margem de 6 meses preservada no mês</td><td class="num ok"><b>~R$ 39 mil</b> (R$ 16–62 mil)</td></tr>
-        <tr><td>ROI · payback</td><td class="num"><b>1,9×</b> (0,2–3,5×) · 2,1 meses</td></tr>
+        <tr><td>Cupom por WhatsApp a 1.246 mensais do topo (30% de resgate: no empate)</td><td class="num">~R$ 12,7 mil (32% da verba)</td></tr>
+        <tr><td>Margem de 6 meses preservada no mês</td><td class="num ok"><b>~R$ 43 mil</b> (R$ 18–69 mil)</td></tr>
+        <tr><td>ROI · payback</td><td class="num"><b>2,4×</b> (0,5–4,2×) · 1,8 mês</td></tr>
       </tbody>
     </table>
     <table style="font-size:13px">
@@ -271,7 +270,7 @@
       </tbody>
     </table>
   </div>
-  <div class="foot"><span class="src">ROI: saidas/roi_plano_retencao.xlsx (src/12), cenário realista; faixas = IC de 95% do efeito medido em agosto. Premissas do grupo: 10% de controle, 50% de resgate do cupom (sem dado; o empate está na planilha), horizonte de 6 meses. Margem do mensal: R$ 187 = (R$ 35,38 líquido no mix 70% loja, 20,3% cartão, 9,5% Pix − R$ 4,20) × 6. Tetos e orçamento: case v1.</span><span>6 / 7</span></div>
+  <div class="foot"><span class="src">ROI: saidas/roi_plano_retencao.xlsx (src/12), cenário realista; faixas = IC de 95% do efeito medido em agosto. Premissas do grupo: 10% de controle, 30% de resgate do cupom (sem dado; o cupom sozinho só se paga abaixo de 29,5% de resgate, e o controle vai medir), horizonte de 6 meses. Margem do mensal: R$ 187 = (R$ 35,38 líquido no mix 70% loja, 20,3% cartão, 9,5% Pix − R$ 4,20) × 6. Tetos e orçamento: case v1.</span><span>6 / 7</span></div>
 </section>
 
 <!-- ============================== 6. RISCOS ============================== -->
@@ -289,11 +288,11 @@
           <td>A janela de agosto teve 52 dias: só os anuais com aniversário até 30/09 podiam sair. Acompanhar as renovações de out–dez.</td>
           <td>Manter a exclusão até a leitura de dezembro; testar outro formato só em grupo pequeno, com controle.</td></tr>
       <tr><td><b>O score aponta quem já decidiu</b></td>
-          <td>47% dos 1.500 do topo já desligaram a renovação: o modelo lê muito o calendário de cobrança e pouco o uso (AUC 0,73 só nos mensais).</td>
+          <td>35% dos 2.016 acima do corte já desligaram a renovação (17% entre os 1.500 contatáveis): o modelo lê muito o calendário de cobrança e pouco o uso (AUC 0,73 só nos mensais).</td>
           <td>Agir na janela entre os dois avisos da loja; dar prioridade a quem está em risco e ainda com a renovação ligada.</td></tr>
       <tr><td><b>Premissa mais frágil: o retido fica 6 meses</b></td>
           <td>Renovação dos retidos no 3º e no 6º mês, contra o controle.</td>
-          <td>Com 3 meses, o ROI realista cai de 1,9× para 0,4×; o desafio ainda se paga sozinho: cortar o cupom primeiro.</td></tr>
+          <td>Com 3 meses, o ROI realista cai de 2,4× para 0,7×; o desafio ainda se paga sozinho: cortar o cupom primeiro.</td></tr>
       <tr><td><b>O cupom vira custo sem retorno</b></td>
           <td>Resgate acompanhado por semana; o arquivo de agosto não diz quem resgatou.</td>
           <td>Cortar o cupom se o resgate passar do empate; ficar só com o desafio.</td></tr>

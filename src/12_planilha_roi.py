@@ -126,8 +126,8 @@ prem = [
      "Premissa do grupo (decisão 112). É a premissa mais frágil: com 3 meses, ver aba ROI, bloco de sensibilidade"),
     (26, "Grupo de controle permanente (não recebe nada)", 0.10, PCT, "% dos elegíveis",
      "Premissa do grupo (Slide 5). Sem controle não há como medir o uplift"),
-    (27, "Resgate do cupom entre quem fica", 0.50, PCT, "%",
-     "Premissa do grupo, SEM DADO: o arquivo da campanha de agosto não diz quem resgatou. O ponto de empate está na aba ROI"),
+    (27, "Resgate do cupom entre quem fica", 0.30, PCT, "%",
+     "Premissa do grupo (decisão 147), SEM DADO: o arquivo da campanha de agosto não diz quem resgatou. O ponto de empate está na aba ROI"),
     (28, "Linha da aba Efeitos usada para o cupom (6 ou 7)", 6, INT, "linha",
      f"6 = cupom nos mensais contatáveis: Engajados e Esfriando ({up['cupom_mensais_contataveis_saida']['uplift_pp']:.1f} pp, mais amplo). 7 = só no mensal Engajado no app ({up['cupom_app_mensal_saida']['uplift_pp']:.1f} pp, amostra menor). Decisão do grupo".replace(".", ",")),
     (29, "Tokens de entrada por mensagem gerada (prompt + dados do cliente)", 1500, INT, "tokens",
@@ -155,7 +155,7 @@ for col, w in zip("ABCDEFGHIJ", [26, 13, 11, 15, 15, 15, 15, 12, 14, 70]):
 cel(S, "A1", "Personas em 30/09/2026 e topo do score", TIT)
 cel(S, "A2", "Fonte: segmentação de referência decidida pelo grupo (decisão 47). Assinantes, % mensal e receita: "
              "saidas/matriz_persona_plano.md. Corte: saidas/score_30set_referencia.csv (modelo final XGBoost, src/13; "
-             "top 1.500 = plano B da D2, a confirmar). As colunas E a G vêm da segmentação refeita neste ambiente, "
+             "top 1.500 entre os contatáveis = D2 opção B, decisão 146). As colunas E a G vêm da segmentação refeita neste ambiente, "
              "que difere da oficial em até 45 contas por persona (decisão 139).", CINZA)
 cab = ["Persona", "Assinantes", "% mensal", "Receita líq. média (R$/mês)", "Top 1.500 · mensal",
        "Top 1.500 · anual", "Score médio do top mensal", "Desafio?", "WhatsApp aos mensais do corte?", "Por quê"]
@@ -356,11 +356,11 @@ texto = [
      "É a premissa justificada com dado do próprio grupo.", PRETO),
     ("• Premissas do grupo: horizonte, controle, resgate do cupom, tokens, câmbio e infraestrutura (aba Premissas).", PRETO),
     ("", PRETO),
-    ("Decisões em aberto, que mudam esta planilha", NEG),
-    ("• D2, threshold: o cupom usa os 1.500 de maior risco (teto do WhatsApp; TOP_N_CONTATO em config/parametros.py). "
+    ("Decisões do grupo em 17/12 (decisões 146 e 147) e o que segue em aberto", NEG),
+    ("• D2, threshold (decidido, opção B): o cupom usa os 1.500 de maior risco entre os contatáveis (teto do WhatsApp; TOP_N_CONTATO em config/parametros.py). "
      "Outro corte: mudar o parâmetro e rodar src/13, src/15 e src/12.", PRETO),
-    ("• Efeito do cupom: linha 6 da aba Efeitos (mensais de Engajados e Esfriando) ou linha 7 (só o mensal Engajado no app).", PRETO),
-    ("• Resgate do cupom: sem dado; o ponto de empate está na aba ROI, linha 44.", PRETO),
+    ("• Efeito do cupom (decidido): linha 6 da aba Efeitos, mensais de Engajados e Esfriando (5,4 pp).", PRETO),
+    ("• Resgate do cupom (decidido: 30%, sem dado): perto do ponto de empate da aba ROI, linha 44; o grupo de controle mede o real.", PRETO),
     ("• Infraestrutura: em zero até a Tecnologia informar o custo.", PRETO),
     ("", PRETO),
     ("Limites", NEG),

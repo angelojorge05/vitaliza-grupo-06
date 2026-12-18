@@ -42,7 +42,7 @@ PROC, SAIDAS = mf.PROC, mf.SAIDAS
 pct, n, g = mf.pct, mf.n, mf.g
 
 CUPOM_POR_RESGATE = 39.90 * 0.30 * 3   # R$ 35,91: mesmo valor da planilha do ROI
-RESGATE = 0.50                         # Premissas!B27 da planilha do ROI
+RESGATE = 0.30                         # Premissas!B27 da planilha do ROI (decisão 147)
 
 # ------------------------------------------------------------------------------------------------ dados
 painel = pd.read_parquet(PROC / "base_assinantes_painel_rotulado.parquet")

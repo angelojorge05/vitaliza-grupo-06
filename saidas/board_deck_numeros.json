@@ -420,45 +420,45 @@
   },
   "plano_30set": {
    "top_n": 1500,
-   "dentro": 1500,
-   "nao_contatar_no_corte": 503,
-   "whatsapp_mensais": 894,
-   "desafio_anuais_engajados_no_corte": 103,
+   "dentro": 2016,
+   "nao_contatar_no_corte": 516,
+   "whatsapp_mensais": 1384,
+   "desafio_anuais_engajados_no_corte": 116,
    "por_persona_plano": [
     {
      "persona": "Engajado com relógio",
      "plano_atual": "anual",
-     "n": 53
+     "n": 57
     },
     {
      "persona": "Engajado com relógio",
      "plano_atual": "mensal",
-     "n": 248
+     "n": 386
     },
     {
      "persona": "Engajado no app",
      "plano_atual": "anual",
-     "n": 50
+     "n": 59
     },
     {
      "persona": "Engajado no app",
      "plano_atual": "mensal",
-     "n": 412
+     "n": 665
     },
     {
      "persona": "Esfriando",
      "plano_atual": "anual",
-     "n": 358
+     "n": 364
     },
     {
      "persona": "Esfriando",
      "plano_atual": "mensal",
-     "n": 234
+     "n": 333
     },
     {
      "persona": "Parado (anual dormente)",
      "plano_atual": "anual",
-     "n": 142
+     "n": 149
     },
     {
      "persona": "Parado (anual dormente)",

@@ -111,7 +111,7 @@ Assinantes típicos de cada erro (score mais próximo da mediana do grupo), sem 
 
 ## 7. O que isso muda no plano
 
-- **Cupom para quem ficaria:** dos 1.376 mensais marcados no teste, 814 (59,2%) ficaram mesmo sem nenhuma ação. Com o resgate de 50% e R$ 35,91 por cupom (premissas da planilha do ROI), são ~R$ 14.615 em desconto para quem não ia sair, numa escala próxima à de um disparo do plano (o teste marca 1.922, a escala dos 2.016 marcados em 30/09). A planilha do ROI já desconta esse custo ("Alcançados × quem fica × resgate × R$ 35,91"), então o ROI do deck não muda.
+- **Cupom para quem ficaria:** dos 1.376 mensais marcados no teste, 814 (59,2%) ficaram mesmo sem nenhuma ação. Com o resgate de 30% e R$ 35,91 por cupom (premissas da planilha do ROI), são ~R$ 8.769 em desconto para quem não ia sair, numa escala próxima à de um disparo do plano (o teste marca 1.922, a escala dos 2.016 marcados em 30/09). A planilha do ROI já desconta esse custo ("Alcançados × quem fica × resgate × R$ 35,91"), então o ROI do deck não muda.
 - **Saídas que o corte não alcança:** 567 mensais saíram fora do corte, quase todos ativos e com a renovação ligada. O cupom não chega a eles; os que forem Engajados recebem o desafio, que não depende do score (decisão 143). Sem persona no teste, não dá para dizer quantos são.
 - **Cobrança é outro problema:** falha de pagamento, reembolso e estorno quase não são vistos pelo score (84 dos falsos negativos). Para eles, a resposta é operacional (cartão recusado, nova tentativa), não o cupom.
 - **Uso do grupo de controle:** como 59% dos mensais marcados ficariam de qualquer forma, só a comparação com o controle de 10% mostra quantas saídas o cupom evita de verdade.
