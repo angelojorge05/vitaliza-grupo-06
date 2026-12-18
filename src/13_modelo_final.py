@@ -11,8 +11,9 @@ Desenho
 - Modelos: regressão logística (padronização + one-hot) e XGBoost, ambos num Pipeline do scikit-learn, no mesmo
   teste. O congelado é o de maior AUC no teste limpo (XGBoost; a logística fica como leitura de direção pelos
   coeficientes). Depois do teste, o congelado é refeito com os três cortes (30/06 + 60 dias = 29/08, antes de 30/09).
-- Threshold: o score do assinante na posição TOP_N_CONTATO (config/parametros.py) em 30/09 — plano B do plano
-  de finalização, que o grupo precisa confirmar (D2). Fica gravado no .joblib e é o que a API usa.
+- Threshold (D2, opção B, decisão 146): o score do assinante na posição TOP_N_CONTATO (config/parametros.py) em
+  30/09 entre os que o plano permite contatar (fora Parado e Esfriando anual). Fica gravado no .joblib e é o que a
+  API usa.
 - Idade e sexo ficam fora: não são gatilho de ação (passo a passo do Board Deck).
 
 Uso:  python src/13_modelo_final.py
@@ -34,7 +35,7 @@ from xgboost import XGBClassifier
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from config.parametros import SEMENTE, TOP_N_CONTATO  # noqa: E402
+from config.parametros import SEMENTE, TOP_N_CONTATO, contatavel  # noqa: E402
 
 PROC = RAIZ / "dados" / "processados"
 SAIDAS = RAIZ / "saidas"
@@ -116,8 +117,24 @@ def main():
     te = p[p.corte == "2026-06-30"]
     print(f"[linhas] treino 30/04 {len(tr_limpo):,} · treino 30/04+31/05 {len(tr_antigo):,} · teste 30/06 {len(te):,}")
 
-    # fração de contato equivalente ao topo de 30/09
-    frac = TOP_N_CONTATO / len(base)
+    # modelo congelado: XGBoost (maior AUC no teste limpo) refeito com os três cortes
+    final = pipeline_xgb().fit(p[VARIAVEIS], p["saiu_60d"])
+    logit = pipeline_logistica().fit(p[VARIAVEIS], p["saiu_60d"])
+    b = preparar(base)
+    b["score"] = final.predict_proba(b[VARIAVEIS])[:, 1]
+    b = b.merge(seg, on="user_id", how="left", validate="1:1")
+    print(f"[linhas] 30/09 pontuado {len(b):,} · sem persona {b.persona.isna().sum()}")
+    # D2, opção B (decisão 146): o corte é o score do TOP_N_CONTATO-ésimo assinante entre os que o plano permite contatar
+    # (fora Parado e Esfriando anual). Quem não pode ser contatado e passa do corte fica marcado como risco, sem contato.
+    b["contatavel"] = [contatavel(pe, pl) for pe, pl in zip(b.persona, b.plano_atual)]
+    ordem = b.loc[b.contatavel, "score"].sort_values(ascending=False).reset_index(drop=True)
+    threshold = float(ordem.iloc[TOP_N_CONTATO - 1])
+    b["dentro_do_corte"] = (b["score"] >= threshold).astype(int)
+    print(f"[filtro] contatáveis {int(b.contatavel.sum()):,} de {len(b):,} · threshold {threshold:.4f} · dentro do corte "
+          f"{int(b.dentro_do_corte.sum()):,} (contatáveis {int((b.dentro_do_corte.astype(bool) & b.contatavel).sum()):,})")
+
+    # fração de 30/09 que o threshold marca, aplicada ao teste (no teste não há persona para separar quem é contatável)
+    frac = b["dentro_do_corte"].mean()
     res = {}
     for nome, tr, fabrica in [("Logística · treino 30/04 (sem sobreposição)", tr_limpo, pipeline_logistica),
                               ("XGBoost · treino 30/04 (sem sobreposição)", tr_limpo, pipeline_xgb),
@@ -127,17 +144,6 @@ def main():
         corte_frac = np.quantile(sc, 1 - frac)
         res[nome] = metricas(te["saiu_60d"].values, sc, corte_frac)
         print(f"[teste 30/06] {nome}: AUC {res[nome]['auc']:.3f} · precisão {res[nome]['precisao']:.3f} · recall {res[nome]['recall']:.3f}")
-
-    # modelo congelado: XGBoost (maior AUC no teste limpo) refeito com os três cortes
-    final = pipeline_xgb().fit(p[VARIAVEIS], p["saiu_60d"])
-    logit = pipeline_logistica().fit(p[VARIAVEIS], p["saiu_60d"])
-    b = preparar(base)
-    b["score"] = final.predict_proba(b[VARIAVEIS])[:, 1]
-    b = b.merge(seg, on="user_id", how="left", validate="1:1")
-    print(f"[linhas] 30/09 pontuado {len(b):,} · sem persona {b.persona.isna().sum()}")
-    ordem = b["score"].sort_values(ascending=False).reset_index(drop=True)
-    threshold = float(ordem.iloc[TOP_N_CONTATO - 1])
-    b["dentro_do_corte"] = (b["score"] >= threshold).astype(int)
 
     # métricas do modelo de teste no MESMO threshold numérico (referência)
     m_limpo = pipeline_xgb().fit(tr_limpo[VARIAVEIS], tr_limpo["saiu_60d"])
@@ -154,7 +160,7 @@ def main():
 
     MODELOS.mkdir(exist_ok=True)
     pacote = {"pipeline": final, "variaveis": VARIAVEIS, "categoricas": CATEGORICAS, "binarias": BINARIAS,
-              "threshold": threshold, "top_n_contato": TOP_N_CONTATO, "treino": "cortes 30/04, 31/05 e 30/06/2026",
+              "threshold": threshold, "top_n_contato": TOP_N_CONTATO, "regra_corte": "top N entre contatáveis (decisão 146)", "treino": "cortes 30/04, 31/05 e 30/06/2026",
               "teste": {k: {kk: float(vv) for kk, vv in v.items()} for k, v in res.items()},
               "modelo": "XGBoost", "decisao": 139, "versao": "2026-12-12"}
     joblib.dump(pacote, MODELOS / "modelo_churn.joblib")
@@ -167,10 +173,11 @@ def main():
 
     L = ["# Modelo final de saída em 60 dias (congelado para a API)\n",
          "> Gerado por `src/13_modelo_final.py` (decisão 139). Base: data room de 30/09/2026, que reproduz o case v1. "
-         f"Threshold = score do assinante na posição {n(TOP_N_CONTATO)} em 30/09 (teto de WhatsApp do case): **plano B do "
-         "plano de finalização, a confirmar pelo grupo (D2)**. Para trocar, mude `TOP_N_CONTATO` em `config/parametros.py` e rode de novo.\n",
+         f"Threshold = score do {n(TOP_N_CONTATO)}º assinante em 30/09 **entre os que o plano permite contatar** (fora Parado e "
+         "Esfriando anual; teto de WhatsApp do case): D2, opção B, decidida pelo grupo (decisão 146). Para trocar o número, "
+         "mude `TOP_N_CONTATO` em `config/parametros.py` e rode de novo.\n",
          "## 1. Teste fora do tempo (corte de 30/06, rótulo de 01/07 a 29/08)\n",
-         f"Precisão e recall no topo de {pct(frac)} do teste (a mesma fração dos {n(TOP_N_CONTATO)} de 30/09). "
+         f"Precisão e recall no topo de {pct(frac)} do teste (a mesma fração da base que o threshold marca em 30/09). "
          f"Taxa de saída no teste: {pct(te['saiu_60d'].mean())} de {n(len(te))}.\n",
          "| modelo | AUC | PR-AUC | precisão | recall | VP | FP | FN | VN |\n|---|---|---|---|---|---|---|---|---|"]
     for k, v in res.items():
@@ -181,7 +188,7 @@ def main():
           "precisão no teste limpo, como na comparação por persona (decisão 60). A logística fica para ler a direção de cada variável.\n",
           "## 2. Modelo congelado e threshold\n",
           f"- Treino final: cortes de 30/04, 31/05 e 30/06 ({n(len(p))} linhas); o último rótulo termina em 29/08, antes de 30/09.",
-          f"- **Threshold: {g(threshold, 4)}** (score do {n(TOP_N_CONTATO)}º assinante em 30/09). Arquivo: `modelos/modelo_churn.joblib`.",
+          f"- **Threshold: {g(threshold, 4)}** (score do {n(TOP_N_CONTATO)}º assinante contatável em 30/09). Arquivo: `modelos/modelo_churn.joblib`.",
           f"- Com esse mesmo threshold numérico, o modelo do teste marca {n(no_threshold['marcados'])} de {n(len(te))} no corte de "
           f"30/06, com precisão de {pct(no_threshold['precisao'])} e recall de {pct(no_threshold['recall'])}.\n",
           "## 3. Quem fica dentro do corte em 30/09 (segmentação de referência)\n",

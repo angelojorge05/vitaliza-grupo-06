@@ -37,9 +37,9 @@ VARIANTES = ["reta_final", "proxima_meta", "voltar_ao_ritmo"]
 
 # casos citados no deck e no briefing (saidas/tres_clientes.md e saidas/briefing_genai.md, seção 9)
 CASOS = {
-    "Esfriando mensal dentro do corte (tres_clientes)": "u_fab47867",
-    "Parado dentro do corte (tres_clientes)": "u_63077ab8",
-    "Engajado no app fora do corte (tres_clientes)": "u_5761aebf",
+    "Esfriando mensal dentro do corte (tres_clientes)": "u_04870750",
+    "Parado dentro do corte (tres_clientes)": "u_829c292e",
+    "Engajado no app fora do corte (tres_clientes)": "u_1d76d919",
     "Assinante de teste s_060134 · Esfriando (briefing)": "s_060134",
     "Assinante de teste s_053923 · Engajado no app (briefing)": "s_053923",
 }

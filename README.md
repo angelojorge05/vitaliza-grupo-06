@@ -70,7 +70,7 @@ Tela para quem não é técnico: escolhe um assinante ativo em 30/09, vê o risc
 **Abrir o app:** `marimo run app/app_retencao.py` (abre no navegador). Para editar: `marimo edit app/app_retencao.py`.
 
 O que a tela faz, de cima para baixo:
-1. **Risco:** probabilidade, classe (dentro ou fora do corte de 0,2702), persona, ação e as 5 variáveis que mais pesam no score do assinante. Usa o mesmo modelo e a mesma validação da API.
+1. **Risco:** probabilidade, classe (dentro ou fora do corte de 0,2279: os 1.500 contatáveis de maior risco), persona, ação e as 5 variáveis que mais pesam no score do assinante. Usa o mesmo modelo e a mesma validação da API.
 2. **Travas:** Parado, plano anual, fora do corte e grupo de controle de 10% (sorteado por `user_id`) não recebem mensagem.
 3. **Prompt:** a instrução de `app/prompt_sistema.md` e só categorias e números de comportamento; nenhum nome, idade, cidade, e-mail ou texto livre vai para a IA.
 4. **Mensagem:** a resposta vem no JSON do briefing e passa por uma conferência das regras (tamanho, emojis, termos proibidos, preço, link, variante, números); a tela mostra tokens, custo e tempo.

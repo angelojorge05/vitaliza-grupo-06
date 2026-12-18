@@ -107,7 +107,7 @@ def br(v, casas=1):
 
 md = ["# Três clientes reais pontuados pela API (30/09/2026)", "",
       "> Gerado por `src/14_testar_api.py`, que chama `POST /prever` da API (`api/main.py`) com os dados de 30/09 de cada "
-      "cliente. Em cada grupo foi escolhido o cliente de score mediano. Threshold = top 1.500 (D2, a confirmar pelo grupo). "
+      "cliente. Em cada grupo foi escolhido o cliente de score mediano. Threshold = score do 1.500º assinante contatável em 30/09 (D2, opção B, decisão 146). "
       "A probabilidade devolvida pela API confere com `score_30set_modelo_final.parquet`.", "",
       "| caso | user_id | persona | plano | renovação desligada | dias até fim do período | treinos 90d | recência (dias) | probabilidade | classe | ação devolvida | clientes no grupo |",
       "|---|---|---|---|---|---|---|---|---|---|---|---|"]

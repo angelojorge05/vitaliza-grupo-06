@@ -89,7 +89,7 @@ def _(escolha, mo, perfil, rt):
                     caption=f"corte do plano: {risco['threshold']:.1%}".replace(".", ","), bordered=True),
             mo.stat(value=linha.persona, label="Persona", caption=f"plano {linha.plano_atual}", bordered=True),
             mo.stat(value="dentro do corte" if risco["classe"] == "risco" else "fora do corte", label="Classe",
-                    caption="os 1.500 de maior risco em 30/09", bordered=True),
+                    caption="1.500 contatáveis de maior risco em 30/09", bordered=True),
         ], justify="start", gap=1),
         mo.callout(mo.md(f"**Ação do plano:** {risco['acao']}"), kind=_cor),
         mo.md("**Por que este risco:** as 5 variáveis que mais empurram o score deste assinante "

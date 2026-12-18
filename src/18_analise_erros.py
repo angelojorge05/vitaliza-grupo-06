@@ -13,8 +13,8 @@ Passos:
 6. quatro casos explicados (contribuição de cada variável no XGBoost), sem identificar o assinante;
 7. o que isso muda no plano: cupom para quem ficaria e saídas que o corte não alcança.
 
-Entrada: dados/processados/base_assinantes_painel_rotulado.parquet e base_assinantes_2026-09-30.parquet (só para o
-tamanho da base de 30/09). Não lê dados brutos. Persona não entra: só existe para os ativos de 30/09.
+Entrada: dados/processados/base_assinantes_painel_rotulado.parquet e score_30set_modelo_final.parquet (só para a
+fração que o threshold marca em 30/09; gerado por src/13). Não lê dados brutos. Persona não entra: só existe para os ativos de 30/09.
 Saídas: saidas/analise_erros_modelo.md, saidas/erros_calibracao.png, saidas/erros_por_fatia.png
 
 Uso: python src/18_analise_erros.py
@@ -46,7 +46,8 @@ RESGATE = 0.50                         # Premissas!B27 da planilha do ROI
 
 # ------------------------------------------------------------------------------------------------ dados
 painel = pd.read_parquet(PROC / "base_assinantes_painel_rotulado.parquet")
-n_30set = len(pd.read_parquet(PROC / "base_assinantes_2026-09-30.parquet", columns=["user_id"]))
+sc30 = pd.read_parquet(PROC / "score_30set_modelo_final.parquet", columns=["user_id", "dentro_do_corte"])
+n_30set, n_dentro = len(sc30), int(sc30.dentro_do_corte.sum())
 print(f"[leitura] painel rotulado {len(painel):,} linhas · base 30/09 {n_30set:,}")
 p = mf.preparar(painel)
 p["corte"] = p["corte"].astype(str).str[:10]
@@ -56,7 +57,7 @@ print(f"[filtro] treino 30/04 {len(tr):,} · teste 30/06 {len(te):,} (uma linha 
 
 modelo = mf.pipeline_xgb().fit(tr[mf.VARIAVEIS], tr["saiu_60d"])
 te["score"] = modelo.predict_proba(te[mf.VARIAVEIS])[:, 1]
-frac = TOP_N_CONTATO / n_30set
+frac = n_dentro / n_30set  # fração que o threshold marca em 30/09 (D2 opção B, decisão 146)
 corte = float(np.quantile(te["score"], 1 - frac))
 te["marcado"] = (te["score"] >= corte).astype(int)
 y, m = te["saiu_60d"].astype(int), te["marcado"]
@@ -253,7 +254,8 @@ L = ["# Análise de erros do modelo de churn",
      "> Gerado por `src/18_analise_erros.py` (decisão 144). **Base:** data room de 30/09/2026, que reproduz o case v1 "
      "(decisão 138). Teste limpo da decisão 139: XGBoost treinado no corte de 30/04 e avaliado no corte de 30/06 "
      f"({n(len(te))} assinantes ativos, saídas de 01/07 a 29/08). Corte de risco: os {pct(frac)} de maior score, a mesma "
-     f"fração dos {n(TOP_N_CONTATO)} de 30/09 ({n(n_30set)} ativos). Sem persona: ela só existe para os ativos de 30/09, "
+     f"fração que o threshold marca em 30/09 ({n(n_dentro)} de {n(n_30set)} ativos: os {n(TOP_N_CONTATO)} contatáveis de maior risco "
+     "mais quem passa do corte e não pode ser contatado; D2 opção B, decisão 146). Sem persona: ela só existe para os ativos de 30/09, "
      "e quem saiu em julho e agosto não tem.",
      "",
      "## 1. Acertos e erros no corte",
@@ -308,8 +310,9 @@ L = ["# Análise de erros do modelo de churn",
      "",
      "**O achado principal está na tabela da seção 3: falsos positivos e falsos negativos têm quase o mesmo perfil.** São "
      "mensais com cerca de 5 meses de casa, a menos de 3 semanas da renovação, ativos no app e com a renovação ligada. "
-     "Entre eles, metade sai e metade fica, e as variáveis do modelo não separam os dois grupos: o score os coloca na faixa "
-     "do meio (16% a 39%) e o corte cai bem no meio dessa faixa. É por isso que a precisão no mensal fica em torno de 50%. "
+     "As variáveis do modelo não separam os dois grupos: o score os coloca na faixa do meio (mediana de "
+     f"{pct(fn_d.score.median(), 0)} nos falsos negativos e {pct(fp_d.score.median(), 0)} nos falsos positivos) e o corte "
+     f"({pct(corte, 0)}) cai dentro dessa faixa. É por isso que a precisão no mensal fica em {pct(men.precisao, 0)}. "
      "Para separar melhor esse grupo, faltam sinais que a base de hoje não tem (motivo declarado, satisfação, uso do "
      "plano de treino).",
      "",
@@ -339,14 +342,14 @@ L = ["# Análise de erros do modelo de churn",
      f"- **Cupom para quem ficaria:** dos {n(marc_mensal)} mensais marcados no teste, {n(fp_mensal)} "
      f"({pct(fp_mensal / marc_mensal)}) ficaram mesmo sem nenhuma ação. Com o resgate de {pct(RESGATE, 0)} e R$ 35,91 por cupom "
      f"(premissas da planilha do ROI), são ~R$ {n(custo_fp)} em desconto para quem não ia sair, numa escala próxima à de um "
-     "disparo do plano (o teste marca perto de 1.430, a escala dos 1.500 de 30/09). A planilha do ROI já desconta esse custo (\"Alcançados × quem fica × resgate × R$ 35,91\"), então o "
+     f"disparo do plano (o teste marca {n(vp + fp)}, a escala dos {n(n_dentro)} marcados em 30/09). A planilha do ROI já desconta esse custo (\"Alcançados × quem fica × resgate × R$ 35,91\"), então o "
      "ROI do deck não muda.",
      f"- **Saídas que o corte não alcança:** {n(fn_mensal)} mensais saíram fora do corte, quase todos ativos e com a "
      "renovação ligada. O cupom não chega a eles; os que forem Engajados recebem o desafio, que não depende do score "
      "(decisão 143). Sem persona no teste, não dá para dizer quantos são.",
      "- **Cobrança é outro problema:** falha de pagamento, reembolso e estorno quase não são vistos pelo score "
      f"({n(fn_pagamento)} dos falsos negativos). Para eles, a resposta é operacional (cartão recusado, nova tentativa), não o cupom.",
-     "- **Uso do grupo de controle:** como metade dos mensais marcados ficaria de qualquer forma, só a comparação com o "
+     f"- **Uso do grupo de controle:** como {pct(fp_mensal / marc_mensal, 0)} dos mensais marcados ficariam de qualquer forma, só a comparação com o "
      "controle de 10% mostra quantas saídas o cupom evita de verdade.",
      "- **A métrica certa do cupom é a do mensal**, não a AUC geral: os números das seções 2 e 7 confirmam a leitura do deck.",
      "",

@@ -46,9 +46,9 @@ CHAVE_DEDUP_PAGAMENTOS = [
 # ---------------------------------------------------------------- modelo final e API (decisão 139)
 SEMENTE = 2026  # random_state de todos os modelos do modelo final
 
-# Threshold (D2): contatar os TOP_N_CONTATO assinantes de maior score em 30/09 = teto de WhatsApp do case.
-# É o plano B do plano de finalização e ainda precisa da confirmação do grupo. Único lugar a mudar;
-# depois, rodar src/13_modelo_final.py para regravar o threshold no .joblib.
+# Threshold (D2, opção B, decisão 146): score do TOP_N_CONTATO-ésimo assinante de maior risco em 30/09 entre os que
+# o plano permite contatar (`contatavel`) = teto de WhatsApp do case. Único lugar a mudar; depois, rodar
+# src/13_modelo_final.py para regravar o threshold no .joblib.
 TOP_N_CONTATO = 1500
 
 # Ação por persona (segmentação de referência, decisão 47), plano e corte de risco. Premissas do grupo, a confirmar (Anexo A).
@@ -67,6 +67,11 @@ ACAO_POR_PERSONA = {  # dentro do corte
     ("Parado (anual dormente)", "anual"): "não contatar: grupo 'não acordar' (decisão 52)",
 }
 ACAO_FORA_DO_CORTE = "sem contato ativo; monitorar"
+
+
+def contatavel(persona: str | None, plano: str) -> bool:
+    """Pode receber contato ativo? Não: Parado (qualquer plano) e Esfriando anual (decisões 52 e 53)."""
+    return persona is not None and not ACAO_POR_PERSONA[(persona, plano)].startswith("não contatar")
 
 
 def acao_do_plano(persona: str | None, plano: str, dentro_do_corte: bool) -> str:
