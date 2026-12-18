@@ -358,7 +358,7 @@ L = ["# Análise de erros do modelo de churn",
      "- Um único corte de teste (30/06); julho e agosto podem ter sazonalidade própria.",
      "- Sem persona no teste. Dá para projetar a segmentação de referência em 30/06, mas seria uma decisão nova "
      "(classificar o passado com a régua de hoje) e não foi feita.",
-     "- O custo dos falsos positivos usa as premissas do ROI (resgate de 50%), ainda a confirmar pelo grupo.",
+     "- O custo dos falsos positivos usa as premissas do ROI (resgate de 30%, decisão do grupo em 17/12; sem dado, o grupo de controle mede o real).",
      ""]
 (SAIDAS / "analise_erros_modelo.md").write_text("\n".join(L), encoding="utf-8")
 print("[saída] saidas/analise_erros_modelo.md · saidas/erros_calibracao.png · saidas/erros_por_fatia.png")

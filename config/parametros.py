@@ -51,7 +51,7 @@ SEMENTE = 2026  # random_state de todos os modelos do modelo final
 # src/13_modelo_final.py para regravar o threshold no .joblib.
 TOP_N_CONTATO = 1500
 
-# Ação por persona (segmentação de referência, decisão 47), plano e corte de risco. Premissas do grupo, a confirmar (Anexo A).
+# Ação por persona (segmentação de referência, decisão 47), plano e corte de risco. Premissas decididas pelo grupo em 17/12 (Anexo A, decisões 146 e 147).
 # O desafio vai para todos os Engajados, dentro ou fora do corte, porque não depende do score (deck, slide 4; decisão 143).
 # O cupom por WhatsApp vai só para os mensais contatáveis dentro do corte.
 ACAO_DESAFIO = "desafio de 6 semanas por push e e-mail"

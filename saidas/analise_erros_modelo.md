@@ -121,4 +121,4 @@ Assinantes típicos de cada erro (score mais próximo da mediana do grupo), sem 
 
 - Um único corte de teste (30/06); julho e agosto podem ter sazonalidade própria.
 - Sem persona no teste. Dá para projetar a segmentação de referência em 30/06, mas seria uma decisão nova (classificar o passado com a régua de hoje) e não foi feita.
-- O custo dos falsos positivos usa as premissas do ROI (resgate de 50%), ainda a confirmar pelo grupo.
+- O custo dos falsos positivos usa as premissas do ROI (resgate de 30%, decisão do grupo em 17/12; sem dado, o grupo de controle mede o real).

@@ -44,7 +44,7 @@ Modelo final de saída em 60 dias (XGBoost, teste limpo em 30/06: AUC 0,915), se
 5. `python src/uplift_campanha.py` (grava a base da campanha de 10/08 com a persona de referência)
 
 **Modelo, API e números**:
-1. `python src/13_modelo_final.py` → `modelos/modelo_churn.joblib` e `saidas/modelo_final.md`. O threshold (top 1.500, D2 a confirmar) muda em `TOP_N_CONTATO` (`config/parametros.py`)
+1. `python src/13_modelo_final.py` → `modelos/modelo_churn.joblib` e `saidas/modelo_final.md`. O threshold (top 1.500 entre os contatáveis, D2 opção B decidida em 17/12) muda em `TOP_N_CONTATO` (`config/parametros.py`)
 2. `python src/15_numeros_referencia.py` → `saidas/score_30set_referencia.csv` e bloco `referencia` de `saidas/board_deck_numeros.json`
 3. `python src/12_planilha_roi.py` → `saidas/roi_plano_retencao.xlsx` (abrir no Excel ou LibreOffice para recalcular)
 4. `python src/14_testar_api.py` → testes da API e `saidas/tres_clientes.md`
