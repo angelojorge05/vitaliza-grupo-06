@@ -6,7 +6,8 @@ Uso:
   python src/segmentacao_ampliada.py --k 4 --k-final 5  -> idem, com modelo final em k = 5 (padrão: igual a --k)
 
 Plano aprovado pelo usuário (10/11/2026):
-- 14.753 ativos (sem filtro de completude): sexo vazio imputado pelo nome do e-mail; nível vazio = iniciante;
+- 14.753 ativos (sem filtro de completude): sexo só o declarado, sem inferência pelo e-mail (decisão 145, retirada
+  pedida na devolutiva 3.3); nível vazio = iniciante;
   dias por semana vazios inferidos dos treinos (calibrados com quem declarou); idade fora.
 - plano, canal de cobrança, objetivo, sinais de saída e campanha fora do agrupamento.
 - categorias reduzidas (uf em 4 blocos, tipo principal em 5) e dummies com peso 1/√m (cada variável categórica pesa o
@@ -135,35 +136,19 @@ def prever_sexo(locais: pd.Series, d: pd.Series) -> pd.Series:
 
 
 def imputar_sexo(master: pd.DataFrame, log: list) -> tuple[pd.Series, dict]:
-    u = pd.read_csv(USUARIOS, dtype=str, keep_default_na=False, usecols=["user_id", "email"])
+    """Sexo só como declarado (decisão 145): a inferência pelo nome do e-mail (decisão 45) foi retirada a pedido da
+    devolutiva (3.3). Vazio fica `nao_informado`. O sexo não forma os grupos (sai na permutação, seção 4)."""
+    u = pd.read_csv(USUARIOS, dtype=str, keep_default_na=False, usecols=["user_id"])
     teste = contas_de_teste()
     antes = len(u)
     u = u[~u["user_id"].isin(teste)].copy()
-    log.append(f"| usuarios.csv (só e-mail) sem contas de teste | {n(antes)} | {n(len(u))} | {n(antes - len(u))} de teste fora |")
+    log.append(f"| usuarios.csv (só user_id) sem contas de teste | {n(antes)} | {n(len(u))} | {n(antes - len(u))} de teste fora |")
     u = u.merge(master[["user_id", "sexo"]], on="user_id", how="left", validate="1:1")
     log.append(f"| ↳ junção com o sexo padronizado da base master (decisão 2) | {n(len(u))} | {n(len(u))} | 1:1 |")
-    u["local"] = u["email"].str.strip().str.lower().str.split("@").str[0]
-    conhecido = u[u["sexo"].isin(["F", "M"])].reset_index(drop=True)
-    # validação cruzada: dicionário montado sem a parte testada
-    acertos, cobre = [], []
-    for tr, te in KFold(5, shuffle=True, random_state=SEMENTE).split(conhecido):
-        d = dicionario_nomes(conhecido.loc[tr, "local"], conhecido.loc[tr, "sexo"])
-        pred, _ = prever_sexo(conhecido.loc[te, "local"], d)
-        decid = pred != "nao_informado"
-        cobre.append(decid.mean())
-        acertos.append((pred[decid] == conhecido.loc[te, "sexo"][decid]).mean())
-    d = dicionario_nomes(conhecido["local"], conhecido["sexo"])
-    pred, nome = prever_sexo(u["local"], d)
-    ambiguos = int(((d > 0.1) & (d < 0.9)).sum())
-    vazio = u["sexo"].eq("nao_informado")
-    u["sexo_final"] = np.where(vazio, pred, u["sexo"])
-    u["sexo_imputado"] = vazio & (pred != "nao_informado")
-    info = dict(nomes=len(d), ambiguos=ambiguos, acerto=float(np.mean(acertos)), cobertura=float(np.mean(cobre)),
-                vazios=int(vazio.sum()), preenchidos=int(u["sexo_imputado"].sum()),
-                sobram=int((u["sexo_final"] == "nao_informado").sum()), sem_nome=int(nome.isna().sum()),
-                exemplo=d.sort_values().round(3))
-    print(f"[sexo] {len(d)} nomes ({ambiguos} ambíguos) · CV acerto {info['acerto']:.4f} cobertura {info['cobertura']:.4f} · "
-          f"vazios {info['vazios']} → preenchidos {info['preenchidos']} (sobram {info['sobram']})")
+    u["sexo_final"] = u["sexo"].fillna("nao_informado")
+    u["sexo_imputado"] = False
+    info = dict(vazios=int(u["sexo_final"].eq("nao_informado").sum()))
+    print(f"[sexo] só declarado (decisão 145): {info['vazios']} contas sem sexo ficam como nao_informado")
     return u.set_index("user_id")[["sexo_final", "sexo_imputado"]], info
 
 
@@ -563,23 +548,14 @@ def main() -> None:
          "Só leitura (SHA-256 de `usuarios.csv`, `base_master`, base de 30/06 e `atividades_limpa_v2` conferidos antes e depois). "
          "A segmentação atual (`segmentos_30set.parquet`, decisões 39 a 41) não foi alterada.\n",
          "## 1. Contas\n", tabela(pd.DataFrame([r.strip("| ").split(" | ") for r in log], columns=["passo", "antes", "depois", "observação"])) + "\n",
-         "O filtro de completude da decisão 39 deixa de existir: idade sai do agrupamento e os vazios de sexo, nível e dias por semana são preenchidos (seção 2). "
+         "O filtro de completude da decisão 39 deixa de existir: idade sai do agrupamento, os vazios de nível e dias por semana são preenchidos e o sexo vazio fica como não informado (seção 2). "
          f"Todas as {n(len(a))} contas ativas formam os grupos.\n",
          "## 2. Imputações (cada valor preenchido tem marca `*_imputado` em `dados/processados/perfil_imputado.parquet`)\n",
-         "### 2.1 Sexo pelo nome do e-mail\n",
-         f"O `sexo` padronizado (decisão 2) vem da base master. Para os vazios, o primeiro nome é tirado do e-mail (antes de `.` ou `_`; "
-         f"se o nome vem colado, o nome conhecido mais longo no início). A lista nome → sexo é montada com as contas que informaram o sexo.\n",
-         tabela(pd.DataFrame([
-             ["nomes distintos na lista", n(info_sexo["nomes"])],
-             ["nomes ambíguos (entre 10% e 90% de mulheres)", n(info_sexo["ambiguos"])],
-             ["acerto na validação cruzada (5 partes, lista sem a parte testada)", f"{g(100 * info_sexo['acerto'], 2)}%"],
-             ["cobertura na validação cruzada", f"{g(100 * info_sexo['cobertura'], 2)}%"],
-             ["contas com sexo vazio (todas, sem teste)", n(info_sexo["vazios"])],
-             ["preenchidas", n(info_sexo["preenchidos"])],
-             ["ainda não informado", n(info_sexo["sobram"])],
-             ["ativos em 30/09 com sexo vazio → depois", f"{n(int((a['sexo'] == 'nao_informado').sum()))} → {n(int((a['sexo_final'] == 'nao_informado').sum()))}"],
-         ], columns=["medida", "valor"])) + "\n",
-         "Cuidado: é inferência pelo nome, não o sexo declarado. Serve para não perder a conta no agrupamento; não deve ser usada como dado pessoal da conta.\n",
+         "### 2.1 Sexo: só o declarado\n",
+         "O `sexo` padronizado (decisão 2) vem da base master e é usado como declarado. A inferência pelo nome do e-mail "
+         "(decisão 45) foi retirada na decisão 145, como pede a devolutiva (3.3): "
+         f"{n(int((a['sexo_final'] == 'nao_informado').sum()))} ativos em 30/09 sem sexo declarado ficam como não informado. "
+         "O sexo não forma os grupos: sai na permutação (seção 4).\n",
          "### 2.2 Nível vazio → iniciante (regra do usuário)\n",
          tabela(pd.DataFrame({"nível declarado": comp_nivel.index, "contas": comp_nivel["contas"].map(n).values,
                               "treinos 90d (mediana)": comp_nivel["treinos_90d"].map(g).values,
@@ -712,9 +688,9 @@ def main() -> None:
         L.append("| # | Data | Arquivo | Problema | Decisão (corrigir/remover/marcar) | Motivo | Efeito na contagem (antes → depois) |")
         L.append("|---|------|---------|----------|-----------------------------------|--------|-------------------------------------|")
         L.append(f"| 45 | 10/11/2026 | base_master + usuarios.csv + atividades_limpa_v2 | vazios de sexo, nível e dias por semana tiravam contas da segmentação | "
-                 f"corrigir na cópia `perfil_imputado.parquet` com marca `*_imputado`: sexo pelo nome do e-mail (acerto {g(100 * info_sexo['acerto'], 1)}% na validação cruzada); "
+                 f"corrigir na cópia `perfil_imputado.parquet` com marca `*_imputado`: sexo pelo nome do e-mail (retirado na decisão 145); "
                  "nível vazio = iniciante; dias por semana = mediana do declarado na mesma faixa de frequência observada; idade fora | pedido do usuário; mantém todas as contas no agrupamento | "
-                 f"ativos sem sexo {n(int((a['sexo'] == 'nao_informado').sum()))} → 0; nível {n(int(a['nivel_imputado'].sum()))} → 0; dias por semana {n(int(a['dias_semana_imputado'].sum()))} → 0 |")
+                 f"sexo: inferência retirada (decisão 145); nível {n(int(a['nivel_imputado'].sum()))} → 0; dias por semana {n(int(a['dias_semana_imputado'].sum()))} → 0 |")
         L.append(f"| 46 | 10/11/2026 | base_master | variáveis do K-means ampliado | candidatas com dummies de peso 1/√m; VIF iterativo (> 5 sai: {', '.join(p[0] for p in passos)}); "
                  f"sai quem muda < 1% das contas na permutação; bloco social reduzido (sem `n_seguindo` e `n_posts`) | evitar peso duplo e variáveis sem efeito nos grupos | "
                  f"{len(NUM) + len(CAT)} candidatas → {len(num_f) + len(cat_f)} variáveis |")

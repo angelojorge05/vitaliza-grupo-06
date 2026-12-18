@@ -13,26 +13,13 @@ Gerado por `src/segmentacao_ampliada.py --k 3 --k-final 4`. Só leitura (SHA-256
 | ↳ + treinos no corte, sexo imputado e cadastro (junções 1:1) | 14.753 | 14.753 | linhas inalteradas |
 | formam os grupos | 14.753 | 14.753 | 3.721 a mais que na segmentação atual (11.032) |
 
-O filtro de completude da decisão 39 deixa de existir: idade sai do agrupamento e os vazios de sexo, nível e dias por semana são preenchidos (seção 2). Todas as 14.753 contas ativas formam os grupos.
+O filtro de completude da decisão 39 deixa de existir: idade sai do agrupamento, os vazios de nível e dias por semana são preenchidos e o sexo vazio fica como não informado (seção 2, decisão 145). Todas as 14.753 contas ativas formam os grupos.
 
 ## 2. Imputações (cada valor preenchido tem marca `*_imputado` em `dados/processados/perfil_imputado.parquet`)
 
-### 2.1 Sexo pelo nome do e-mail
+### 2.1 Sexo: só o declarado (decisão 145)
 
-O `sexo` padronizado (decisão 2) vem da base master. Para os vazios, o primeiro nome é tirado do e-mail (antes de `.` ou `_`; se o nome vem colado, o nome conhecido mais longo no início). A lista nome → sexo é montada com as contas que informaram o sexo.
-
-| medida | valor |
-|---|---|
-| nomes distintos na lista | 58 |
-| nomes ambíguos (entre 10% e 90% de mulheres) | 0 |
-| acerto na validação cruzada (5 partes, lista sem a parte testada) | 100,00% |
-| cobertura na validação cruzada | 100,00% |
-| contas com sexo vazio (todas, sem teste) | 3.140 |
-| preenchidas | 3.140 |
-| ainda não informado | 0 |
-| ativos em 30/09 com sexo vazio → depois | 700 → 0 |
-
-Cuidado: é inferência pelo nome, não o sexo declarado. Serve para não perder a conta no agrupamento; não deve ser usada como dado pessoal da conta.
+A inferência do sexo pelo nome do e-mail (decisão 45) foi retirada em 17/12/2026, como pede a devolutiva (3.3). O sexo fica como declarado na base master: 700 ativos em 30/09 sem sexo declarado ficam como não informado, e a cópia `perfil_imputado.parquet` foi refeita sem os valores inferidos. Os grupos não mudam: o sexo não forma os grupos (sai na permutação, seção 4), e o script rodado com e sem a inferência dá exatamente o mesmo agrupamento.
 
 ### 2.2 Nível vazio → iniciante (regra do usuário)
 
@@ -84,7 +71,7 @@ Imputados: 1.747 ativos (`dias_semana_imputado`). A correlação é moderada: a 
 
 | variável | redução | contas |
 |---|---|---|
-| `sexo_final` | F, M (+ não informado se sobrar) | F: 7.720, M: 7.033 |
+| `sexo_final` | F, M, não informado (só declarado, decisão 145) | F: 7.348, M: 6.705, não informado: 700 |
 | `sistema` | android, ios | android: 7.475, ios: 7.278 |
 | `uf_grupo` | 11 UF → SP, RJ_MG, Sul, outras | SP: 7.248, RJ_MG: 2.734, outras: 2.504, Sul: 2.267 |
 | `canal_aquisicao` | 6 (nenhuma abaixo de 9%) | organico: 4.634, influenciador: 2.495, meta_ads: 2.425, indicacao: 2.228, google_ads: 1.532, parceria_corporativa: 1.439 |
@@ -236,12 +223,12 @@ Medianas das numéricas por grupo (escala original):
 
 Descritivas (não formaram os grupos):
 
-| grupo | contas | % mensal | % renovação desligada | idade (mediana) | % feminino | % iOS | tipo mais comum | região mais comum | canal mais comum | relógio mais comum | nível médio (1–3) | dias/semana (mediana) |
+| grupo | contas | % mensal | % renovação desligada | idade (mediana) | % feminino (declarado) | % iOS | tipo mais comum | região mais comum | canal mais comum | relógio mais comum | nível médio (1–3) | dias/semana (mediana) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 6.779 | 49,7 | 4,6 | 47,1 | 51,9 | 50,8 | corrida | SP | organico | nenhum | 1,74 | 3,0 |
-| 2 | 4.390 | 50,0 | 6,5 | 47,0 | 52,8 | 49,6 | corrida | SP | organico | garmin | 1,73 | 3,0 |
-| 3 | 2.824 | 24,9 | 49,2 | 46,6 | 52,7 | 46,8 | corrida | SP | organico | nenhum | 1,73 | 3,0 |
-| 4 | 760 | 0,4 | 34,9 | 46,9 | 52,0 | 44,2 | corrida | SP | organico | nenhum | 1,69 | 3,0 |
+| 1 | 6.779 | 49,7 | 4,6 | 47,1 | 49,7 | 50,8 | corrida | SP | organico | nenhum | 1,74 | 3,0 |
+| 2 | 4.390 | 50,0 | 6,5 | 47,0 | 50,0 | 49,6 | corrida | SP | organico | garmin | 1,73 | 3,0 |
+| 3 | 2.824 | 24,9 | 49,2 | 46,6 | 50,0 | 46,8 | corrida | SP | organico | nenhum | 1,73 | 3,0 |
+| 4 | 760 | 0,4 | 34,9 | 46,9 | 49,5 | 44,2 | corrida | SP | organico | nenhum | 1,69 | 3,0 |
 
 ## 8. Comparação com a segmentação atual (decisões 39 a 41)
 
