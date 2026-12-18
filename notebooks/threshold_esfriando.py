@@ -1,6 +1,6 @@
 # %% [markdown]
 # # Threshold e precisão × recall · persona Esfriando
-# PROVISÓRIO · base antiga (14.753). Lê `dados/processados/score_arvore.parquet`, gerado por
+# Base de 14.753 pagantes (case v1). Lê `dados/processados/score_arvore.parquet`, gerado por
 # `src/arvore_threshold_esfriando.py` (rode o script antes). Não grava nada: os gráficos abrem aqui.
 # Rode célula a célula com Shift+Enter (kernel: `.venv`).
 
